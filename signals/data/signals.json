@@ -1,16 +1,35 @@
 {
- "generated_at": "2026-12-04T16:02:27+08:00",
- "checked_at": "2026-12-04T16:02:27+08:00",
+ "generated_at": "2026-12-05T04:59:35+08:00",
+ "checked_at": "2026-12-05T04:59:35+08:00",
  "source": {
   "name": "Campur.ai",
   "url": "https://campur.ai.studio/"
  },
  "status": {
   "searches": 134,
-  "matched": 65,
+  "matched": 69,
   "errors": []
  },
  "items": [
+  {
+   "id": "nikkei_asia-6b4d68832446e6",
+   "date": "2026-12-05T04:59+08:00",
+   "source": "Nikkei Asia",
+   "link": "https://asia.nikkei.com/business/automobiles/mitsubishi-motors-to-turn-philippines-into-hybrid-export-hub",
+   "title_ja": "三菱自動車、フィリピンをハイブリッド車の輸出拠点へ転換",
+   "title": "Mitsubishi Motors to turn Philippines into hybrid export hub",
+   "summary_ja": "三菱自動車はフィリピン工場を強化し、同国をASEAN地域向けのハイブリッド車（HEV）輸出の主要拠点とする方針を固めた。",
+   "lang": "en",
+   "companies": [
+    "Mitsubishi Motors"
+   ],
+   "sectors": [
+    "manufacturing"
+   ],
+   "topics": [
+    "supply_chain"
+   ]
+  },
   {
    "id": "theedge-2a6c5d049f4e1c",
    "date": "2026-12-02T20:18+08:00",
@@ -202,7 +221,7 @@
    "link": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxNckpReVhMclFQeGhCY0pzcHQ5aS13ZGluT1ZVQ1ZDMlhqSklxT3NrWHB1T1hoc0ZZYWhlUWVQVVdQOWtzdzBHVkYwNGVIVlJheDdZZkpkU181X3ZybVFLT0ZkZnpyVjFHeklnTTlnTkduU1B4WXNXdm5Mb01kVDdGVldyWVZIS0N4QlA3U3JHczJZVWxrMzFQMzRweVRBalFNanpra2JqZXl6OXFYamFUbm5OME9sb0o2RzZrbV9MSWlxNnFhLUFhZw?oc=5",
    "title_ja": "楽天トレード、世界情勢の不透明感から2026年のKLCI目標を1,670へ下方修正",
    "title": "Rakuten Trade cuts 2026 KLCI target to 1,670 amid rising global risks",
-   "summary_ja": "楽天トレードは、世界的な経済リスクの高まりを背景に、マレーシア証券取引所（KLCI）の2026年末の目標値を従来の予測から引き下げました。",
+   "summary_ja": "楽天トレードは、世界的なリスクの高まりを背景に、マレーシア証券取引所（KLCI）の2026年末の目標値を従来の予測から引き下げました。",
    "lang": "en",
    "companies": [
     "Rakuten"
@@ -256,9 +275,9 @@
    "date": "2026-11-26T11:03+08:00",
    "source": "The Star",
    "link": "https://news.google.com/rss/articles/CBMi5AFBVV95cUxNR1F1QkgwVlVOOGd4UjBDdnd6TWNFVkt1RUpBc0VEWnhCUHFZZk1yUnFFdFhCTi1TSjN0Qm56SGxBOVU3Uy1ISnRvbzFEcnBpT2lyTS1MWG9kQUwtSFdQaFNSZXdjZFZvdmFGdEZSUHZ1ZUFhR2ozemJSYTllY2FZQVBfeHM3b1hWbzd0Mlpmc2o2YkRVSDhzNXEzSXhPdnN5cU10al9LTHRjTDd0N0xYeDlBVll1QTE3dTlWYVI3TzNMbGNfRVZJNGU3a2F4VUpSY3VPb0owWUx4Ml80c3lwY2MwN04?oc=5",
-   "title_ja": "ペトロナスと東京ガス、マレーシア産バイオLNGの日本向け初出荷を実現",
+   "title_ja": "ペトロナスと東京ガス、マレーシアから日本へ初のバイオLNG供給を開始",
    "title": "PETRONAS, Tokyo Gas advance partnership with first Bio-LNG delivery from Malaysia to Japan",
-   "summary_ja": "ペトロナスと東京ガスが提携を強化し、マレーシアから日本へ初のバイオLNGを供給しました。脱炭素化に向けた両社のエネルギー協力が新たな段階へ進んでいます。",
+   "summary_ja": "ペトロナスと東京ガスが脱炭素化に向け連携を強化。マレーシアから日本へバイオLNGを初出荷し、エネルギー供給のクリーン化とサプライチェーン構築を推進します。",
    "lang": "en",
    "companies": [
     "Tokyo Gas"
@@ -267,6 +286,7 @@
     "energy_infra"
    ],
    "topics": [
+    "supply_chain",
     "deal_restructure",
     "energy_esg"
    ]
@@ -505,7 +525,7 @@
    "link": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE9IVXRncS0xRDZUZFZZdlliNFRFQTU2bFYyS2RXX3VCdERWNVlqeEVXWjlMRTFSY0d6cm43OExPWXpuenVvMVJlMWRrWFR4dVI3ejNfNWZnN1dCU1FVVXc?oc=5",
    "title_ja": "マレーシアのファミリーマート、AI搭載の飲料補充ロボットを導入へ",
    "title": "Nam News Network (NNN) - FamilyMart To Introduce AI-powered Drink Restocking Robots",
-   "summary_ja": "マレーシアのファミリーマートが、店舗業務の効率化と人手不足解消を目指し、AIを活用した飲料自動補充ロボットの導入を開始します。",
+   "summary_ja": "マレーシアのファミリーマートが、店舗業務の効率化を目指しAIを活用した飲料補充ロボットの導入を開始します。人手不足の解消と店舗運営の自動化に向けた先進的な取り組みです。",
    "lang": "en",
    "companies": [
     "Family Mart"
@@ -577,9 +597,9 @@
    "date": "2026-11-18T12:25+08:00",
    "source": "The Borneo Post",
    "link": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxQQ21JQ3oyOVptOWRSWUlRVkhLbzFIbXZ4UXlEUDVyUFBpZ1Bkd0pOY1R6VXFLQldITG9ycXF4MDdBNTJ3NS1XVGhOcmRZdWJ6OFluVDd2QkpHRGRzeWUxYmRwZDlNWVM4UDlPYTVzSTdzN1Jwakh5Vy1FUzZwU1loVUk1VXV4cEQtUmIxY2dnYUtWOTlERVk0RWUwbmg3QWlBZUo1ckdaWmNyREMxc0VxckY2TVhQRjhkZ1RGRDNraTdhRFNPV0NzQg?oc=5",
-   "title_ja": "サラワク州首相、ソフトバンクと東京でAIインフラ整備を協議",
+   "title_ja": "サラワク州首相、ソフトバンクと会談しAIインフラ整備を推進",
    "title": "Abang Johari meets SoftBank chief in Tokyo to advance Sarawak AI infrastructure project - Borneo Post",
-   "summary_ja": "アバン・ジョハリ州首相が来日し、ソフトバンク首脳とサラワク州のAIインフラ構築に向けた協力体制を協議しました。",
+   "summary_ja": "アバン・ジョハリ州首相が東京でソフトバンク幹部と会談。サラワク州におけるAIインフラ構築に向けた協力体制を強化します。",
    "lang": "en",
    "companies": [
     "SoftBank"
@@ -704,14 +724,13 @@
    "date": "2026-11-16T16:00+08:00",
    "source": "BERNAMA",
    "link": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE9nM3h4dm1RV3JibWdWUnJrNnpYQi1PbFNzSWRGaWk1ellUaHJsbl90Uk5MOHM4enNqQl83aUZON2FwTnlyMkNtZ2NOaGgzdHRfR1RjYUpUZkVKT3M?oc=5",
-   "title_ja": "トレンガヌ大学卒業生、日本産からし菜でシンガポール進出",
+   "title_ja": "マレーシアのUMT卒業生、日本小松菜でシンガポール市場へ",
    "title": "UMT Graduate's Japanese Mustard Greens Penetrate Singapore Market",
-   "summary_ja": "マレーシア・トレンガヌ大学（UMT）の卒業生が生産する日本産からし菜が、シンガポール市場への輸出を開始しました。",
+   "summary_ja": "トレンガヌ大学(UMT)の卒業生が栽培する日本産小松菜が、シンガポール市場への輸出を開始し販路を拡大しています。",
    "lang": "en",
    "companies": [],
    "sectors": [],
    "topics": [
-    "investment",
     "supply_chain"
    ]
   },
@@ -771,9 +790,9 @@
    "date": "2026-11-13T15:30+08:00",
    "source": "Astro AWANI",
    "link": "https://news.google.com/rss/articles/CBMiugFBVV95cUxQcF9RcDd3OTBCak9ZOVBTRVlWOG1XOEtYZG9EQ3NYMDRYM011eUJnN1FQaWkzZFpKRlZVcUR3VU50SlQ0SFVCTHd4b1ZoeU5DVW1wN2ZtVEZDTFpFMDl6MlZhTndVQ0ZUUzV3Y0kwLUtWMlY4allmdkh4UHBqeUx1dXdodHh0M1c2Nk1CaTY4cU1lQUxPMTNBeEZfZW1ZRUM4aVdTRzhQU0RlaXNIQ1pFVU02OTlzVkotRlE?oc=5",
-   "title_ja": "バドミントン・ジャパンマスターズ、アーロン・ロイキング組が決勝進出へ",
+   "title_ja": "バドミントン・ジャパンマスターズ、アーロン・ロイキング組が決勝へ王手",
    "title": "Selangkah ke final Masters Jepun, Aaron-Roy King dicabar beregu Denmark",
-   "summary_ja": "ジャパンマスターズで準決勝に進出したマレーシアのアーロン・チア／ロイ・キング組が、決勝進出をかけてデンマークペアと対戦します。",
+   "summary_ja": "熊本で開催中のジャパンマスターズで、マレーシアのアーロン・チア／ロイ・キング組が準決勝に進出。決勝進出をかけデンマークペアと対戦します。",
    "lang": "ms",
    "companies": [],
    "sectors": [],
@@ -822,9 +841,9 @@
    "date": "2026-11-12T16:00+08:00",
    "source": "Astro AWANI",
    "link": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxOc1NXd2QzR2doTXYzdkpUUnZRN1lSbl9rWFZ0cGd3MXdLbUg1eDFGUUhubktMMTFxR01kanhWVGFHdW5HSW1kbkF3UUZpR21aTWJRblp2MHlnNWoxcW1JZjdnVTIxSTZJd09xOTFLUWw3aU16ajNqY2c1aW1RQzZSbm9kNU5SX3V4dUhCcU5qSzFKTGh6amp1NVBEWklOZE5OeHVCaWkybkNCR0xRZ1ZES3B3eWdTTUlMS3ZXNFEwQXVpdw?oc=5",
-   "title_ja": "熊本マスターズ：アーロン・ロイキング組が同胞対決を制し準々決勝へ",
+   "title_ja": "ジャパンマスターズ、アーロン・ロイキング組が準々決勝へ進出",
    "title": "Masters Jepun: Aaron-Roy King singkir Sze Fei-Nur Izzuddin, mara ke suku akhir",
-   "summary_ja": "バドミントンの熊本マスターズで、アーロン・チア／ロイ・キング組がマレーシア勢対決を制し、ベスト8進出を果たしました。",
+   "summary_ja": "バドミントンのジャパンマスターズで、マレーシア勢対決を制したアーロン・チア／ロイ・キング組がベスト8入りを果たしました。",
    "lang": "ms",
    "companies": [],
    "sectors": [],
@@ -858,7 +877,7 @@
    "link": "https://news.google.com/rss/articles/CBMiaEFVX3lxTFBmQl9RVHRfcV9oMjFPRUp5WlgwNmVwdm1vc1ZsN2dEUi1STENyQTA1VEhxbWlEYnBBMjdIYTlkbGJqeEZNaE1tMWZsVTBWd3d3OW9tNm5Pb1h2cEVSUnhuNHB4cndJaWR0?oc=5",
    "title_ja": "三井金属、マレーシアに約48.7億リンギットを投じ銅箔新工場を建設へ",
    "title": "E5: Mitsui Kinzoku to invest RM4.87 bil in new copper plant",
-   "summary_ja": "三井金属鉱業がマレーシアで銅箔製造の新工場を建設します。投資額は約48.7億リンギットにのぼり、現地での生産体制を大幅に強化する見通しです。",
+   "summary_ja": "三井金属鉱業がマレーシアで銅箔製造の新工場建設に約48.7億リンギットを投資する計画が報じられました。EV向け需要拡大を見据えた大型投資となります。",
    "lang": "en",
    "companies": [
     "Mitsui Kinzoku"
@@ -944,7 +963,7 @@
    "link": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxNU1JPZlBNNFBMRmY3QUptWVowUXBrdVBzdUdXS0tGV1NMXzk0d0hMRjkwOGZqTi1BQ3l5S0oxYXVBYWV5Vm5EeWk0Y3Y5cTc1OG8tNmhRaklyOFFkR2tBU3hzZ0o3MndSLVdKWUJPYlBYZldhalA5dW9NbnpHems5SXVreXpoWFNwUDVCbnVTWWgyeWxvTzFjUllEOUN1eFdlSEFfWVBzQjJqWk4wRW5ZdkRxZ2swLXBPZFVz0gHAAUFVX3lxTE5OTlEycjhyV1JYNmpraXVwMzYyLXA5blYySFB6Umh0cDgxcU1GMlR4Q05lY3pTUWoxVWdpSTlfZy1KaWJYc1dRVzJCZlV5VS04TUpvVi1Ub25kQzR2dEZwYzJmR3lRVDEtblJqOFlYN3N4aFBEcmp3bk5rQ0lrUk5hMVVmeHQzbmRzMVluY0lxTkJFMXV3eEtwdHNHTFFXRXgxUm5CNXFDZjFZZWRnVllvV1ZFS2xNTXpHdmgwNWVrUg?oc=5",
    "title_ja": "三井金属、マレーシアに約48.7億リンギットを投じ銅箔新工場を建設へ",
    "title": "Mitsui Kinzoku to invest RM4.87bil in new copper foil plant in Malaysia - NST Online",
-   "summary_ja": "三井金属鉱業がマレーシアで銅箔製造の新工場を建設します。投資額は約48.7億リンギットにのぼり、現地での生産体制を大幅に強化する見通しです。",
+   "summary_ja": "三井金属鉱業がマレーシアで銅箔製造の新工場建設に約48.7億リンギットを投資する計画が報じられました。EV向け需要拡大を見据えた大型投資となります。",
    "lang": "en",
    "companies": [
     "Mitsui Kinzoku"
@@ -1041,7 +1060,7 @@
    "link": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE5RN3locHMwWnJPMm9HcmVxOVcxMFZ1OUxuTVR4YnNkZGdRRTF2QmNQMXpvR0poSTdLRS1pc0FTLU1NZXp3ZVNZV0tubm03ei13XzlBNGZidldESUpGRENxWWtR?oc=5",
    "title_ja": "ソフトバンクとGrab、マレーシアのAIインフラに18.5億ドル投資",
    "title": "Softbank, Grab Announce US$1.85 Bln Initial Seed Capital For Malaysia's AI Infrastructure",
-   "summary_ja": "ソフトバンクとGrabがマレーシアのAIインフラ構築に向け、初期シード資金として18.5億ドルの拠出を発表しました。",
+   "summary_ja": "ソフトバンクとGrabがマレーシアのAIインフラ整備に向け、18.5億ドルの初期シード資金を投入すると発表しました。",
    "lang": "en",
    "companies": [
     "SoftBank"
@@ -1136,7 +1155,7 @@
    "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTFAtdEx5eVJvWWFXTUhVM3JIcEVrSTZhZEdSRVRSajl4T2FiNFBTNmtwSlNyTTFXVC1vVUl0RjlibWRvX3FsQ1FTVUtkTXdFbW1UUUFYUUdZU20wUQ?oc=5",
    "title_ja": "アンワル首相、ソフトバンク主導のAI投資をマレーシアへの信頼と評価",
    "title": "Softbank-led Consortium’s AI Investment Reflects Global Confidence In Malaysia -- PM Anwar",
-   "summary_ja": "アンワル首相は、ソフトバンク主導のAI投資がマレーシアの成長ポテンシャルに対する国際的な信頼の証であると歓迎しました。",
+   "summary_ja": "アンワル首相は、ソフトバンク主導のコンソーシアムによるAI投資は、マレーシアの経済成長に対する世界的な信頼の証だと述べました。",
    "lang": "en",
    "companies": [
     "SoftBank"
@@ -1389,9 +1408,9 @@
    "date": "2026-11-04T16:00+08:00",
    "source": "The Edge Malaysia",
    "link": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE16anhROWdPT205WnV2d2I2aVZGZVcwRFg1RmlwVDJOQU5aWkVIYlZNb1JOTWtPenZhZEtXSm1Sb2NTaTU2Y1VEcXlzX1JvQ3Vi?oc=5",
-   "title_ja": "楽天トレード、iSPEEDアプリでの取引を再開。ウェブ版は引き続き停止中",
+   "title_ja": "楽天トレード、iSPEEDアプリでの取引を再開もウェブ版は停止継続",
    "title": "Rakuten restores Bursa trading on iSPEED.my app, web platform remains suspended",
-   "summary_ja": "システム障害が発生していた楽天トレードは、スマホアプリ「iSPEED.my」での取引を再開しました。ウェブプラットフォームは依然として利用停止が続いています。",
+   "summary_ja": "サイバー攻撃の影響で停止していた楽天トレードの取引機能について、スマホアプリ「iSPEED.my」での売買が再開されました。ウェブ版は引き続き利用不可です。",
    "lang": "en",
    "companies": [
     "Rakuten"
@@ -1399,7 +1418,9 @@
    "sectors": [
     "tmt"
    ],
-   "topics": []
+   "topics": [
+    "ai_digital"
+   ]
   },
   {
    "id": "nst-8ba1c1b3a1041e",
@@ -1408,7 +1429,7 @@
    "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxOSUViTTNIZ3EyaHNpQkVmNmxfV0ZtVDRGY2Z0S2tIQkdZeXM0bmJyMkRkb1dyVXAzUDFxLV9mM3phZThnQ1hvLU85N1lCVUFqSGVuMENzMVFDRXhPc19ENXRiRnZXM2FYNmtydXJYdDR3ZmZ3c1hyeGMtZnUwWkFGaTVZVzFnUVpJOTZIZUtnd1VHaE9yMklnMEFIbVpzOEtZLXdUTFVtdFVXTGFSdlVWelpaY9IBuAFBVV95cUxOUHZTZmttZWI5Z1RxWFdLRjhIcEZoZmROc1J5SGhlOUJTOXhYR1N0S0JCVXV1c2phWjVQWThuRTRydXducTdwNVpoQTh5bTVkNHNueVEycjBNUFBXeE5nRV9vMFhNUlFrc0p5eEMzMUVIbG0zQmswTEUtbkJHS2lUWWF5cTR6VHFnc3BpZ0doWTQtb05NTko0dmpQMVBmek9LZVFIaUx1bzRKc1JlYlJSV1hOZGxsaVlB?oc=5",
    "title_ja": "アンワル首相、ダイソーの世界店舗でマレーシア製品の取り扱い拡大を要請",
    "title": "[UPDATED] Anwar wants more Malaysian-made products on Daiso shelves worldwide - NST Online",
-   "summary_ja": "アンワル首相はダイソーに対し、マレーシア製商品のグローバル展開を要請。現地企業の輸出機会創出と経済活性化を狙う政府の方針を示しました。",
+   "summary_ja": "アンワル首相はダイソーに対し、マレーシア製商品のグローバル展開を強化するよう要請。現地製造業の輸出促進と経済活性化を狙います。",
    "lang": "en",
    "companies": [
     "Daiso"
@@ -1425,9 +1446,9 @@
    "date": "2026-11-04T14:27+08:00",
    "source": "The Edge Malaysia",
    "link": "https://news.google.com/rss/articles/CBMiUEFVX3lxTFBQRFN5WW0xNkcxQ1FfdjVpYlBxLUY4UTRTVGxMWFd1bUlBYVJPeDVISUxia2s5MDZYdEtTUWc0TC13emtuamYxNnhLb1dWUlQt?oc=5",
-   "title_ja": "パラマウントと三井不動産、マレーシアで13億リンギット規模の住宅開発へ",
+   "title_ja": "パラマウントと三井不動産、マレーシアで13億リンギの住宅開発事業へ",
    "title": "Paramount partners Mitsui Fudosan to develop RM1.3 bil residential project, targets 60% take-up in first year",
-   "summary_ja": "パラマウント・コーポレーションと三井不動産が合弁で住宅開発に着手。総開発価値13億リンギットを掲げ、初年度60%の成約を目指す。",
+   "summary_ja": "パラマウント・コーポレーションと三井不動産が合弁で住宅開発に着手。総開発価値13億リンギを見込み、初年度60%の成約を目指す。",
    "lang": "en",
    "companies": [
     "Mitsui Fudosan"
@@ -1444,9 +1465,9 @@
    "date": "2026-11-04T13:10+08:00",
    "source": "The Star",
    "link": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxQOE9HYTh3NjV4WEl0cUlZbjc4MzdlcS1PM05WQW1ZMFpOOXVGOXRDTjJGWEx2RDU1QUJmQ1RaZ1RqckRybzBxdXo5Z2lhMWc1R2JISlVyQTQ2T19waDBtVFJUVWVTRnpXWjFqX3ZFTWFJR3ZDaGhyZmlXRVBwSlVQaDRRamF2eU9fQnJLa1dWVzJObjNYV25qemw4LUVLOV9TNzdMd0NqS2JKZjE1MTcwa0xmOXhxSzF5SjdTNk5nejBZUnJMellLd0VkZ1pTWkFHcmhUbmRn?oc=5",
-   "title_ja": "三井不動産とパラマウント、総額13億リンギットの住宅共同開発を発表",
+   "title_ja": "三井不動産とパラマウント、総額13億リンギの住宅開発合弁事業を発表",
    "title": "Paramount, Mitsui Fudosan in JV to develop RM1.3bil GDV residential project",
-   "summary_ja": "両社が合弁会社を設立し、大規模な住宅プロジェクトを推進。マレーシアの不動産市場における日系デベロッパーのプレゼンスがさらに拡大します。",
+   "summary_ja": "両社が提携し、マレーシア国内で大規模な住宅開発プロジェクトを推進。日系デベロッパーの知見を活かした高品質な住宅供給が期待される。",
    "lang": "en",
    "companies": [
     "Mitsui Fudosan"
@@ -1555,9 +1576,9 @@
    "date": "2026-10-30T11:25+08:00",
    "source": "The Edge Malaysia",
    "link": "https://news.google.com/rss/articles/CBMiUEFVX3lxTFBsSVg4TUo0UUZjS1IzOTdxOHJoTU54WVVncHVvaUhEeFVGT0xJMHdMSmx4Q1FxMzIwcmhZTHNNTzFUaUFHRFJaZ1g2NGtWT2xE?oc=5",
-   "title_ja": "楽天トレード、サイバー攻撃の影響で取引停止が1週間超。復旧の目処立たず",
+   "title_ja": "楽天トレード、サイバー攻撃によるシステム障害が1週間以上継続",
    "title": "Rakuten Trade’s Bursa trading has been down for over a week following cyberattack, with no restart date",
-   "summary_ja": "サイバー攻撃を受けた楽天トレードの取引システムは、1週間以上停止が続いています。利用者への影響が長期化しており、全面復旧の時期は未定です。",
+   "summary_ja": "サイバー攻撃を受けた楽天トレードの取引システムが1週間以上にわたり停止しています。完全復旧の目処は立っておらず、ユーザーへの影響が続いています。",
    "lang": "en",
    "companies": [
     "Rakuten"
@@ -1714,7 +1735,7 @@
    "link": "https://theedgemalaysia.com/edge-tv-detail?id=node%2F823302",
    "title_ja": "ソフトバンク孫氏、マレーシアに500億ドルの技術投資を計画か",
    "title": "SoftBank’s Son reportedly planning US$50b M’sia tech outlay",
-   "summary_ja": "ソフトバンクの孫正義氏が、マレー半島およびクチンでのデータセンター等を含む500億ドル規模の投資を検討中と報じられました。",
+   "summary_ja": "孫正義氏がマレーシア国内の複数拠点を候補に、総額500億ドル規模の技術投資を検討していると報じられました。",
    "lang": "en",
    "companies": [
     "SoftBank"
@@ -1723,8 +1744,7 @@
     "tmt"
    ],
    "topics": [
-    "investment",
-    "ai_digital"
+    "investment"
    ]
   },
   {
@@ -1732,7 +1752,7 @@
    "date": "2026-10-26T07:22+08:00",
    "source": "The Edge Malaysia",
    "link": "https://news.google.com/rss/articles/CBMiUEFVX3lxTFBQQ19KWkZrTnZTSFpiRzM4bjRwam42OERKNVNjTHU5UmhOa2VZYUJHVm1hV2p6T3dQalJqLUY3dlZ6QXVrQmM3Y2RJU2MyZ24t?oc=5",
-   "title_ja": "マレーシア首相、ソフトバンクによる500億ドルの投資計画に言及",
+   "title_ja": "マレーシア首相、ソフトバンクによる500億ドルの投資計画を明かす",
    "title": "SoftBank’s Son plans US$50 bil Malaysia tech outlay, PM says",
    "summary_ja": "アンワル首相は、ソフトバンクがマレーシアの技術分野へ500億ドルを投資する計画があることを明らかにしました。",
    "lang": "en",
@@ -1786,9 +1806,9 @@
    "date": "2026-10-25T16:34+08:00",
    "source": "The Edge Malaysia",
    "link": "https://news.google.com/rss/articles/CBMiUEFVX3lxTFBHRlN1WHNHa0U2RlQ3ZnZrdVp0aXRzNkh0LWNxYmJTZmMxY05UdUYzdEkxNXEwYXp6U3diTUNrN0MwdDF2aHdpam53QUVnZWRa?oc=5",
-   "title_ja": "JERA、マレーシアのガス供給・インフラ・発電の統合的発展を提言",
+   "title_ja": "JERAが提言：マレーシアのガス供給・インフラ・発電の同時拡充が不可欠",
    "title": "Gas supply, infrastructure and power generation must advance together, says Jera",
-   "summary_ja": "日本のJERAは、エネルギー安定供給のためにはガス供給網と発電インフラの同時開発が不可欠であると強調しました。マレーシアの脱炭素化と電力安定化に向けた戦略的提言です。",
+   "summary_ja": "日本のJERAは、エネルギー安定供給のためにはガス供給網と発電インフラの同時開発が重要であると強調しました。マレーシアのエネルギー転換戦略における重要課題です。",
    "lang": "en",
    "companies": [
     "JERA"
@@ -1796,9 +1816,7 @@
    "sectors": [
     "energy_infra"
    ],
-   "topics": [
-    "energy_esg"
-   ]
+   "topics": []
   },
   {
    "id": "nikkei_asia-b76b768689c8b4",
@@ -1965,9 +1983,9 @@
    "date": "2026-10-19T10:49+08:00",
    "source": "The Edge Malaysia",
    "link": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE5wSml4UnlsUGRGblo5cGFKNklwakhkM0xOUnEyaDgzMDdNczhpMnBHTXY5WVdER0RHdVB3SlAtTW5wa015LW1CQW80VXIwZGEt?oc=5",
-   "title_ja": "日本のMS&AD、マレーシアのLPIキャピタルとの取引を検討すると発表 — ブルームバーグ",
+   "title_ja": "MS&AD、マレーシアのLPIキャピタル買収を検討か（ブルームバーグ報道）",
    "title": "Japan’s MS&AD said to consider deal for Malaysia’s LPI Capital — Bloomberg",
-   "summary_ja": "日本のMS&AD、マレーシアのLPIキャピタルとの取引を検討すると — Bloomberg The Edge Malaysia",
+   "summary_ja": "日本のMS&ADインシュアランスグループが、マレーシアの保険大手LPIキャピタルの買収を検討していると報じられました。東南アジアでの事業拡大に向けた動きとして注目されます。",
    "lang": "en",
    "companies": [
     "MS&AD"
@@ -1975,7 +1993,9 @@
    "sectors": [
     "finance"
    ],
-   "topics": []
+   "topics": [
+    "deal_restructure"
+   ]
   },
   {
    "id": "fmt-348c6cf6b631da",
@@ -2407,17 +2427,15 @@
    "date": "2026-09-29T23:46+08:00",
    "source": "The Edge Malaysia",
    "link": "https://news.google.com/rss/articles/CBMiUEFVX3lxTFA4OE9RUThJVkY2SXRFNkVqZmp3SWhOeHZFSjZhQXlESnpYZzVsMWd5TkY4UGNSdmQzUERTM3VtX1VCY2l4dnhKSG5UeVV0WGt0?oc=5",
-   "title_ja": "インソン、ガムダ、SD ガスリー、イオン クレジット、UMS インテグレーション、ケリントン、ヴァントリス、スーパーマックス、アポロ、VS インダストリー、サーン コウ",
+   "title_ja": "マレーシア主要企業11社の動向：Yinson、Gamuda、SD Guthrie等",
    "title": "Yinson, Gamuda, SD Guthrie, AEON Credit, UMS Integration, Kelington, Vantris, Supermax, Apollo, VS Industry, Sern Kou",
-   "summary_ja": "インソン、ガムダ、SD ガスリー、イオン クレジット、UMS インテグレーション、ケリントン、ヴァントリス、スーパーマックス、アポロ、VS インダストリー、サーン コウ ザ エッジ マレーシア",
+   "summary_ja": "Yinson、Gamuda、SD Guthrie、AEON Creditなど、マレーシア証券取引所に上場する主要11社の最新動向をまとめてお伝えします。",
    "lang": "en",
    "companies": [
-    "AEON Credit",
-    "AEON"
+    "AEON Credit"
    ],
    "sectors": [
-    "finance",
-    "retail"
+    "finance"
    ],
    "topics": []
   },
@@ -2447,9 +2465,9 @@
    "date": "2026-09-29T16:07+08:00",
    "source": "Malay Mail",
    "link": "https://www.malaymail.com/news/life/2026/09/29/from-kuching-to-subang-jaya-toyotas-pickleball-tour-brings-malaysians-together/236997",
-   "title_ja": "クチンからスバン・ジャヤまで、トヨタのピックルボールツアーでマレーシア人が集まる",
+   "title_ja": "From Kuching to Subang Jaya, Toyota’s pickleball tour brings Malaysians together",
    "title": "From Kuching to Subang Jaya, Toyota’s pickleball tour brings Malaysians together",
-   "summary_ja": "スバンジャヤ、9月28日 — トヨタ・マレーシア・ピクルツアー2026が5都市での開催を終え、ピックルボールをもたらしました...",
+   "summary_ja": "SUBANG JAYA, Sept 28 &mdash; The Toyota Malaysia Pickle Tour 2026 has wrapped up its five-city run, bringing pickleball...",
    "lang": "en",
    "companies": [
     "Toyota"
