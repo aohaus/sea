@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-11-13T13:31:48+08:00",
+ "generated_at": "2026-12-04T11:14:45+08:00",
  "through": 2032,
  "sources": {
   "JP": {
@@ -80,10 +80,10 @@
     "2027"
    ],
    "official_error": null,
-   "computed": "holidays 0.108 (https://github.com/vacanza/holidays)"
+   "computed": "holidays 0.110 (https://github.com/vacanza/holidays)"
   },
   "MY": {
-   "computed": "holidays 0.108 (https://github.com/vacanza/holidays)",
+   "computed": "holidays 0.110 (https://github.com/vacanza/holidays)",
    "note": "Nationwide plus Kuala Lumpur. Check the yearly list of the Prime Minister's Department (Bahagian Kabinet, Perlembagaan dan Perhubungan Antara Kerajaan) for the gazetted dates."
   }
  },
