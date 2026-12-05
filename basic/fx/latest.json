@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-05T16:06:02+08:00",
+ "generated_at": "2026-12-06T04:46:21+08:00",
  "source": {
   "name": "Frankfurter (ECB reference rates)",
   "url": "https://api.frankfurter.dev/v1"
@@ -9,12 +9,6 @@
  "usd_jpy": 161.05,
  "myr_jpy": 38.455,
  "series": [
-  [
-   "2026-09-04",
-   4.0445,
-   156.25,
-   38.633
-  ],
   [
    "2026-09-07",
    4.046,
