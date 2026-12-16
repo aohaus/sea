@@ -61,7 +61,8 @@ NEA_SOURCE = "NEA (data.gov.sg) central region"
 NEA_SERIES = (("pm25", "nea_pm25", "pm25_one_hourly"), ("psi", "nea_psi", "psi_twenty_four_hourly"))
 NEA_BACKFILL_DAYS = 183   # the 6-month chart
 NEA_BACKFILL_PER_RUN = 10
-NEA_BUDGET = 90           # seconds for the older days
+NEA_GAP = 1.5  # seconds between NEA requests (the API answers 429 when asked too fast)
+NEA_BUDGET = 180  # seconds for the backfill in one run
 
 # Same ids and coordinates as haze/app.js.
 STATIONS = {
@@ -171,12 +172,24 @@ def fetch_doe_any() -> tuple[list[tuple], list[str]]:
         return got, [f"hourly table failed ({type(exc).__name__}: {exc}); used the current reading"] + notes
 
 
+def nea_get(url: str, tries: int = 3):
+    """GET with a pause between requests; on HTTP 429 wait (Retry-After, else 15 s, then 30 s) and try again."""
+    for n in range(tries):
+        time.sleep(NEA_GAP)
+        r = requests.get(url, headers=HEADERS, timeout=(10, 20))
+        if r.status_code != 429 or n == tries - 1:
+            r.raise_for_status()
+            return r
+        wait = r.headers.get("Retry-After", "")
+        time.sleep(min(60, int(wait)) if wait.isdigit() else 15 * (n + 1))
+    raise RuntimeError("unreachable")
+
+
 def fetch_nea_day(day: str) -> list[tuple]:
     """(slot, 'sgcentral', series, value, source) for one day (YYYY-MM-DD, UTC+8). Each slot takes its later hour."""
     out = []
     for ep, key, field in NEA_SERIES:
-        r = requests.get(NEA_URL.format(ep=ep, day=day), headers=HEADERS, timeout=(10, 20))
-        r.raise_for_status()
+        r = nea_get(NEA_URL.format(ep=ep, day=day))
         latest: dict[str, tuple[datetime, float]] = {}
         for it in (r.json().get("data") or {}).get("items") or []:
             v = ((it.get("readings") or {}).get(field) or {}).get("central")
@@ -232,7 +245,6 @@ def fetch_nea() -> tuple[list[tuple], list[str]]:
             filled.append(day)
         else:
             NEA_EMPTY.append(day)
-        time.sleep(0.5)
     SAMPLES["nea"] = f"{len(out)} readings; backfilled {len(filled)} days" + (f" ({filled[-1]}..{filled[0]})" if filled else "") + (f"; no data on {NEA_EMPTY}" if NEA_EMPTY else "")
     return out, notes
 
