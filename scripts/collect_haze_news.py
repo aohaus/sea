@@ -7,7 +7,10 @@ server-side: the site sends no CORS headers, so the page cannot read it from the
 
 Writes
   haze/data/news.json   {"generated_at", "source", "status", "items": [{id, date, source, link,
-                         title_ja, title, summary_ja, lang, tags}]}, newest first
+                         title_ja, title, summary_ja, lang, tags}]}, newest first: the last KEEP_DAYS
+                         days, which the page reads
+  haze/data/news/YYYY.json  {"items": [...]}: every article by year, kept for at least ARCHIVE_YEARS
+                         years (nothing is removed from these files)
 
 Each item keeps the outlet's link, the original title and Campur.ai's Japanese title and summary (the
 summary shortened), so the page shows the headline and sends readers to the outlet for the article.
@@ -36,6 +39,8 @@ BASE = "https://campur.ai.studio/api/archive/articles"
 HEADERS = {"User-Agent": "sea-haze-collector/0.1 (+https://github.com/aohaus/sea)"}
 MIN_AGE = timedelta(minutes=170)
 KEEP_DAYS = 90
+ARCHIVE = ROOT / "haze" / "data" / "news"
+ARCHIVE_YEARS = 5  # the yearly archives keep everything; this is the period they promise to keep
 MAX_ITEMS = 400
 SUMMARY_CHARS = 140
 
@@ -104,6 +109,21 @@ def to_item(a: dict) -> dict | None:
     }
 
 
+def archive(items: list[dict]) -> None:
+    """Add items to the yearly archives (one file per year of the article date); never removes any."""
+    by_year: dict[str, dict[str, dict]] = {}
+    for i in items:
+        by_year.setdefault(i["date"][:4], {})[i["link"]] = i
+    ARCHIVE.mkdir(parents=True, exist_ok=True)
+    for year, new in by_year.items():
+        path = ARCHIVE / f"{year}.json"
+        old = json.loads(path.read_text(encoding="utf-8")).get("items", []) if path.exists() else []
+        merged = {i["link"]: i for i in old}
+        merged.update(new)
+        out = sorted(merged.values(), key=lambda i: i["date"], reverse=True)
+        path.write_text(json.dumps({"items": out}, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+
+
 def main() -> int:
     now = datetime.now(TZ)
     old = json.loads(OUT.read_text(encoding="utf-8")) if OUT.exists() else {"items": []}
@@ -128,6 +148,9 @@ def main() -> int:
     cutoff = (now - timedelta(days=KEEP_DAYS)).isoformat()
     merged = {i["link"]: i for i in old.get("items", [])}
     merged.update(found)
+    # Everything found (and what news.json still had) also goes to the yearly archives, which keep it.
+    if found:
+        archive(list(merged.values()))
     seen, items = set(), []
     for i in sorted(merged.values(), key=lambda i: i["date"], reverse=True):
         key = (i["source"], i["title_ja"])

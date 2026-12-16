@@ -336,7 +336,7 @@
   // ---------- long periods (3 and 6 months, daily means) ----------
   // Real readings only, by slot: the monthly archives of the collector, the Open-Meteo history (one
   // request per station) and the real slots already in DATA. Simulated values are not used here.
-  const RANGES = { '1w': { days: 7, ja: '過去7日' }, '1m': { days: 30, ja: '過去30日' }, '3m': { days: 91, ja: '過去3か月' }, '6m': { days: 183, ja: '過去6か月' } };
+  const RANGES = { '1w': { days: 7, ja: '過去7日' }, '2w': { days: 14, ja: '過去14日' }, '1m': { days: 30, ja: '過去30日' }, '3m': { days: 91, ja: '過去3か月' }, '6m': { days: 183, ja: '過去6か月' } };
   const DAY = 86400e3;
   const DAYS = Array.from({ length: 183 }, (_, i) => slotKey(lastSlot - (182 - i) * DAY).slice(0, 10)); // oldest first
   const LONG = {}; // LONG[station][series] = Map(slotKey -> value)
@@ -1083,6 +1083,21 @@
   $('now-station').onchange = (e) => { const s = stationById.get(e.target.value); set({ city: s.city, station: s.id, located: false }); };
   $('locate').onclick = () => locate(true);
   document.querySelectorAll('#range-tabs [data-range]').forEach((b) => { b.onclick = () => set({ range: b.dataset.range }); });
+  // ⛶: the trend chart over the whole screen. Where the browser allows it (Android Chrome), real full
+  // screen turned sideways; elsewhere (iPhone Safari) the card covers the page and a hint asks to turn the phone.
+  const rangeCard = $('range-card');
+  const setFull = (on) => {
+    rangeCard.classList.toggle('range-full', on);
+    document.body.classList.toggle('range-locked', on);
+    $('range-full').textContent = on ? '✕ 閉じる' : '⛶ 拡大';
+    $('range-full').setAttribute('aria-pressed', String(on));
+    if (on && rangeCard.requestFullscreen && !document.fullscreenElement) {
+      rangeCard.requestFullscreen().then(() => screen.orientation?.lock?.('landscape')).catch(() => {});
+    } else if (!on && document.fullscreenElement) document.exitFullscreen().catch(() => {});
+  };
+  $('range-full').onclick = () => setFull(!rangeCard.classList.contains('range-full'));
+  document.addEventListener('fullscreenchange', () => { if (!document.fullscreenElement && rangeCard.classList.contains('range-full')) setFull(false); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && rangeCard.classList.contains('range-full')) setFull(false); });
   // The explanation shows on the first visit, then only from the 説明 button.
   const showIntro = (open) => { $('intro').classList.toggle('hidden', !open); $('intro-btn').setAttribute('aria-expanded', String(open)); };
   $('intro-btn').onclick = () => showIntro($('intro').classList.contains('hidden'));
