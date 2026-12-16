@@ -31,7 +31,7 @@ jobs:
           python-version: "3.12"
           cache: pip
       - run: pip install -r requirements.txt
-      - name: Collect DOE readings
+      - name: Collect DOE and NEA readings
         run: python scripts/collect_haze.py
       # Haze news from Campur.ai for the "アクションする" page. The script fetches only when
       # haze/data/news.json is about 3 hours old, so most hourly runs skip it.

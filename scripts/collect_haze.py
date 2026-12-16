@@ -6,6 +6,13 @@ Sources that a browser cannot fetch directly are read here, server-side:
                        station's Air Pollutant Index for the last 24 hours; each Haze Monitor station
                        takes the nearest DOE station (within MAX_KM). The slot gets the slot's later
                        hour. If the table fails, the map service's current reading is used instead.
+  nea_pm25, nea_psi    Singapore NEA (data.gov.sg v2 real-time API), central region: the PM2.5 one-hour
+                       reading and the 24-hour PSI. The API returns a whole day's readings for any date,
+                       so each run reads today and yesterday, and also fills older days of the last
+                       NEA_BACKFILL_DAYS that the archive does not have yet (NEA_BACKFILL_PER_RUN days
+                       per run, within NEA_BUDGET seconds, so the DOE readings are never held up).
+                       A day NEA has no readings for is recorded in the archive's "checked" list and
+                       not asked again.
 
 The workflow is scheduled hourly, but GitHub starts only some scheduled runs (3 or 4 a day in
 November 2026). Reading the last 24 hours on every run fills the slots that runs were skipped for.
@@ -32,6 +39,7 @@ from __future__ import annotations
 import json
 import math
 import sys
+import time
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
@@ -47,6 +55,14 @@ HEADERS = {"User-Agent": "sea-haze-collector/0.1 (+https://github.com/aohaus/sea
 DOE_HOURLY_URL = "https://eqms.doe.gov.my/api3/publicportalapims/apitablehourly"
 DOE_URL = ("https://eqms.doe.gov.my/api3/publicmapproxy/PUBLIC_DISPLAY/CAQM_MCAQM_Current_Reading/MapServer/0/query"
            "?where=1%3D1&outFields=*&f=json")
+
+NEA_URL = "https://api-open.data.gov.sg/v2/real-time/api/{ep}?date={day}"
+NEA_SOURCE = "NEA (data.gov.sg) central region"
+NEA_SERIES = (("pm25", "nea_pm25", "pm25_one_hourly"), ("psi", "nea_psi", "psi_twenty_four_hourly"))
+NEA_BACKFILL_DAYS = 183   # the 6-month chart
+NEA_BACKFILL_PER_RUN = 10
+NEA_GAP = 1.5  # seconds between NEA requests (the API answers 429 when asked too fast)
+NEA_BUDGET = 180  # seconds for the backfill in one run
 
 # Same ids and coordinates as haze/app.js.
 STATIONS = {
@@ -156,6 +172,83 @@ def fetch_doe_any() -> tuple[list[tuple], list[str]]:
         return got, [f"hourly table failed ({type(exc).__name__}: {exc}); used the current reading"] + notes
 
 
+def nea_get(url: str, tries: int = 3):
+    """GET with a pause between requests; on HTTP 429 wait (Retry-After, else 15 s, then 30 s) and try again."""
+    for n in range(tries):
+        time.sleep(NEA_GAP)
+        r = requests.get(url, headers=HEADERS, timeout=(10, 20))
+        if r.status_code != 429 or n == tries - 1:
+            r.raise_for_status()
+            return r
+        wait = r.headers.get("Retry-After", "")
+        time.sleep(min(60, int(wait)) if wait.isdigit() else 15 * (n + 1))
+    raise RuntimeError("unreachable")
+
+
+def fetch_nea_day(day: str) -> list[tuple]:
+    """(slot, 'sgcentral', series, value, source) for one day (YYYY-MM-DD, UTC+8). Each slot takes its later hour."""
+    out = []
+    for ep, key, field in NEA_SERIES:
+        r = nea_get(NEA_URL.format(ep=ep, day=day))
+        latest: dict[str, tuple[datetime, float]] = {}
+        for it in (r.json().get("data") or {}).get("items") or []:
+            v = ((it.get("readings") or {}).get(field) or {}).get("central")
+            if v is None:
+                continue
+            t = datetime.fromisoformat(str(it["timestamp"]))
+            slot = slot_of(t)
+            if slot not in latest or t > latest[slot][0]:
+                latest[slot] = (t, v)
+        out += [(slot, "sgcentral", key, v, NEA_SOURCE) for slot, (_, v) in sorted(latest.items())]
+    return out
+
+
+def nea_missing_days(now: datetime) -> list[str]:
+    """Days of the last NEA_BACKFILL_DAYS (before yesterday) with no NEA slot in the archive, newest first."""
+    have, checked = set(), set()
+    for path in (DATA / "archive").glob("*.json"):
+        arc = load(path, {"slots": {}})
+        have |= {k[:10] for k, by in arc.get("slots", {}).items() if "nea_pm25" in by.get("sgcentral", {})}
+        checked |= set(arc.get("checked", {}).get("nea", []))
+    days = [(now - timedelta(days=n)).strftime("%Y-%m-%d") for n in range(2, NEA_BACKFILL_DAYS + 1)]
+    return [d for d in days if d not in have and d not in checked]
+
+
+NEA_EMPTY: list[str] = []  # older days NEA returned nothing for (recorded so they are not asked again)
+
+
+def fetch_nea() -> tuple[list[tuple], list[str]]:
+    now = datetime.now(TZ)
+    out, notes = [], []
+    for n in (0, 1):  # today and yesterday, every run
+        day = (now - timedelta(days=n)).strftime("%Y-%m-%d")
+        try:
+            out += fetch_nea_day(day)
+        except Exception as exc:  # noqa: BLE001
+            notes.append(f"{day}: {type(exc).__name__}: {exc}")
+    if len(notes) == 2:
+        raise RuntimeError("; ".join(notes))
+    start, filled = time.monotonic(), []
+    for day in nea_missing_days(now)[:NEA_BACKFILL_PER_RUN]:
+        if time.monotonic() - start > NEA_BUDGET:
+            notes.append("backfill stopped at the time budget")
+            break
+        try:
+            got = fetch_nea_day(day)
+        except Exception as exc:  # noqa: BLE001 - try that day again next run
+            notes.append(f"backfill {day}: {type(exc).__name__}: {exc}")
+            if "429" in str(exc):
+                break
+            continue
+        if got:
+            out += got
+            filled.append(day)
+        else:
+            NEA_EMPTY.append(day)
+    SAMPLES["nea"] = f"{len(out)} readings; backfilled {len(filled)} days" + (f" ({filled[-1]}..{filled[0]})" if filled else "") + (f"; no data on {NEA_EMPTY}" if NEA_EMPTY else "")
+    return out, notes
+
+
 def load(path: Path, default):
     return json.loads(path.read_text(encoding="utf-8")) if path.exists() else default
 
@@ -169,7 +262,7 @@ def main() -> int:
     now = datetime.now(TZ)
     report = {"run_at": now.isoformat(timespec="seconds"), "sources": {}}
     readings = []
-    for name, fn in (("doe", fetch_doe_any),):
+    for name, fn in (("doe", fetch_doe_any), ("nea", fetch_nea)):
         try:
             got, notes = fn()
             readings += got
@@ -206,6 +299,14 @@ def main() -> int:
         arc["slots"].setdefault(slot, {}).setdefault(sid, {})[key] = value
         arc["meta"].setdefault(sid, {})[key] = source
         save(path, arc)
+
+    for day in NEA_EMPTY:
+        path = DATA / "archive" / f"{day[:7]}.json"
+        arc = load(path, {"slots": {}, "meta": {}})
+        arc.setdefault("checked", {}).setdefault("nea", [])
+        if day not in arc["checked"]["nea"]:
+            arc["checked"]["nea"] = sorted(arc["checked"]["nea"] + [day])
+            save(path, arc)
 
     # series.json: the last 168 slots up to the current one.
     last = now.replace(hour=now.hour - now.hour % 2, minute=0, second=0, microsecond=0)

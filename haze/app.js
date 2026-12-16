@@ -254,9 +254,11 @@
     // Only the last 15 days are fetched: the readings go over the simulated series, and the older slots
     // stay simulated (mode 'mixed', with the real slots marked).
     const overlay = (key, arr, note) => {
-      const cur = DATA.sgcentral[key], values = cur.values.slice(), real = new Set();
+      // Collected NEA slots (from the archive) stay; the browser's readings add the newest hours on top.
+      const cur = DATA.sgcentral[key], values = cur.values.slice();
+      const real = new Set(cur.collected ? [...SLOTS.keys()].filter((i) => isReal(cur, i)) : []);
       arr.forEach((v, i) => { if (v != null) { values[i] = v; real.add(i); } });
-      setLive('sgcentral', key, values, real.size === N ? 'live' : 'mixed', note + (real.size < N ? '。それより前は模擬値' : ''), false, real);
+      setLive('sgcentral', key, values, real.size === N ? 'live' : 'mixed', (cur.collected ? 'NEA（収集データ＋ブラウザ取得）' : note) + (real.size < N ? '。それより前は模擬値' : ''), cur.collected, real);
     };
     if (have(pm) >= W / 2) overlay('nea_pm25', pm, 'NEA（data.gov.sg）中部地域の1時間値');
     if (have(psi) >= W / 2) overlay('nea_psi', psi, 'NEA（data.gov.sg）中部地域の24時間 PSI');
@@ -333,15 +335,62 @@
     } catch (e) { STATUS.collector = { state: 'none', text: '' }; }
   }
 
+  // ---------- long periods (3 and 6 months, daily means) ----------
+  // Real readings only, by slot: the monthly archives of the collector, the Open-Meteo history (one
+  // request per station) and the real slots already in DATA. Simulated values are not used here.
+  const RANGES = { '1w': { days: 7, ja: '過去7日' }, '2w': { days: 14, ja: '過去14日' }, '1m': { days: 30, ja: '過去30日' }, '3m': { days: 91, ja: '過去3か月' }, '6m': { days: 183, ja: '過去6か月' } };
+  const DAY = 86400e3;
+  const DAYS = Array.from({ length: 183 }, (_, i) => slotKey(lastSlot - (182 - i) * DAY).slice(0, 10)); // oldest first
+  const LONG = {}; // LONG[station][series] = Map(slotKey -> value)
+  const LAST_KEY = slotKey(lastSlot);
+  let longState = 'idle'; // 'loading' | 'done'
+  const putLong = (st, key, k, v) => { if (v != null && isFinite(v)) ((LONG[st] ||= {})[key] ||= new Map()).set(k, v); };
+  async function loadLong() {
+    longState = 'loading';
+    const months = [...new Set(DAYS.map((d) => d.slice(0, 7)))];
+    const archives = months.map(async (m) => {
+      try {
+        const a = await fetchJson('data/archive/' + m + '.json', 15000);
+        for (const [k, byStation] of Object.entries(a.slots || {})) for (const [st, byKey] of Object.entries(byStation)) for (const [key, v] of Object.entries(byKey)) putLong(st, key, k, v);
+      } catch (e) { /* no archive for that month */ }
+    });
+    const models = STATIONS.map(async (st) => {
+      try {
+        const d = await fetchJson('https://air-quality-api.open-meteo.com/v1/air-quality?latitude=' + st.lat + '&longitude=' + st.lon
+          + '&hourly=pm2_5,pm10,us_aqi&start_date=' + DAYS[0] + '&end_date=' + DAYS[DAYS.length - 1] + '&timezone=Asia%2FSingapore', 30000);
+        const h = d.hourly;
+        h.time.forEach((t, j) => {
+          const k = t.slice(0, 13);
+          // The 2-hour slots only, as elsewhere on the page, and none after the latest slot (the rest of
+          // today is forecast).
+          if (Number(t.slice(11, 13)) % 2 || k > LAST_KEY) return;
+          putLong(st.id, 'om_pm25', k, h.pm2_5[j]); putLong(st.id, 'om_pm10', k, h.pm10[j]); putLong(st.id, 'om_aqi', k, h.us_aqi[j]);
+        });
+      } catch (e) { console.warn('Open-Meteo history', st.id, e); }
+    });
+    await Promise.all([...archives, ...models]);
+    longState = 'done';
+    render();
+  }
+  // Daily means of one line over the last `days` days (null for a day with fewer than 3 real slots).
+  function dailyMeans(l, days) {
+    const slots = new Map(LONG[l.station.id]?.[l.def.key] || []);
+    l.data.values.forEach((v, i) => { if (v != null && isReal(l.data, i)) slots.set(slotKey(SLOTS[i]), v); });
+    const sum = new Map();
+    for (const [k, v] of slots) { const d = k.slice(0, 10), s = sum.get(d) || [0, 0]; s[0] += v; s[1]++; sum.set(d, s); }
+    return DAYS.slice(-days).map((d) => { const s = sum.get(d); return s && s[1] >= 3 ? Math.round((s[0] / s[1]) * 10) / 10 : null; });
+  }
+
   // ---------- state ----------
   const DEFAULT = { city: 'kl', station: 'cheras', mode: 'indices', sources: ['A', 'B', 'C'], kinds: ['index', 'conc'],
     // WAQI is not archived (its terms of use), so without a viewer's token its lines are simulated only:
     // hidden by default, still available from the series chips.
-    hidden: ['waqi_aqi', 'waqi_pm25', 'om_pm10'], metric: 'om_aqi', places: STATIONS.map((s) => s.id), bands: 'auto', located: false };
+    hidden: ['waqi_aqi', 'waqi_pm25', 'om_pm10'], metric: 'om_aqi', places: STATIONS.map((s) => s.id), bands: 'auto', located: false, range: '1m' };
   let state = { ...DEFAULT };
   try { state = { ...DEFAULT, ...JSON.parse(localStorage.getItem('haze-ui') || '{}') }; } catch (e) { /* storage unavailable */ }
   if (!stationById.has(state.station)) state.station = DEFAULT.station;
   if (!METRICS.some((m) => m.key === state.metric)) state.metric = DEFAULT.metric;
+  if (!RANGES[state.range]) state.range = DEFAULT.range;
   const set = (patch) => { state = { ...state, ...patch }; try { localStorage.setItem('haze-ui', JSON.stringify(state)); } catch (e) { /* storage unavailable */ } render(); };
   const $ = (id) => document.getElementById(id);
   const css = (v) => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
@@ -670,6 +719,57 @@
     else charts[canvasId] = new Chart($(canvasId), { type: 'line', data: { labels, datasets }, options, plugins: [bandPlugin] });
   }
 
+  // The period-switch chart: 1W and 1M use the 2-hour chart above; 3M and 6M show daily means.
+  function renderRange(ls, bandsKey) {
+    document.querySelectorAll('#range-tabs [data-range]').forEach((b) => b.setAttribute('aria-selected', String(b.dataset.range === state.range)));
+    const r = RANGES[state.range];
+    if (r.days <= 30) {
+      $('range-note').textContent = r.ja + '・2時間ごと。模擬値の系列は凡例に「模擬」と付きます。';
+      renderTrend(ls, bandsKey, 'trendr', N - r.days * 12);
+      return;
+    }
+    if (longState === 'idle') loadLong();
+    const days = DAYS.slice(-r.days);
+    const grid = css('--grid'), muted = css('--muted'), fg = css('--fg');
+    const series = ls.map((l) => ({ l, vals: dailyMeans(l, r.days) }));
+    $('range-note').textContent = r.ja + '・日平均（実データのみ。模擬値は使いません）。データのない日は線が切れます。'
+      + (longState !== 'done' ? '　読み込み中…' : '');
+    const datasets = series.map(({ l, vals }) => ({
+      label: l.label + (vals.some((v) => v != null) ? '' : '（データなし）'),
+      data: vals, borderColor: l.color, backgroundColor: l.color,
+      yAxisID: l.def.kind === 'index' ? 'yIndex' : 'yConc',
+      borderWidth: 2, borderDash: l.def.kind === 'conc' ? [6, 3] : [],
+      pointRadius: 0, pointHoverRadius: 4, tension: 0.2, spanGaps: false, meta: l,
+    }));
+    const shown = series.map(({ l, vals }) => ({ ...l, data: { ...l.data, values: vals } }));
+    const hasIndex = ls.some((l) => l.def.kind === 'index'), hasConc = ls.some((l) => l.def.kind === 'conc');
+    const label = (d) => Number(d.slice(5, 7)) + '/' + Number(d.slice(8, 10));
+    const scales = {
+      // A label on the 1st of each month, and on the 15th when there is room.
+      x: { ticks: { color: muted, maxRotation: 0, autoSkip: false, font: { size: 11 },
+        callback(v, i) { const dd = days[i].slice(8, 10); return dd === '01' || (dd === '15' && this.chart.width >= r.days * 5) ? label(days[i]) : ''; } },
+        grid: { color: (c) => (c.index != null && days[c.index]?.slice(8, 10) === '01' ? grid : 'transparent') } },
+    };
+    if (hasIndex || !hasConc) scales.yIndex = { position: 'left', min: 0, max: axisMax(shown, 'index'), title: { display: true, text: '指数（AQI・API・PSI）', color: muted }, ticks: { color: muted }, grid: { color: grid } };
+    if (hasConc) scales.yConc = { position: hasIndex ? 'right' : 'left', min: 0, max: axisMax(shown, 'conc'), title: { display: true, text: '濃度 µg/m³', color: muted }, ticks: { color: muted }, grid: { color: hasIndex ? 'transparent' : grid } };
+    const options = {
+      responsive: true, maintainAspectRatio: false, animation: { duration: 250 },
+      interaction: { mode: 'index', intersect: false },
+      plugins: {
+        bands: { key: bandsKey },
+        legend: { position: 'bottom', labels: { color: fg, usePointStyle: true, pointStyle: 'line', boxWidth: 28, font: { size: 12 } } },
+        tooltip: { callbacks: {
+          title: (items) => (items.length ? days[items[0].dataIndex] + '（日平均）' : ''),
+          label: (item) => { const l = item.dataset.meta, v = item.parsed.y, cat = category(l.def.bands, v); return ' ' + l.label + '：' + fmt(v, l.def.unit) + (l.def.unit ? ' ' + l.def.unit : '') + (cat ? '（' + cat.ja + '）' : ''); },
+        } },
+      },
+      scales,
+    };
+    const labels = days.map(label), c = charts.trendr;
+    if (c) { c.data.labels = labels; c.data.datasets = datasets; c.options = options; c.update(); }
+    else charts.trendr = new Chart($('trendr'), { type: 'line', data: { labels, datasets }, options, plugins: [bandPlugin] });
+  }
+
   // ---------- last 7 days and the 5-day forecast ----------
   // 2-hour slots from 7 days back to 5 days ahead: the last 84 slots of SLOTS, then FSLOTS.
   const OSLOTS = [...SLOTS.slice(-84), ...FSLOTS];
@@ -957,6 +1057,10 @@
       const s = document.createElement('span'); const sw = document.createElement('span'); sw.className = 'swatch'; sw.style.background = css('--band-' + lv.tone);
       s.append(sw, lv.lo + '–' + (lv.hi === 500 ? '' : lv.hi) + ' ' + lv.ja + '（' + lv.en + '）'); return s;
     }) : []));
+    $('band-legendr').replaceChildren(...(b ? b.levels.map((lv) => {
+      const s = document.createElement('span'); const sw = document.createElement('span'); sw.className = 'swatch'; sw.style.background = css('--band-' + lv.tone);
+      s.append(sw, lv.lo + '–' + (lv.hi === 500 ? '' : lv.hi) + ' ' + lv.ja + '（' + lv.en + '）'); return s;
+    }) : []));
     $('band-legend30').replaceChildren(...(b ? b.levels.map((lv) => {
       const s = document.createElement('span'); const sw = document.createElement('span'); sw.className = 'swatch'; sw.style.background = css('--band-' + lv.tone);
       s.append(sw, lv.lo + '–' + (lv.hi === 500 ? '' : lv.hi) + ' ' + lv.ja + '（' + lv.en + '）'); return s;
@@ -966,6 +1070,7 @@
       ? st.ja + '（' + st.en + '）の指標を重ねています。実線は指数（左の軸）、破線は濃度（' + (ls.some((l) => l.def.kind === 'index') ? '右' : '左') + 'の軸、µg/m³）。模擬値の系列は凡例に「模擬」と付きます。'
       : (METRICS.find((m) => m.key === state.metric)?.ja || '') + 'を、選んだ地点どうしで比べています。';
     renderTiles(ls);
+    renderRange(ls, bandsKey);
     renderTrend(ls, bandsKey, 'trend30', 0);
     renderTrend(ls, bandsKey, 'trend', N - W);
     renderTrend(ls, bandsKey, 'trend7', N - 84);
@@ -979,6 +1084,22 @@
   document.querySelectorAll('[data-mode]').forEach((b) => { b.onclick = () => set({ mode: b.dataset.mode }); });
   $('now-station').onchange = (e) => { const s = stationById.get(e.target.value); set({ city: s.city, station: s.id, located: false }); };
   $('locate').onclick = () => locate(true);
+  document.querySelectorAll('#range-tabs [data-range]').forEach((b) => { b.onclick = () => set({ range: b.dataset.range }); });
+  // ⛶: the trend chart over the whole screen. Where the browser allows it (Android Chrome), real full
+  // screen turned sideways; elsewhere (iPhone Safari) the card covers the page and a hint asks to turn the phone.
+  const rangeCard = $('range-card');
+  const setFull = (on) => {
+    rangeCard.classList.toggle('range-full', on);
+    document.body.classList.toggle('range-locked', on);
+    $('range-full').textContent = on ? '✕ 閉じる' : '⛶ 拡大';
+    $('range-full').setAttribute('aria-pressed', String(on));
+    if (on && rangeCard.requestFullscreen && !document.fullscreenElement) {
+      rangeCard.requestFullscreen().then(() => screen.orientation?.lock?.('landscape')).catch(() => {});
+    } else if (!on && document.fullscreenElement) document.exitFullscreen().catch(() => {});
+  };
+  $('range-full').onclick = () => setFull(!rangeCard.classList.contains('range-full'));
+  document.addEventListener('fullscreenchange', () => { if (!document.fullscreenElement && rangeCard.classList.contains('range-full')) setFull(false); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && rangeCard.classList.contains('range-full')) setFull(false); });
   // The explanation shows on the first visit, then only from the 説明 button.
   const showIntro = (open) => { $('intro').classList.toggle('hidden', !open); $('intro-btn').setAttribute('aria-expanded', String(open)); };
   $('intro-btn').onclick = () => showIntro($('intro').classList.contains('hidden'));
