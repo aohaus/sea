@@ -340,6 +340,7 @@
   const DAY = 86400e3;
   const DAYS = Array.from({ length: 183 }, (_, i) => slotKey(lastSlot - (182 - i) * DAY).slice(0, 10)); // oldest first
   const LONG = {}; // LONG[station][series] = Map(slotKey -> value)
+  const LAST_KEY = slotKey(lastSlot);
   let longState = 'idle'; // 'loading' | 'done'
   const putLong = (st, key, k, v) => { if (v != null && isFinite(v)) ((LONG[st] ||= {})[key] ||= new Map()).set(k, v); };
   async function loadLong() {
@@ -357,8 +358,10 @@
           + '&hourly=pm2_5,pm10,us_aqi&start_date=' + DAYS[0] + '&end_date=' + DAYS[DAYS.length - 1] + '&timezone=Asia%2FSingapore', 30000);
         const h = d.hourly;
         h.time.forEach((t, j) => {
-          if (Number(t.slice(11, 13)) % 2) return; // the 2-hour slots only, as elsewhere on the page
           const k = t.slice(0, 13);
+          // The 2-hour slots only, as elsewhere on the page, and none after the latest slot (the rest of
+          // today is forecast).
+          if (Number(t.slice(11, 13)) % 2 || k > LAST_KEY) return;
           putLong(st.id, 'om_pm25', k, h.pm2_5[j]); putLong(st.id, 'om_pm10', k, h.pm10[j]); putLong(st.id, 'om_aqi', k, h.us_aqi[j]);
         });
       } catch (e) { console.warn('Open-Meteo history', st.id, e); }
