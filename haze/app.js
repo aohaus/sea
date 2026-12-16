@@ -254,9 +254,11 @@
     // Only the last 15 days are fetched: the readings go over the simulated series, and the older slots
     // stay simulated (mode 'mixed', with the real slots marked).
     const overlay = (key, arr, note) => {
-      const cur = DATA.sgcentral[key], values = cur.values.slice(), real = new Set();
+      // Collected NEA slots (from the archive) stay; the browser's readings add the newest hours on top.
+      const cur = DATA.sgcentral[key], values = cur.values.slice();
+      const real = new Set(cur.collected ? [...SLOTS.keys()].filter((i) => isReal(cur, i)) : []);
       arr.forEach((v, i) => { if (v != null) { values[i] = v; real.add(i); } });
-      setLive('sgcentral', key, values, real.size === N ? 'live' : 'mixed', note + (real.size < N ? '。それより前は模擬値' : ''), false, real);
+      setLive('sgcentral', key, values, real.size === N ? 'live' : 'mixed', (cur.collected ? 'NEA（収集データ＋ブラウザ取得）' : note) + (real.size < N ? '。それより前は模擬値' : ''), cur.collected, real);
     };
     if (have(pm) >= W / 2) overlay('nea_pm25', pm, 'NEA（data.gov.sg）中部地域の1時間値');
     if (have(psi) >= W / 2) overlay('nea_psi', psi, 'NEA（data.gov.sg）中部地域の24時間 PSI');
