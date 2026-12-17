@@ -684,22 +684,22 @@
       ctx.save();
       ctx.font = '600 10.5px sans-serif';
       chart.data.datasets.forEach((ds, di) => {
-        const st = ds.stats;
+        const st = ds.stats, color = ds.meta.color;
         if (!st || !chart.isDatasetVisible(di)) return;
         const y = chart.scales[ds.yAxisID], x = chart.scales.x;
         if (!y) return;
         const unit = ds.meta.def.unit, num = (v) => fmt(v, unit);
         // Mean: a faint dashed line across the chart.
         const ym = y.getPixelForValue(st.mean);
-        ctx.globalAlpha = 0.55; ctx.strokeStyle = ds.borderColor; ctx.lineWidth = 1; ctx.setLineDash([2, 4]);
+        ctx.globalAlpha = 0.55; ctx.strokeStyle = color; ctx.lineWidth = 1; ctx.setLineDash([2, 4]);
         ctx.beginPath(); ctx.moveTo(a.left, ym); ctx.lineTo(a.right, ym); ctx.stroke();
-        ctx.setLineDash([]); ctx.globalAlpha = 0.9; ctx.fillStyle = ds.borderColor;
+        ctx.setLineDash([]); ctx.globalAlpha = 0.9; ctx.fillStyle = color;
         place('平均 ' + num(st.mean), a.right - 2, [ym - 3, ym + 12, ym - 15, ym + 24], 'right');
         // Highest reading: a ringed dot and its value and date.
         const xp = x.getPixelForValue(st.maxI), yp = y.getPixelForValue(st.maxV);
-        ctx.globalAlpha = 1; ctx.lineWidth = 2; ctx.strokeStyle = ds.borderColor; ctx.fillStyle = css('--panel') || '#fff';
+        ctx.globalAlpha = 1; ctx.lineWidth = 1.5; ctx.strokeStyle = color; ctx.fillStyle = css('--panel') || '#fff';
         ctx.beginPath(); ctx.arc(xp, yp, 4, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-        ctx.fillStyle = ds.borderColor;
+        ctx.fillStyle = color;
         place('最高 ' + num(st.maxV) + '（' + st.when + '）', xp, [yp - 8, yp + 17, yp - 20, yp + 29], 'center');
       });
       ctx.restore();
@@ -713,7 +713,7 @@
       const u = ds.meta.def.unit, num = (v) => fmt(v, u) + (u ? ' ' + u : '');
       const el = document.createElement('span');
       const dot = document.createElement('span');
-      dot.textContent = '● '; dot.style.color = ds.borderColor;
+      dot.textContent = '● '; dot.style.color = ds.meta.color;
       el.append(dot, ds.meta.label + '　平均 ' + num(ds.stats.mean) + '・最高 ' + num(ds.stats.maxV) + '（' + longWhen(ds.stats.maxI) + '）');
       return el;
     }));
@@ -727,6 +727,7 @@
     const step = kind === 'index' ? 50 : 25;
     return Math.max(kind === 'index' ? 150 : 75, Math.ceil((m * 1.08) / step) * step);
   };
+  const LINE_ALPHA = 'cc'; // about 80% opacity
   // The trend charts: 30, 14 and 7 days (from = the first slot shown).
   const charts = {};
   function renderTrend(ls, bandsKey, canvasId = 'trend', from = 0) {
@@ -736,13 +737,14 @@
     const grid = css('--grid'), muted = css('--muted'), fg = css('--fg');
     const datasets = ls.map((l) => ({
       label: legendLabel(l),
-      data: vals(l), borderColor: l.color, backgroundColor: l.color,
+      // Thin, slightly see-through lines (LINE_ALPHA) so overlapping series and the bands stay readable.
+      data: vals(l), borderColor: l.color + LINE_ALPHA, backgroundColor: l.color + LINE_ALPHA,
       yAxisID: l.def.kind === 'index' ? 'yIndex' : 'yConc',
-      borderWidth: l.data.mode === 'sim' ? 1.6 : 2.2,
+      borderWidth: l.data.mode === 'sim' ? 1 : 1.4,
       borderDash: l.def.kind === 'conc' ? [6, 3] : [],
       // In a partly real series, real readings get a dot and the simulated stretches are faded.
-      pointRadius: (ctx) => (l.data.mode === 'mixed' && isReal(l.data, at(ctx.dataIndex)) ? (l.data.real.size === 1 ? 5 : 2.5) : 0),
-      segment: l.data.mode === 'mixed' ? { borderColor: (ctx) => (isReal(l.data, at(ctx.p0DataIndex)) && isReal(l.data, at(ctx.p1DataIndex)) ? l.color : l.color + '55') } : undefined,
+      pointRadius: (ctx) => (l.data.mode === 'mixed' && isReal(l.data, at(ctx.dataIndex)) ? (l.data.real.size === 1 ? 4 : 1.3) : 0),
+      segment: l.data.mode === 'mixed' ? { borderColor: (ctx) => (isReal(l.data, at(ctx.p0DataIndex)) && isReal(l.data, at(ctx.p1DataIndex)) ? l.color + LINE_ALPHA : l.color + '55') } : undefined,
       pointHoverRadius: 4, tension: 0.25, spanGaps: false,
       meta: l,
     }));
@@ -811,9 +813,9 @@
       + (longState !== 'done' ? '　読み込み中…' : '');
     const datasets = series.map(({ l, vals }) => ({
       label: l.label + (vals.some((v) => v != null) ? '' : '（データなし）'),
-      data: vals, borderColor: l.color, backgroundColor: l.color,
+      data: vals, borderColor: l.color + LINE_ALPHA, backgroundColor: l.color,
       yAxisID: l.def.kind === 'index' ? 'yIndex' : 'yConc',
-      borderWidth: 2, borderDash: l.def.kind === 'conc' ? [6, 3] : [],
+      borderWidth: 1.4, borderDash: l.def.kind === 'conc' ? [6, 3] : [],
       pointRadius: 0, pointHoverRadius: 4, tension: 0.2, spanGaps: false, meta: l,
     }));
     const label = (d) => Number(d.slice(5, 7)) + '/' + Number(d.slice(8, 10));
