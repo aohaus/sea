@@ -653,6 +653,72 @@
     },
   };
 
+  // The period-switch chart: each shown line gets a faint dashed line at its mean and a dot at its highest
+  // reading, with small labels. Only real readings count (simulated stretches are left out).
+  const statsOf = (vals, ok = () => true) => {
+    let sum = 0, n = 0, maxI = -1;
+    vals.forEach((v, i) => { if (v == null || !isFinite(v) || !ok(i)) return; sum += v; n++; if (maxI < 0 || v > vals[maxI]) maxI = i; });
+    return n ? { mean: sum / n, maxI, maxV: vals[maxI] } : null;
+  };
+  const statsPlugin = {
+    id: 'stats',
+    afterDatasetsDraw(chart, _args, opts) {
+      if (!opts.on) return;
+      const { ctx, chartArea: a } = chart, taken = [];
+      const free = (r) => !taken.some((t) => r.x < t.x + t.w && t.x < r.x + r.w && r.y < t.y + t.h && t.y < r.y + r.h);
+      // Put a label at the first free spot among the candidate y positions.
+      const place = (text, x, ys, align) => {
+        const w = ctx.measureText(text).width + 4, h = 12;
+        let left = align === 'right' ? x - w : align === 'center' ? x - w / 2 : x;
+        left = Math.max(a.left + 1, Math.min(a.right - w - 1, left));
+        for (const y of ys) {
+          const r = { x: left, y: y - h + 2, w, h };
+          if (r.y < a.top || r.y + h > a.bottom || !free(r)) continue;
+          taken.push(r);
+          // A halo in the card colour keeps the text readable over the lines.
+          ctx.textAlign = 'left'; ctx.lineJoin = 'round'; ctx.lineWidth = 4; ctx.strokeStyle = css('--panel') || '#fff';
+          ctx.strokeText(text, left + 2, y); ctx.fillText(text, left + 2, y);
+          return;
+        }
+      };
+      ctx.save();
+      ctx.font = '600 10.5px sans-serif';
+      chart.data.datasets.forEach((ds, di) => {
+        const st = ds.stats, color = ds.meta.color;
+        if (!st || !chart.isDatasetVisible(di)) return;
+        const y = chart.scales[ds.yAxisID], x = chart.scales.x;
+        if (!y) return;
+        const unit = ds.meta.def.unit, num = (v) => fmt(v, unit);
+        // Mean: a faint dashed line across the chart.
+        const ym = y.getPixelForValue(st.mean);
+        ctx.globalAlpha = 0.55; ctx.strokeStyle = color; ctx.lineWidth = 1; ctx.setLineDash([2, 4]);
+        ctx.beginPath(); ctx.moveTo(a.left, ym); ctx.lineTo(a.right, ym); ctx.stroke();
+        ctx.setLineDash([]); ctx.globalAlpha = 0.9; ctx.fillStyle = color;
+        place('平均 ' + num(st.mean), a.right - 2, [ym - 3, ym + 12, ym - 15, ym + 24], 'right');
+        // Highest reading: a ringed dot and its value and date.
+        const xp = x.getPixelForValue(st.maxI), yp = y.getPixelForValue(st.maxV);
+        ctx.globalAlpha = 1; ctx.lineWidth = 1.5; ctx.strokeStyle = color; ctx.fillStyle = css('--panel') || '#fff';
+        ctx.beginPath(); ctx.arc(xp, yp, 4, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = color;
+        place('最高 ' + num(st.maxV) + '（' + st.when + '）', xp, [yp - 8, yp + 17, yp - 20, yp + 29], 'center');
+      });
+      ctx.restore();
+    },
+  };
+  // The same figures as text under the chart (easier to read on a phone).
+  function renderRangeStats(datasets, longWhen) {
+    const box = $('range-stats');
+    if (!box) return;
+    box.replaceChildren(...datasets.filter((ds) => ds.stats).map((ds) => {
+      const u = ds.meta.def.unit, num = (v) => fmt(v, u) + (u ? ' ' + u : '');
+      const el = document.createElement('span');
+      const dot = document.createElement('span');
+      dot.textContent = '● '; dot.style.color = ds.meta.color;
+      el.append(dot, ds.meta.label + '　平均 ' + num(ds.stats.mean) + '・最高 ' + num(ds.stats.maxV) + '（' + longWhen(ds.stats.maxI) + '）');
+      return el;
+    }));
+  }
+
   let diur = null;
   // Legends say when a line is (partly) simulated, so averages of simulated values are not read as measurements.
   const legendLabel = (l) => l.label + (l.data.mode === 'sim' ? '（模擬）' : l.data.mode === 'mixed' ? '（一部実データ）' : '');
@@ -661,6 +727,7 @@
     const step = kind === 'index' ? 50 : 25;
     return Math.max(kind === 'index' ? 150 : 75, Math.ceil((m * 1.08) / step) * step);
   };
+  const LINE_ALPHA = 'cc'; // about 80% opacity
   // The trend charts: 30, 14 and 7 days (from = the first slot shown).
   const charts = {};
   function renderTrend(ls, bandsKey, canvasId = 'trend', from = 0) {
@@ -670,16 +737,25 @@
     const grid = css('--grid'), muted = css('--muted'), fg = css('--fg');
     const datasets = ls.map((l) => ({
       label: legendLabel(l),
-      data: vals(l), borderColor: l.color, backgroundColor: l.color,
+      // Thin, slightly see-through lines (LINE_ALPHA) so overlapping series and the bands stay readable.
+      data: vals(l), borderColor: l.color + LINE_ALPHA, backgroundColor: l.color + LINE_ALPHA,
       yAxisID: l.def.kind === 'index' ? 'yIndex' : 'yConc',
-      borderWidth: l.data.mode === 'sim' ? 1.6 : 2.2,
+      borderWidth: l.data.mode === 'sim' ? 1 : 1.4,
       borderDash: l.def.kind === 'conc' ? [6, 3] : [],
       // In a partly real series, real readings get a dot and the simulated stretches are faded.
-      pointRadius: (ctx) => (l.data.mode === 'mixed' && isReal(l.data, at(ctx.dataIndex)) ? (l.data.real.size === 1 ? 5 : 2.5) : 0),
-      segment: l.data.mode === 'mixed' ? { borderColor: (ctx) => (isReal(l.data, at(ctx.p0DataIndex)) && isReal(l.data, at(ctx.p1DataIndex)) ? l.color : l.color + '55') } : undefined,
+      pointRadius: (ctx) => (l.data.mode === 'mixed' && isReal(l.data, at(ctx.dataIndex)) ? (l.data.real.size === 1 ? 4 : 1.3) : 0),
+      segment: l.data.mode === 'mixed' ? { borderColor: (ctx) => (isReal(l.data, at(ctx.p0DataIndex)) && isReal(l.data, at(ctx.p1DataIndex)) ? l.color + LINE_ALPHA : l.color + '55') } : undefined,
       pointHoverRadius: 4, tension: 0.25, spanGaps: false,
       meta: l,
     }));
+    if (canvasId === 'trendr') {
+      datasets.forEach((ds) => {
+        const l = ds.meta, st = statsOf(ds.data, (i) => isReal(l.data, at(i)));
+        if (st) st.when = shortLabel(SLOTS[at(st.maxI)]).split(' ')[0];
+        ds.stats = st;
+      });
+      renderRangeStats(datasets, (i) => { const [d, h] = shortLabel(SLOTS[at(i)]).split(' '); return d + ' ' + Number(h.slice(0, 2)) + '時ごろ'; });
+    }
     const scales = {
       // A date label at midnight; every day on wide screens, every 2nd or 3rd day on narrow ones.
       x: { ticks: { color: muted, maxRotation: 0, autoSkip: false, font: { size: 11 },
@@ -699,6 +775,7 @@
       interaction: { mode: 'index', intersect: false },
       plugins: {
         bands: { key: bandsKey },
+        stats: { on: canvasId === 'trendr' },
         legend: { position: 'bottom', labels: { color: fg, usePointStyle: true, pointStyle: 'line', boxWidth: 28, font: { size: 12 } } },
         tooltip: {
           callbacks: {
@@ -716,7 +793,7 @@
     };
     const labels = SLOTS.slice(from).map(shortLabel), c = charts[canvasId];
     if (c) { c.data.labels = labels; c.data.datasets = datasets; c.options = options; c.update(); }
-    else charts[canvasId] = new Chart($(canvasId), { type: 'line', data: { labels, datasets }, options, plugins: [bandPlugin] });
+    else charts[canvasId] = new Chart($(canvasId), { type: 'line', data: { labels, datasets }, options, plugins: [bandPlugin, statsPlugin] });
   }
 
   // The period-switch chart: 1W and 1M use the 2-hour chart above; 3M and 6M show daily means.
@@ -736,14 +813,16 @@
       + (longState !== 'done' ? '　読み込み中…' : '');
     const datasets = series.map(({ l, vals }) => ({
       label: l.label + (vals.some((v) => v != null) ? '' : '（データなし）'),
-      data: vals, borderColor: l.color, backgroundColor: l.color,
+      data: vals, borderColor: l.color + LINE_ALPHA, backgroundColor: l.color,
       yAxisID: l.def.kind === 'index' ? 'yIndex' : 'yConc',
-      borderWidth: 2, borderDash: l.def.kind === 'conc' ? [6, 3] : [],
+      borderWidth: 1.4, borderDash: l.def.kind === 'conc' ? [6, 3] : [],
       pointRadius: 0, pointHoverRadius: 4, tension: 0.2, spanGaps: false, meta: l,
     }));
+    const label = (d) => Number(d.slice(5, 7)) + '/' + Number(d.slice(8, 10));
+    datasets.forEach((ds) => { const st = statsOf(ds.data); if (st) st.when = label(days[st.maxI]); ds.stats = st; });
+    renderRangeStats(datasets, (i) => label(days[i]) + '・日平均');
     const shown = series.map(({ l, vals }) => ({ ...l, data: { ...l.data, values: vals } }));
     const hasIndex = ls.some((l) => l.def.kind === 'index'), hasConc = ls.some((l) => l.def.kind === 'conc');
-    const label = (d) => Number(d.slice(5, 7)) + '/' + Number(d.slice(8, 10));
     const scales = {
       // A label on the 1st of each month, and on the 15th when there is room.
       x: { ticks: { color: muted, maxRotation: 0, autoSkip: false, font: { size: 11 },
@@ -757,6 +836,7 @@
       interaction: { mode: 'index', intersect: false },
       plugins: {
         bands: { key: bandsKey },
+        stats: { on: true },
         legend: { position: 'bottom', labels: { color: fg, usePointStyle: true, pointStyle: 'line', boxWidth: 28, font: { size: 12 } } },
         tooltip: { callbacks: {
           title: (items) => (items.length ? days[items[0].dataIndex] + '（日平均）' : ''),
@@ -767,7 +847,7 @@
     };
     const labels = days.map(label), c = charts.trendr;
     if (c) { c.data.labels = labels; c.data.datasets = datasets; c.options = options; c.update(); }
-    else charts.trendr = new Chart($('trendr'), { type: 'line', data: { labels, datasets }, options, plugins: [bandPlugin] });
+    else charts.trendr = new Chart($('trendr'), { type: 'line', data: { labels, datasets }, options, plugins: [bandPlugin, statsPlugin] });
   }
 
   // ---------- last 7 days and the 5-day forecast ----------

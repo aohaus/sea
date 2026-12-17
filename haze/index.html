@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap">
-<link rel="stylesheet" href="haze.css?v=20261217a">
+<link rel="stylesheet" href="haze.css?v=20261217b">
 <script>
   // Theme before first paint (auto / light / dark; a per-viewer convenience).
   try { const t = localStorage.getItem('haze-theme'); if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t; } catch (e) { /* storage unavailable */ }
@@ -126,6 +126,7 @@
     <p id="range-note" class="note"></p>
     <p class="rotate-hint note">📱 スマホを横向きにすると、グラフを大きく見られます。</p>
     <div class="chart-box relative h-[min(60vh,440px)] min-h-[300px]"><canvas id="trendr" role="img" aria-label="大気質指標の推移（期間を切り替え）"></canvas></div>
+    <p id="range-stats" class="flex flex-wrap gap-x-4 gap-y-0.5 text-[.75rem] text-muted"></p>
     <div id="band-legendr" class="flex flex-wrap gap-x-4 gap-y-1 text-[.75rem] text-muted"></div>
   </section>
 
@@ -213,6 +214,6 @@
   <a class="step" href="actions.html"><b>3</b>アクションする<span class="en">Act</span></a>
 </nav>
 <script src="vendor/chart-4.4.1.umd.min.js"></script>
-<script src="app.js?v=20261217b"></script>
+<script src="app.js?v=20261217d"></script>
 </body>
 </html>
