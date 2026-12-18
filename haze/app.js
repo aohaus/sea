@@ -727,6 +727,13 @@
     const step = kind === 'index' ? 50 : 25;
     return Math.max(kind === 'index' ? 150 : 75, Math.ceil((m * 1.08) / step) * step);
   };
+  // The period-switch chart keeps the same axes for every period (index 0–250, concentration 0–175 µg/m³),
+  // so periods can be compared by eye; an axis grows only if a reading goes above it.
+  const RANGE_AXIS = { index: 250, conc: 175 };
+  const fixedMax = (ls, kind) => {
+    const m = Math.max(0, ...ls.filter((l) => l.def.kind === kind).flatMap((l) => l.data.values.filter((v) => v != null)));
+    return m > RANGE_AXIS[kind] ? axisMax(ls, kind) : RANGE_AXIS[kind];
+  };
   const LINE_ALPHA = 'cc'; // about 80% opacity
   // The trend charts: 30, 14 and 7 days (from = the first slot shown).
   const charts = {};
@@ -768,8 +775,9 @@
     };
     // Axes fit the period shown.
     const shown = ls.map((l) => ({ ...l, data: { ...l.data, values: vals(l) } }));
-    if (hasIndex || !hasConc) scales.yIndex = { position: 'left', min: 0, max: axisMax(shown, 'index'), title: { display: true, text: '指数（AQI・API・PSI）', color: muted }, ticks: { color: muted }, grid: { color: grid } };
-    if (hasConc) scales.yConc = { position: hasIndex ? 'right' : 'left', min: 0, max: axisMax(shown, 'conc'), title: { display: true, text: '濃度 µg/m³', color: muted }, ticks: { color: muted }, grid: { color: hasIndex ? 'transparent' : grid } };
+    const yMax = canvasId === 'trendr' ? fixedMax : axisMax;
+    if (hasIndex || !hasConc) scales.yIndex = { position: 'left', min: 0, max: yMax(shown, 'index'), title: { display: true, text: '指数（AQI・API・PSI）', color: muted }, ticks: { color: muted }, grid: { color: grid } };
+    if (hasConc) scales.yConc = { position: hasIndex ? 'right' : 'left', min: 0, max: yMax(shown, 'conc'), title: { display: true, text: '濃度 µg/m³', color: muted }, ticks: { color: muted }, grid: { color: hasIndex ? 'transparent' : grid } };
     const options = {
       responsive: true, maintainAspectRatio: false, animation: { duration: 250 },
       interaction: { mode: 'index', intersect: false },
@@ -822,6 +830,7 @@
     datasets.forEach((ds) => { const st = statsOf(ds.data); if (st) st.when = label(days[st.maxI]); ds.stats = st; });
     renderRangeStats(datasets, (i) => label(days[i]) + '・日平均');
     const shown = series.map(({ l, vals }) => ({ ...l, data: { ...l.data, values: vals } }));
+    const yMax = fixedMax;
     const hasIndex = ls.some((l) => l.def.kind === 'index'), hasConc = ls.some((l) => l.def.kind === 'conc');
     const scales = {
       // A label on the 1st of each month, and on the 15th when there is room.
@@ -829,8 +838,8 @@
         callback(v, i) { const dd = days[i].slice(8, 10); return dd === '01' || (dd === '15' && this.chart.width >= r.days * 5) ? label(days[i]) : ''; } },
         grid: { color: (c) => (c.index != null && days[c.index]?.slice(8, 10) === '01' ? grid : 'transparent') } },
     };
-    if (hasIndex || !hasConc) scales.yIndex = { position: 'left', min: 0, max: axisMax(shown, 'index'), title: { display: true, text: '指数（AQI・API・PSI）', color: muted }, ticks: { color: muted }, grid: { color: grid } };
-    if (hasConc) scales.yConc = { position: hasIndex ? 'right' : 'left', min: 0, max: axisMax(shown, 'conc'), title: { display: true, text: '濃度 µg/m³', color: muted }, ticks: { color: muted }, grid: { color: hasIndex ? 'transparent' : grid } };
+    if (hasIndex || !hasConc) scales.yIndex = { position: 'left', min: 0, max: yMax(shown, 'index'), title: { display: true, text: '指数（AQI・API・PSI）', color: muted }, ticks: { color: muted }, grid: { color: grid } };
+    if (hasConc) scales.yConc = { position: hasIndex ? 'right' : 'left', min: 0, max: yMax(shown, 'conc'), title: { display: true, text: '濃度 µg/m³', color: muted }, ticks: { color: muted }, grid: { color: hasIndex ? 'transparent' : grid } };
     const options = {
       responsive: true, maintainAspectRatio: false, animation: { duration: 250 },
       interaction: { mode: 'index', intersect: false },
