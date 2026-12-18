@@ -1,19 +1,19 @@
 {
-  "run_at": "2026-12-18T13:00:10+08:00",
+  "run_at": "2026-12-18T19:07:02+08:00",
   "sources": {
     "doe": {
       "status": "ok",
-      "readings": 78,
+      "readings": 72,
       "notes": []
     },
     "nea": {
       "status": "ok",
-      "readings": 278,
+      "readings": 284,
       "notes": []
     }
   },
   "time_samples": {
-    "doe_hourly": "DOE Cheras, W.P. KUALA LUMPUR (CA16W, API): 13 slots, latest 2026-12-18T12 = 51 (hour 2026-12-18T12:00:00+08:00)",
-    "nea": "278 readings; backfilled 10 days (2026-09-26..2026-10-05)"
+    "doe_hourly": "DOE Cheras, W.P. KUALA LUMPUR (CA16W, API): 12 slots, latest 2026-12-18T18 = 44 (hour 2026-12-18T18:00:00+08:00)",
+    "nea": "284 readings; backfilled 10 days (2026-09-16..2026-09-25)"
   }
 }
