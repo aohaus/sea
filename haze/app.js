@@ -104,7 +104,7 @@
   const psiIndex = (pm) => interp(PSI_PM25, pm, 1);
 
   // ---------- time slots (UTC+8, every 2 hours) ----------
-  // N: 30 days of 2-hour slots (the 30-day chart); W: the last 14 days, which the summary, the diurnal
+  // N: 30 days of 2-hour slots (the trend chart's 1M); W: the last 14 days, which the summary, the diurnal
   // profile, the tiles' maximum and the comparison with "usual" use.
   const N = 360, W = 168, STEP = 2 * 3600e3, TZ = 8 * 3600e3;
   const nowMs = Date.now();
@@ -385,21 +385,21 @@
   const DEFAULT = { city: 'kl', station: 'cheras', mode: 'indices', sources: ['A', 'B', 'C'], kinds: ['index', 'conc'],
     // WAQI is not archived (its terms of use), so without a viewer's token its lines are simulated only:
     // hidden by default, still available from the series chips.
-    hidden: ['waqi_aqi', 'waqi_pm25', 'om_pm10'], metric: 'om_aqi', places: STATIONS.map((s) => s.id), bands: 'auto', located: false, range: '1m', span: '2w' };
+    hidden: ['waqi_aqi', 'waqi_pm25', 'om_pm10'], metric: 'om_aqi', places: STATIONS.map((s) => s.id), bands: 'auto', located: false, period: '2w' };
   let state = { ...DEFAULT };
   try { state = { ...DEFAULT, ...JSON.parse(localStorage.getItem('haze-ui') || '{}') }; } catch (e) { /* storage unavailable */ }
   if (!stationById.has(state.station)) state.station = DEFAULT.station;
   if (!METRICS.some((m) => m.key === state.metric)) state.metric = DEFAULT.metric;
-  if (!RANGES[state.range]) state.range = DEFAULT.range;
+  // One period (the bar at the top) for the trend chart, the diurnal profile, the summary and the comparisons.
+  if (!RANGES[state.period]) state.period = DEFAULT.period;
   // The diurnal profile and the summary table share one period (2-hour slots back from the latest).
   // 1W–1M use the 2-hour series on the page; 3M and 6M use real readings only (the monthly archives,
   // Open-Meteo's history and the real slots on the page), loaded on first use.
   const SPANS = { '1w': { slots: 84, ja: '過去7日' }, '2w': { slots: W, ja: '過去14日' }, '1m': { slots: N, ja: '過去30日' },
     '3m': { days: 91, ja: '過去3か月' }, '6m': { days: 183, ja: '過去6か月' } };
-  if (!SPANS[state.span]) state.span = DEFAULT.span;
   // [hour, value] pairs of one line over the chosen period.
   function spanValues(l) {
-    const sp = SPANS[state.span];
+    const sp = SPANS[state.period];
     if (sp.slots) return l.data.values.map((v, i) => [slotHour(SLOTS[i]), v]).slice(-sp.slots).filter(([, v]) => v != null);
     const slots = new Map(LONG[l.station.id]?.[l.def.key] || []);
     l.data.values.forEach((v, i) => { if (v != null && isReal(l.data, i)) slots.set(slotKey(SLOTS[i]), v); });
@@ -551,8 +551,11 @@
     const panel = $('now-panel');
     panel.style.background = cat ? css('--band-' + cat.tone) : css('--panel');
     panel.style.color = cat ? css('--on-band-' + cat.tone) : css('--fg');
-    // Compare with the 14-day average of the same series, from real readings when there are some.
-    const pool = vals.filter((x, j) => j >= N - W && x != null && (data.mode === 'sim' || isReal(data, j)));
+    // Compare with the average over the chosen period of the same series, from real readings when there are some
+    // (3M and 6M: real readings only, from the long-period data).
+    const sp = SPANS[state.period];
+    const pool = sp.slots ? vals.filter((x, j) => j >= N - sp.slots && x != null && (data.mode === 'sim' || isReal(data, j)))
+      : spanValues({ station: st, def, data }).map(([, x]) => x);
     const avg = pool.length ? pool.reduce((a, b) => a + b, 0) / pool.length : null;
     let vs = '';
     if (v != null && avg != null && pool.length >= 6) {
@@ -568,7 +571,7 @@
       el('div', 'text-[.8rem] font-bold', def.ja + (data.mode === 'sim' ? '・模擬値' : '')));
     top.append(num, words);
     const cmp = el('div', (vs ? 'text-[.95rem] font-bold' : 'text-[.8rem] font-medium') + ' mt-1', vs
-      ? vs + '（' + (days >= 14 || data.mode === 'live' ? '14日' : days >= 1 ? '直近' + days + '日' : '直近') + '平均 ' + fmt(avg, def.unit) + '）'
+      ? vs + '（' + (!sp.slots || days >= sp.slots / 12 || data.mode === 'live' ? sp.ja : days >= 1 ? '直近' + days + '日' : '直近') + '平均 ' + fmt(avg, def.unit) + '）'
       : 'いつもとの比較は、実データが半日分（6枠）たまってから表示します（いまは' + pool.length + '枠）');
     // When the shown value was observed: its 2-hour slot (the header has when the data was updated).
     const when = el('div', 'text-[.85rem] font-bold tnum', i >= 0
@@ -629,9 +632,9 @@
         sub.append(c, '・');
       }
       sub.append(i >= 0 ? shortLabel(SLOTS[i]) : 'データなし');
-      const max = Math.max(...vals.slice(-W).filter((x) => x != null));
+      const max = Math.max(...spanValues(l).map(([, x]) => x));
       const foot = document.createElement('div'); foot.className = 'text-[.72rem] text-muted';
-      foot.textContent = (state.mode === 'places' ? l.def.ja + '・' : SOURCES[l.def.src].ja + '・') + '14日間の最大 ' + fmt(isFinite(max) ? max : null, l.def.unit);
+      foot.textContent = (state.mode === 'places' ? l.def.ja + '・' : SOURCES[l.def.src].ja + '・') + SPANS[state.period].ja + 'の最大 ' + fmt(isFinite(max) ? max : null, l.def.unit);
       div.append(head, val, sub, foot);
       return div;
     }));
@@ -752,7 +755,7 @@
   const LINE_ALPHA = 'cc'; // about 80% opacity
   // The trend charts: 30, 14 and 7 days (from = the first slot shown).
   const charts = {};
-  function renderTrend(ls, bandsKey, canvasId = 'trend30', from = 0) {
+  function renderTrend(ls, bandsKey, canvasId = 'trendr', from = 0) {
     const at = (i) => i + from; // chart index -> slot index
     const vals = (l) => l.data.values.slice(from);
     const hasIndex = ls.some((l) => l.def.kind === 'index'), hasConc = ls.some((l) => l.def.kind === 'conc');
@@ -821,8 +824,7 @@
 
   // The period-switch chart: 1W and 1M use the 2-hour chart above; 3M and 6M show daily means.
   function renderRange(ls, bandsKey) {
-    document.querySelectorAll('#range-tabs [data-range]').forEach((b) => b.setAttribute('aria-selected', String(b.dataset.range === state.range)));
-    const r = RANGES[state.range];
+    const r = RANGES[state.period];
     if (r.days <= 30) {
       $('range-note').textContent = r.ja + '・2時間ごと。模擬値の系列は凡例に「模擬」と付きます。';
       renderTrend(ls, bandsKey, 'trendr', N - r.days * 12);
@@ -1015,7 +1017,7 @@
       responsive: true, maintainAspectRatio: false, animation: { duration: 250 },
       interaction: { mode: 'index', intersect: false },
       plugins: { legend: { position: 'bottom', labels: { color: fg, usePointStyle: true, pointStyle: 'line', boxWidth: 24, font: { size: 11 } } }, tooltip: { callbacks: {
-        title: (items) => (items.length ? hours[items[0].dataIndex] + ':00 の平均（' + SPANS[state.span].ja + '）' : ''),
+        title: (items) => (items.length ? hours[items[0].dataIndex] + ':00 の平均（' + SPANS[state.period].ja + '）' : ''),
         label: (item) => ' ' + item.dataset.meta.label + '：' + fmt(item.parsed.y, item.dataset.meta.def.unit) } } },
       scales,
     };
@@ -1094,7 +1096,7 @@
     });
     $('summary').querySelector('tbody').replaceChildren(...rows.flat());
     const key = (cls, text) => { const s = document.createElement('span'); s.className = 'inline-flex items-center gap-1.5'; const m = document.createElement('span'); m.className = cls; s.append(m, text); return s; };
-    $('summary-legend').replaceChildren(key('rb-legend-range', SPANS[state.span].ja + 'の幅（最小〜最大）'), key('rb-legend-avg', '平均'), key('rb-legend-latest', '最新'), '背景の色は区分');
+    $('summary-legend').replaceChildren(key('rb-legend-range', SPANS[state.period].ja + 'の幅（最小〜最大）'), key('rb-legend-avg', '平均'), key('rb-legend-latest', '最新'), '背景の色は区分');
     $('summary-note').textContent = '基準超えの割合：その系列の基準で「健康に良くない」の下限（US AQI 150、API・PSI 100、PM2.5 1時間値 55 µg/m³）を超えた2時間枠の割合です。PM10 は基準を設けていません。';
   }
 
@@ -1160,22 +1162,17 @@
       const s = document.createElement('span'); const sw = document.createElement('span'); sw.className = 'swatch'; sw.style.background = css('--band-' + lv.tone);
       s.append(sw, lv.lo + '–' + (lv.hi === 500 ? '' : lv.hi) + ' ' + lv.ja + '（' + lv.en + '）'); return s;
     }) : []));
-    $('band-legend30').replaceChildren(...(b ? b.levels.map((lv) => {
-      const s = document.createElement('span'); const sw = document.createElement('span'); sw.className = 'swatch'; sw.style.background = css('--band-' + lv.tone);
-      s.append(sw, lv.lo + '–' + (lv.hi === 500 ? '' : lv.hi) + ' ' + lv.ja + '（' + lv.en + '）'); return s;
-    }) : []));
     const st = stationById.get(state.station);
     $('chart-note').textContent = state.mode === 'indices'
       ? st.ja + '（' + st.en + '）の指標を重ねています。実線は指数（左の軸）、破線は濃度（' + (ls.some((l) => l.def.kind === 'index') ? '右' : '左') + 'の軸、µg/m³）。模擬値の系列は凡例に「模擬」と付きます。'
       : (METRICS.find((m) => m.key === state.metric)?.ja || '') + 'を、選んだ地点どうしで比べています。';
     renderTiles(ls);
     renderRange(ls, bandsKey);
-    renderTrend(ls, bandsKey, 'trend30', 0);
     renderOutlook();
-    document.querySelectorAll('.span-tabs [data-span]').forEach((b) => b.setAttribute('aria-selected', String(b.dataset.span === state.span)));
-    const longSpan = !SPANS[state.span].slots;
+    document.querySelectorAll('#period-tabs [data-period]').forEach((b) => b.setAttribute('aria-selected', String(b.dataset.period === state.period)));
+    const longSpan = !SPANS[state.period].slots;
     if (longSpan && longState === 'idle') loadLong();
-    document.querySelectorAll('.span-ja').forEach((e) => { e.textContent = SPANS[state.span].ja; });
+    document.querySelectorAll('.span-ja').forEach((e) => { e.textContent = SPANS[state.period].ja; });
     document.querySelectorAll('.span-note').forEach((e) => { e.textContent = longSpan ? '3M・6M は実データだけで数えます' + (longState !== 'done' ? '（読み込み中…）' : '') + '。' : ''; });
     renderDiurnal(ls);
     renderSummary(ls);
@@ -1186,23 +1183,26 @@
   document.querySelectorAll('[data-mode]').forEach((b) => { b.onclick = () => set({ mode: b.dataset.mode }); });
   $('now-station').onchange = (e) => { const s = stationById.get(e.target.value); set({ city: s.city, station: s.id, located: false }); };
   $('locate').onclick = () => locate(true);
-  document.querySelectorAll('#range-tabs [data-range]').forEach((b) => { b.onclick = () => set({ range: b.dataset.range }); });
-  document.querySelectorAll('.span-tabs [data-span]').forEach((b) => { b.onclick = () => set({ span: b.dataset.span }); });
-  // ⛶: the trend chart over the whole screen. Where the browser allows it (Android Chrome), real full
-  // screen turned sideways; elsewhere (iPhone Safari) the card covers the page and a hint asks to turn the phone.
-  const rangeCard = $('range-card');
-  const setFull = (on) => {
-    rangeCard.classList.toggle('range-full', on);
-    document.body.classList.toggle('range-locked', on);
-    $('range-full').textContent = on ? '✕ 閉じる' : '⛶ 拡大';
-    $('range-full').setAttribute('aria-pressed', String(on));
-    if (on && rangeCard.requestFullscreen && !document.fullscreenElement) {
-      rangeCard.requestFullscreen().then(() => screen.orientation?.lock?.('landscape')).catch(() => {});
+  document.querySelectorAll('#period-tabs [data-period]').forEach((b) => { b.onclick = () => set({ period: b.dataset.period }); });
+  // ⛶ on each chart card: the card over the whole screen. Where the browser allows it (Android Chrome), real
+  // full screen turned sideways; elsewhere (iPhone Safari) the card covers the page and a hint asks to turn the phone.
+  const fullCard = () => document.querySelector('.card.is-full');
+  const setFull = (card, on) => {
+    card.classList.toggle('is-full', on);
+    document.body.classList.toggle('full-locked', on);
+    const btn = card.querySelector('.full-btn');
+    btn.textContent = on ? '✕ 閉じる' : '⛶ 拡大';
+    btn.setAttribute('aria-pressed', String(on));
+    if (on && card.requestFullscreen && !document.fullscreenElement) {
+      card.requestFullscreen().then(() => screen.orientation?.lock?.('landscape')).catch(() => {});
     } else if (!on && document.fullscreenElement) document.exitFullscreen().catch(() => {});
   };
-  $('range-full').onclick = () => setFull(!rangeCard.classList.contains('range-full'));
-  document.addEventListener('fullscreenchange', () => { if (!document.fullscreenElement && rangeCard.classList.contains('range-full')) setFull(false); });
-  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && rangeCard.classList.contains('range-full')) setFull(false); });
+  document.querySelectorAll('.full-btn').forEach((btn) => {
+    const card = btn.closest('.card');
+    btn.onclick = () => setFull(card, !card.classList.contains('is-full'));
+  });
+  document.addEventListener('fullscreenchange', () => { const c = fullCard(); if (!document.fullscreenElement && c) setFull(c, false); });
+  document.addEventListener('keydown', (e) => { const c = fullCard(); if (e.key === 'Escape' && c) setFull(c, false); });
   // The explanation shows on the first visit, then only from the 説明 button.
   const showIntro = (open) => { $('intro').classList.toggle('hidden', !open); $('intro-btn').setAttribute('aria-expanded', String(open)); };
   $('intro-btn').onclick = () => showIntro($('intro').classList.contains('hidden'));

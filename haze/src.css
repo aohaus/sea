@@ -109,22 +109,26 @@ body { padding-bottom: calc(4.2rem + env(safe-area-inset-bottom)); }
 .card.grid, main.grid { grid-template-columns: minmax(0, 1fr); }
 body { background: var(--bg); color: var(--fg); font-feature-settings: "palt"; }
 .tnum { font-variant-numeric: tabular-nums; }
-/* The trend chart with the period switch: the ⛶ button shows it over the whole screen (.range-full),
-   and on a phone held sideways the chart fills the screen height. */
+/* The period bar stays at the top while scrolling. */
+.period-bar { position: sticky; top: 0; z-index: 30; display: flex; flex-wrap: wrap; align-items: center; gap: .3rem .6rem;
+  margin: -.25rem -.25rem 0; padding: .4rem .25rem; background: color-mix(in srgb, var(--bg) 92%, transparent);
+  -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+/* Charts: the ⛶ button shows a card over the whole screen (.is-full), and on a phone held sideways
+   the charts fill the screen height. */
 .rotate-hint { display: none; }
-#range-card.range-full { position: fixed; inset: 0; z-index: 60; border: 0; border-radius: 0; margin: 0;
+.card.is-full { position: fixed; inset: 0; z-index: 60; border: 0; border-radius: 0; margin: 0;
   display: flex; flex-direction: column; gap: .4rem; overflow: auto;
   padding: max(.5rem, env(safe-area-inset-top)) max(.75rem, env(safe-area-inset-right)) max(.5rem, env(safe-area-inset-bottom)) max(.75rem, env(safe-area-inset-left)); }
-#range-card.range-full .chart-box { flex: 1 1 auto; height: auto; min-height: 200px; }
-#range-card.range-full #range-note, #range-card.range-full #chart-note, #range-card.range-full #range-stats { display: none; }
-body.range-locked { overflow: hidden; }
-@media (orientation: portrait) { #range-card.range-full .rotate-hint { display: block; } }
+.card.is-full .chart-box { flex: 1 1 auto; height: auto; min-height: 200px; }
+.card.is-full .full-hide { display: none; }
+body.full-locked { overflow: hidden; }
+@media (orientation: portrait) { .card.is-full .rotate-hint { display: block; } }
 @media (orientation: landscape) and (max-height: 500px) {
-  #range-card .chart-box { height: calc(100svh - 9rem); min-height: 200px; }
+  .chart-box { height: calc(100svh - 9rem); min-height: 200px; }
   /* The step bar on one short row, so it hides less of the chart. */
   .step { flex-direction: row; gap: .35rem; justify-content: center; padding: .15rem .25rem; }
   .step .en { display: none; }
   body { padding-bottom: calc(2.6rem + env(safe-area-inset-bottom)); }
-  #range-card.range-full .chart-box { height: auto; }
-  #range-card.range-full #band-legendr { display: none; }
+  .card.is-full .chart-box { height: auto; }
+  .card.is-full .full-hide-land { display: none; }
 }
