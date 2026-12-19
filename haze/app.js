@@ -104,7 +104,7 @@
   const psiIndex = (pm) => interp(PSI_PM25, pm, 1);
 
   // ---------- time slots (UTC+8, every 2 hours) ----------
-  // N: 30 days of 2-hour slots (the 30-day chart); W: the last 14 days, which the summary, the diurnal
+  // N: 30 days of 2-hour slots (the trend chart's 1M); W: the last 14 days, which the summary, the diurnal
   // profile, the tiles' maximum and the comparison with "usual" use.
   const N = 360, W = 168, STEP = 2 * 3600e3, TZ = 8 * 3600e3;
   const nowMs = Date.now();
@@ -752,7 +752,7 @@
   const LINE_ALPHA = 'cc'; // about 80% opacity
   // The trend charts: 30, 14 and 7 days (from = the first slot shown).
   const charts = {};
-  function renderTrend(ls, bandsKey, canvasId = 'trend30', from = 0) {
+  function renderTrend(ls, bandsKey, canvasId = 'trendr', from = 0) {
     const at = (i) => i + from; // chart index -> slot index
     const vals = (l) => l.data.values.slice(from);
     const hasIndex = ls.some((l) => l.def.kind === 'index'), hasConc = ls.some((l) => l.def.kind === 'conc');
@@ -1160,17 +1160,12 @@
       const s = document.createElement('span'); const sw = document.createElement('span'); sw.className = 'swatch'; sw.style.background = css('--band-' + lv.tone);
       s.append(sw, lv.lo + '–' + (lv.hi === 500 ? '' : lv.hi) + ' ' + lv.ja + '（' + lv.en + '）'); return s;
     }) : []));
-    $('band-legend30').replaceChildren(...(b ? b.levels.map((lv) => {
-      const s = document.createElement('span'); const sw = document.createElement('span'); sw.className = 'swatch'; sw.style.background = css('--band-' + lv.tone);
-      s.append(sw, lv.lo + '–' + (lv.hi === 500 ? '' : lv.hi) + ' ' + lv.ja + '（' + lv.en + '）'); return s;
-    }) : []));
     const st = stationById.get(state.station);
     $('chart-note').textContent = state.mode === 'indices'
       ? st.ja + '（' + st.en + '）の指標を重ねています。実線は指数（左の軸）、破線は濃度（' + (ls.some((l) => l.def.kind === 'index') ? '右' : '左') + 'の軸、µg/m³）。模擬値の系列は凡例に「模擬」と付きます。'
       : (METRICS.find((m) => m.key === state.metric)?.ja || '') + 'を、選んだ地点どうしで比べています。';
     renderTiles(ls);
     renderRange(ls, bandsKey);
-    renderTrend(ls, bandsKey, 'trend30', 0);
     renderOutlook();
     document.querySelectorAll('.span-tabs [data-span]').forEach((b) => b.setAttribute('aria-selected', String(b.dataset.span === state.span)));
     const longSpan = !SPANS[state.span].slots;
