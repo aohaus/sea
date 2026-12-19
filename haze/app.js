@@ -737,7 +737,7 @@
   const LINE_ALPHA = 'cc'; // about 80% opacity
   // The trend charts: 30, 14 and 7 days (from = the first slot shown).
   const charts = {};
-  function renderTrend(ls, bandsKey, canvasId = 'trend', from = 0) {
+  function renderTrend(ls, bandsKey, canvasId = 'trend30', from = 0) {
     const at = (i) => i + from; // chart index -> slot index
     const vals = (l) => l.data.values.slice(from);
     const hasIndex = ls.some((l) => l.def.kind === 'index'), hasConc = ls.some((l) => l.def.kind === 'conc');
@@ -1138,14 +1138,6 @@
     renderFilterSummary(ls, bandsKey);
     const b = BANDS[bandsKey];
     $('bands-note').textContent = b ? '色帯は' + (b.axis === 'index' ? '左（指数）' : '濃度') + 'の軸に合わせています。点線は「健康に良くない」の下限です。' : '';
-    $('band-legend').replaceChildren(...(b ? b.levels.map((lv) => {
-      const s = document.createElement('span'); const sw = document.createElement('span'); sw.className = 'swatch'; sw.style.background = css('--band-' + lv.tone);
-      s.append(sw, lv.lo + '–' + (lv.hi === 500 ? '' : lv.hi) + ' ' + lv.ja + '（' + lv.en + '）'); return s;
-    }) : []));
-    $('band-legend7').replaceChildren(...(b ? b.levels.map((lv) => {
-      const s = document.createElement('span'); const sw = document.createElement('span'); sw.className = 'swatch'; sw.style.background = css('--band-' + lv.tone);
-      s.append(sw, lv.lo + '–' + (lv.hi === 500 ? '' : lv.hi) + ' ' + lv.ja + '（' + lv.en + '）'); return s;
-    }) : []));
     $('band-legendr').replaceChildren(...(b ? b.levels.map((lv) => {
       const s = document.createElement('span'); const sw = document.createElement('span'); sw.className = 'swatch'; sw.style.background = css('--band-' + lv.tone);
       s.append(sw, lv.lo + '–' + (lv.hi === 500 ? '' : lv.hi) + ' ' + lv.ja + '（' + lv.en + '）'); return s;
@@ -1161,8 +1153,6 @@
     renderTiles(ls);
     renderRange(ls, bandsKey);
     renderTrend(ls, bandsKey, 'trend30', 0);
-    renderTrend(ls, bandsKey, 'trend', N - W);
-    renderTrend(ls, bandsKey, 'trend7', N - 84);
     renderOutlook();
     renderDiurnal(ls);
     renderSummary(ls);
