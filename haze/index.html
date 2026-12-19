@@ -152,9 +152,9 @@
     <section class="card grid gap-3">
       <div class="flex flex-wrap items-center justify-between gap-2">
         <h2 class="card-title">時刻別の平均（日内変化）<span class="en">Diurnal profile</span></h2>
-        <div class="span-tabs flex flex-wrap gap-1.5" role="tablist" aria-label="時刻別の平均の期間"><button type="button" class="tab" role="tab" data-span="1w" aria-selected="false">1W</button><button type="button" class="tab" role="tab" data-span="2w" aria-selected="false">2W</button><button type="button" class="tab" role="tab" data-span="1m" aria-selected="false">1M</button></div>
+        <div class="span-tabs flex flex-wrap gap-1.5" role="tablist" aria-label="時刻別の平均の期間"><button type="button" class="tab" role="tab" data-span="1w" aria-selected="false">1W</button><button type="button" class="tab" role="tab" data-span="2w" aria-selected="false">2W</button><button type="button" class="tab" role="tab" data-span="1m" aria-selected="false">1M</button><button type="button" class="tab" role="tab" data-span="3m" aria-selected="false">3M</button><button type="button" class="tab" role="tab" data-span="6m" aria-selected="false">6M</button></div>
       </div>
-      <p class="note"><span class="span-ja">過去14日</span>の値を2時間の枠ごとに平均しました。朝の通勤時間や夜間の逆転層で上がり、日中の混合で下がる、という形がヘイズの日内変化です。</p>
+      <p class="note"><span class="span-ja">過去14日</span>の値を2時間の枠ごとに平均しました。朝の通勤時間や夜間の逆転層で上がり、日中の混合で下がる、という形がヘイズの日内変化です。<span class="span-note"></span></p>
       <div class="relative h-[320px]"><canvas id="diurnal" role="img" aria-label="時刻別の平均"></canvas></div>
     </section>
 
@@ -162,7 +162,7 @@
     <section class="card grid gap-3 content-start">
       <div class="flex flex-wrap items-center justify-between gap-2">
         <h2 class="card-title">期間のまとめ<span class="en">Summary</span></h2>
-        <div class="span-tabs flex flex-wrap gap-1.5" role="tablist" aria-label="まとめの期間"><button type="button" class="tab" role="tab" data-span="1w" aria-selected="false">1W</button><button type="button" class="tab" role="tab" data-span="2w" aria-selected="false">2W</button><button type="button" class="tab" role="tab" data-span="1m" aria-selected="false">1M</button></div>
+        <div class="span-tabs flex flex-wrap gap-1.5" role="tablist" aria-label="まとめの期間"><button type="button" class="tab" role="tab" data-span="1w" aria-selected="false">1W</button><button type="button" class="tab" role="tab" data-span="2w" aria-selected="false">2W</button><button type="button" class="tab" role="tab" data-span="1m" aria-selected="false">1M</button><button type="button" class="tab" role="tab" data-span="3m" aria-selected="false">3M</button><button type="button" class="tab" role="tab" data-span="6m" aria-selected="false">6M</button></div>
       </div>
       <div id="summary-legend" class="flex flex-wrap gap-x-4 gap-y-1 text-[.72rem] text-muted items-center"></div>
       <div class="overflow-x-auto">
@@ -173,6 +173,7 @@
           <tbody></tbody>
         </table>
       </div>
+      <p class="note span-note empty:hidden"></p>
       <p class="note" id="summary-note"></p>
     </section>
   </div>
@@ -207,6 +208,6 @@
   <a class="step" href="actions.html"><b>3</b>アクションする<span class="en">Act</span></a>
 </nav>
 <script src="vendor/chart-4.4.1.umd.min.js"></script>
-<script src="app.js?v=20261219b"></script>
+<script src="app.js?v=20261219c"></script>
 </body>
 </html>

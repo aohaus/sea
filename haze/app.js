@@ -392,8 +392,20 @@
   if (!METRICS.some((m) => m.key === state.metric)) state.metric = DEFAULT.metric;
   if (!RANGES[state.range]) state.range = DEFAULT.range;
   // The diurnal profile and the summary table share one period (2-hour slots back from the latest).
-  const SPANS = { '1w': { slots: 84, ja: '過去7日' }, '2w': { slots: W, ja: '過去14日' }, '1m': { slots: N, ja: '過去30日' } };
+  // 1W–1M use the 2-hour series on the page; 3M and 6M use real readings only (the monthly archives,
+  // Open-Meteo's history and the real slots on the page), loaded on first use.
+  const SPANS = { '1w': { slots: 84, ja: '過去7日' }, '2w': { slots: W, ja: '過去14日' }, '1m': { slots: N, ja: '過去30日' },
+    '3m': { days: 91, ja: '過去3か月' }, '6m': { days: 183, ja: '過去6か月' } };
   if (!SPANS[state.span]) state.span = DEFAULT.span;
+  // [hour, value] pairs of one line over the chosen period.
+  function spanValues(l) {
+    const sp = SPANS[state.span];
+    if (sp.slots) return l.data.values.map((v, i) => [slotHour(SLOTS[i]), v]).slice(-sp.slots).filter(([, v]) => v != null);
+    const slots = new Map(LONG[l.station.id]?.[l.def.key] || []);
+    l.data.values.forEach((v, i) => { if (v != null && isReal(l.data, i)) slots.set(slotKey(SLOTS[i]), v); });
+    const from = slotKey(lastSlot - sp.days * DAY + STEP);
+    return [...slots].filter(([k]) => k >= from && k <= LAST_KEY).map(([k, v]) => [Number(k.slice(11, 13)), v]);
+  }
   const set = (patch) => { state = { ...state, ...patch }; try { localStorage.setItem('haze-ui', JSON.stringify(state)); } catch (e) { /* storage unavailable */ } render(); };
   const $ = (id) => document.getElementById(id);
   const css = (v) => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
@@ -993,7 +1005,7 @@
     const datasets = ls.map((l) => ({
       label: legendLabel(l), borderColor: l.color, backgroundColor: l.color, tension: 0.3, pointRadius: 2.5,
       borderDash: l.def.kind === 'conc' ? [6, 3] : [], yAxisID: l.def.kind === 'index' ? 'yIndex' : 'yConc',
-      data: hours.map((h) => { const v = l.data.values.filter((x, i) => i >= N - SPANS[state.span].slots && x != null && slotHour(SLOTS[i]) === h); return v.length ? v.reduce((a, b) => a + b, 0) / v.length : null; }),
+      data: (() => { const pairs = spanValues(l); return hours.map((h) => { const v = pairs.filter(([hh]) => hh === h).map(([, x]) => x); return v.length ? v.reduce((a, b) => a + b, 0) / v.length : null; }); })(),
       meta: l,
     }));
     const scales = { x: { ticks: { color: muted, maxRotation: 0, autoSkip: true, autoSkipPadding: 8 }, grid: { display: false } } };
@@ -1047,8 +1059,11 @@
   }
 
   function renderSummary(ls) {
+    const byLine = new Map(ls.map((l) => [l, spanValues(l).map(([, v]) => v)]));
+    // The bars share one scale per kind (index or concentration), wide enough for the period's highest value.
+    const barMax = (kind) => axisMax([...byLine].map(([l, vals]) => ({ ...l, data: { ...l.data, values: [...l.data.values, ...vals] } })), kind);
     const rows = ls.map((l) => {
-      const vals = l.data.values.slice(-SPANS[state.span].slots).filter((v) => v != null);
+      const vals = byLine.get(l);
       const b = BANDS[l.def.bands];
       const share = b && vals.length ? vals.filter((v) => v > b.harmful).length / vals.length : null;
       const tr = document.createElement('tr'); tr.className = 'border-b border-line';
@@ -1073,7 +1088,7 @@
       // band colours of the series' scale (the same axis as the chart, so index rows line up).
       const bar = document.createElement('tr'); bar.className = 'border-b border-line';
       const cell = document.createElement('td'); cell.colSpan = 5; cell.className = 'pb-2.5 pt-0.5';
-      cell.append(rangeBar(l, vals, latest, axisMax(ls, l.def.kind)));
+      cell.append(rangeBar(l, vals, latest, barMax(l.def.kind)));
       bar.append(cell);
       return [tr, bar];
     });
@@ -1158,7 +1173,10 @@
     renderTrend(ls, bandsKey, 'trend30', 0);
     renderOutlook();
     document.querySelectorAll('.span-tabs [data-span]').forEach((b) => b.setAttribute('aria-selected', String(b.dataset.span === state.span)));
+    const longSpan = !SPANS[state.span].slots;
+    if (longSpan && longState === 'idle') loadLong();
     document.querySelectorAll('.span-ja').forEach((e) => { e.textContent = SPANS[state.span].ja; });
+    document.querySelectorAll('.span-note').forEach((e) => { e.textContent = longSpan ? '3M・6M は実データだけで数えます' + (longState !== 'done' ? '（読み込み中…）' : '') + '。' : ''; });
     renderDiurnal(ls);
     renderSummary(ls);
     renderStatus();
