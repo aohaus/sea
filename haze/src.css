@@ -116,7 +116,7 @@ body { background: var(--bg); color: var(--fg); font-feature-settings: "palt"; }
   display: flex; flex-direction: column; gap: .4rem; overflow: auto;
   padding: max(.5rem, env(safe-area-inset-top)) max(.75rem, env(safe-area-inset-right)) max(.5rem, env(safe-area-inset-bottom)) max(.75rem, env(safe-area-inset-left)); }
 #range-card.range-full .chart-box { flex: 1 1 auto; height: auto; min-height: 200px; }
-#range-card.range-full #range-note, #range-card.range-full #range-stats { display: none; }
+#range-card.range-full #range-note, #range-card.range-full #chart-note, #range-card.range-full #range-stats { display: none; }
 body.range-locked { overflow: hidden; }
 @media (orientation: portrait) { #range-card.range-full .rotate-hint { display: block; } }
 @media (orientation: landscape) and (max-height: 500px) {

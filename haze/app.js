@@ -385,12 +385,27 @@
   const DEFAULT = { city: 'kl', station: 'cheras', mode: 'indices', sources: ['A', 'B', 'C'], kinds: ['index', 'conc'],
     // WAQI is not archived (its terms of use), so without a viewer's token its lines are simulated only:
     // hidden by default, still available from the series chips.
-    hidden: ['waqi_aqi', 'waqi_pm25', 'om_pm10'], metric: 'om_aqi', places: STATIONS.map((s) => s.id), bands: 'auto', located: false, range: '1m' };
+    hidden: ['waqi_aqi', 'waqi_pm25', 'om_pm10'], metric: 'om_aqi', places: STATIONS.map((s) => s.id), bands: 'auto', located: false, range: '1m', span: '2w' };
   let state = { ...DEFAULT };
   try { state = { ...DEFAULT, ...JSON.parse(localStorage.getItem('haze-ui') || '{}') }; } catch (e) { /* storage unavailable */ }
   if (!stationById.has(state.station)) state.station = DEFAULT.station;
   if (!METRICS.some((m) => m.key === state.metric)) state.metric = DEFAULT.metric;
   if (!RANGES[state.range]) state.range = DEFAULT.range;
+  // The diurnal profile and the summary table share one period (2-hour slots back from the latest).
+  // 1W–1M use the 2-hour series on the page; 3M and 6M use real readings only (the monthly archives,
+  // Open-Meteo's history and the real slots on the page), loaded on first use.
+  const SPANS = { '1w': { slots: 84, ja: '過去7日' }, '2w': { slots: W, ja: '過去14日' }, '1m': { slots: N, ja: '過去30日' },
+    '3m': { days: 91, ja: '過去3か月' }, '6m': { days: 183, ja: '過去6か月' } };
+  if (!SPANS[state.span]) state.span = DEFAULT.span;
+  // [hour, value] pairs of one line over the chosen period.
+  function spanValues(l) {
+    const sp = SPANS[state.span];
+    if (sp.slots) return l.data.values.map((v, i) => [slotHour(SLOTS[i]), v]).slice(-sp.slots).filter(([, v]) => v != null);
+    const slots = new Map(LONG[l.station.id]?.[l.def.key] || []);
+    l.data.values.forEach((v, i) => { if (v != null && isReal(l.data, i)) slots.set(slotKey(SLOTS[i]), v); });
+    const from = slotKey(lastSlot - sp.days * DAY + STEP);
+    return [...slots].filter(([k]) => k >= from && k <= LAST_KEY).map(([k, v]) => [Number(k.slice(11, 13)), v]);
+  }
   const set = (patch) => { state = { ...state, ...patch }; try { localStorage.setItem('haze-ui', JSON.stringify(state)); } catch (e) { /* storage unavailable */ } render(); };
   const $ = (id) => document.getElementById(id);
   const css = (v) => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
@@ -727,10 +742,17 @@
     const step = kind === 'index' ? 50 : 25;
     return Math.max(kind === 'index' ? 150 : 75, Math.ceil((m * 1.08) / step) * step);
   };
+  // The period-switch chart keeps the same axes for every period (index 0–250, concentration 0–175 µg/m³),
+  // so periods can be compared by eye; an axis grows only if a reading goes above it.
+  const RANGE_AXIS = { index: 250, conc: 175 };
+  const fixedMax = (ls, kind) => {
+    const m = Math.max(0, ...ls.filter((l) => l.def.kind === kind).flatMap((l) => l.data.values.filter((v) => v != null)));
+    return m > RANGE_AXIS[kind] ? axisMax(ls, kind) : RANGE_AXIS[kind];
+  };
   const LINE_ALPHA = 'cc'; // about 80% opacity
   // The trend charts: 30, 14 and 7 days (from = the first slot shown).
   const charts = {};
-  function renderTrend(ls, bandsKey, canvasId = 'trend', from = 0) {
+  function renderTrend(ls, bandsKey, canvasId = 'trend30', from = 0) {
     const at = (i) => i + from; // chart index -> slot index
     const vals = (l) => l.data.values.slice(from);
     const hasIndex = ls.some((l) => l.def.kind === 'index'), hasConc = ls.some((l) => l.def.kind === 'conc');
@@ -768,8 +790,9 @@
     };
     // Axes fit the period shown.
     const shown = ls.map((l) => ({ ...l, data: { ...l.data, values: vals(l) } }));
-    if (hasIndex || !hasConc) scales.yIndex = { position: 'left', min: 0, max: axisMax(shown, 'index'), title: { display: true, text: '指数（AQI・API・PSI）', color: muted }, ticks: { color: muted }, grid: { color: grid } };
-    if (hasConc) scales.yConc = { position: hasIndex ? 'right' : 'left', min: 0, max: axisMax(shown, 'conc'), title: { display: true, text: '濃度 µg/m³', color: muted }, ticks: { color: muted }, grid: { color: hasIndex ? 'transparent' : grid } };
+    const yMax = canvasId === 'trendr' ? fixedMax : axisMax;
+    if (hasIndex || !hasConc) scales.yIndex = { position: 'left', min: 0, max: yMax(shown, 'index'), title: { display: true, text: '指数（AQI・API・PSI）', color: muted }, ticks: { color: muted }, grid: { color: grid } };
+    if (hasConc) scales.yConc = { position: hasIndex ? 'right' : 'left', min: 0, max: yMax(shown, 'conc'), title: { display: true, text: '濃度 µg/m³', color: muted }, ticks: { color: muted }, grid: { color: hasIndex ? 'transparent' : grid } };
     const options = {
       responsive: true, maintainAspectRatio: false, animation: { duration: 250 },
       interaction: { mode: 'index', intersect: false },
@@ -822,6 +845,7 @@
     datasets.forEach((ds) => { const st = statsOf(ds.data); if (st) st.when = label(days[st.maxI]); ds.stats = st; });
     renderRangeStats(datasets, (i) => label(days[i]) + '・日平均');
     const shown = series.map(({ l, vals }) => ({ ...l, data: { ...l.data, values: vals } }));
+    const yMax = fixedMax;
     const hasIndex = ls.some((l) => l.def.kind === 'index'), hasConc = ls.some((l) => l.def.kind === 'conc');
     const scales = {
       // A label on the 1st of each month, and on the 15th when there is room.
@@ -829,8 +853,8 @@
         callback(v, i) { const dd = days[i].slice(8, 10); return dd === '01' || (dd === '15' && this.chart.width >= r.days * 5) ? label(days[i]) : ''; } },
         grid: { color: (c) => (c.index != null && days[c.index]?.slice(8, 10) === '01' ? grid : 'transparent') } },
     };
-    if (hasIndex || !hasConc) scales.yIndex = { position: 'left', min: 0, max: axisMax(shown, 'index'), title: { display: true, text: '指数（AQI・API・PSI）', color: muted }, ticks: { color: muted }, grid: { color: grid } };
-    if (hasConc) scales.yConc = { position: hasIndex ? 'right' : 'left', min: 0, max: axisMax(shown, 'conc'), title: { display: true, text: '濃度 µg/m³', color: muted }, ticks: { color: muted }, grid: { color: hasIndex ? 'transparent' : grid } };
+    if (hasIndex || !hasConc) scales.yIndex = { position: 'left', min: 0, max: yMax(shown, 'index'), title: { display: true, text: '指数（AQI・API・PSI）', color: muted }, ticks: { color: muted }, grid: { color: grid } };
+    if (hasConc) scales.yConc = { position: hasIndex ? 'right' : 'left', min: 0, max: yMax(shown, 'conc'), title: { display: true, text: '濃度 µg/m³', color: muted }, ticks: { color: muted }, grid: { color: hasIndex ? 'transparent' : grid } };
     const options = {
       responsive: true, maintainAspectRatio: false, animation: { duration: 250 },
       interaction: { mode: 'index', intersect: false },
@@ -981,7 +1005,7 @@
     const datasets = ls.map((l) => ({
       label: legendLabel(l), borderColor: l.color, backgroundColor: l.color, tension: 0.3, pointRadius: 2.5,
       borderDash: l.def.kind === 'conc' ? [6, 3] : [], yAxisID: l.def.kind === 'index' ? 'yIndex' : 'yConc',
-      data: hours.map((h) => { const v = l.data.values.filter((x, i) => i >= N - W && x != null && slotHour(SLOTS[i]) === h); return v.length ? v.reduce((a, b) => a + b, 0) / v.length : null; }),
+      data: (() => { const pairs = spanValues(l); return hours.map((h) => { const v = pairs.filter(([hh]) => hh === h).map(([, x]) => x); return v.length ? v.reduce((a, b) => a + b, 0) / v.length : null; }); })(),
       meta: l,
     }));
     const scales = { x: { ticks: { color: muted, maxRotation: 0, autoSkip: true, autoSkipPadding: 8 }, grid: { display: false } } };
@@ -991,7 +1015,7 @@
       responsive: true, maintainAspectRatio: false, animation: { duration: 250 },
       interaction: { mode: 'index', intersect: false },
       plugins: { legend: { position: 'bottom', labels: { color: fg, usePointStyle: true, pointStyle: 'line', boxWidth: 24, font: { size: 11 } } }, tooltip: { callbacks: {
-        title: (items) => (items.length ? hours[items[0].dataIndex] + ':00 の平均（14日間）' : ''),
+        title: (items) => (items.length ? hours[items[0].dataIndex] + ':00 の平均（' + SPANS[state.span].ja + '）' : ''),
         label: (item) => ' ' + item.dataset.meta.label + '：' + fmt(item.parsed.y, item.dataset.meta.def.unit) } } },
       scales,
     };
@@ -1035,8 +1059,11 @@
   }
 
   function renderSummary(ls) {
+    const byLine = new Map(ls.map((l) => [l, spanValues(l).map(([, v]) => v)]));
+    // The bars share one scale per kind (index or concentration), wide enough for the period's highest value.
+    const barMax = (kind) => axisMax([...byLine].map(([l, vals]) => ({ ...l, data: { ...l.data, values: [...l.data.values, ...vals] } })), kind);
     const rows = ls.map((l) => {
-      const vals = l.data.values.slice(-W).filter((v) => v != null);
+      const vals = byLine.get(l);
       const b = BANDS[l.def.bands];
       const share = b && vals.length ? vals.filter((v) => v > b.harmful).length / vals.length : null;
       const tr = document.createElement('tr'); tr.className = 'border-b border-line';
@@ -1057,17 +1084,17 @@
           c.append(sub); return c;
         })());
       tr.className = '';
-      // Under the numbers, one bar: the 14-day range, the average and the latest value on the
+      // Under the numbers, one bar: the range over the chosen period, the average and the latest value on the
       // band colours of the series' scale (the same axis as the chart, so index rows line up).
       const bar = document.createElement('tr'); bar.className = 'border-b border-line';
       const cell = document.createElement('td'); cell.colSpan = 5; cell.className = 'pb-2.5 pt-0.5';
-      cell.append(rangeBar(l, vals, latest, axisMax(ls, l.def.kind)));
+      cell.append(rangeBar(l, vals, latest, barMax(l.def.kind)));
       bar.append(cell);
       return [tr, bar];
     });
     $('summary').querySelector('tbody').replaceChildren(...rows.flat());
     const key = (cls, text) => { const s = document.createElement('span'); s.className = 'inline-flex items-center gap-1.5'; const m = document.createElement('span'); m.className = cls; s.append(m, text); return s; };
-    $('summary-legend').replaceChildren(key('rb-legend-range', '14日間の幅（最小〜最大）'), key('rb-legend-avg', '平均'), key('rb-legend-latest', '最新'), '背景の色は区分');
+    $('summary-legend').replaceChildren(key('rb-legend-range', SPANS[state.span].ja + 'の幅（最小〜最大）'), key('rb-legend-avg', '平均'), key('rb-legend-latest', '最新'), '背景の色は区分');
     $('summary-note').textContent = '基準超えの割合：その系列の基準で「健康に良くない」の下限（US AQI 150、API・PSI 100、PM2.5 1時間値 55 µg/m³）を超えた2時間枠の割合です。PM10 は基準を設けていません。';
   }
 
@@ -1129,14 +1156,6 @@
     renderFilterSummary(ls, bandsKey);
     const b = BANDS[bandsKey];
     $('bands-note').textContent = b ? '色帯は' + (b.axis === 'index' ? '左（指数）' : '濃度') + 'の軸に合わせています。点線は「健康に良くない」の下限です。' : '';
-    $('band-legend').replaceChildren(...(b ? b.levels.map((lv) => {
-      const s = document.createElement('span'); const sw = document.createElement('span'); sw.className = 'swatch'; sw.style.background = css('--band-' + lv.tone);
-      s.append(sw, lv.lo + '–' + (lv.hi === 500 ? '' : lv.hi) + ' ' + lv.ja + '（' + lv.en + '）'); return s;
-    }) : []));
-    $('band-legend7').replaceChildren(...(b ? b.levels.map((lv) => {
-      const s = document.createElement('span'); const sw = document.createElement('span'); sw.className = 'swatch'; sw.style.background = css('--band-' + lv.tone);
-      s.append(sw, lv.lo + '–' + (lv.hi === 500 ? '' : lv.hi) + ' ' + lv.ja + '（' + lv.en + '）'); return s;
-    }) : []));
     $('band-legendr').replaceChildren(...(b ? b.levels.map((lv) => {
       const s = document.createElement('span'); const sw = document.createElement('span'); sw.className = 'swatch'; sw.style.background = css('--band-' + lv.tone);
       s.append(sw, lv.lo + '–' + (lv.hi === 500 ? '' : lv.hi) + ' ' + lv.ja + '（' + lv.en + '）'); return s;
@@ -1152,9 +1171,12 @@
     renderTiles(ls);
     renderRange(ls, bandsKey);
     renderTrend(ls, bandsKey, 'trend30', 0);
-    renderTrend(ls, bandsKey, 'trend', N - W);
-    renderTrend(ls, bandsKey, 'trend7', N - 84);
     renderOutlook();
+    document.querySelectorAll('.span-tabs [data-span]').forEach((b) => b.setAttribute('aria-selected', String(b.dataset.span === state.span)));
+    const longSpan = !SPANS[state.span].slots;
+    if (longSpan && longState === 'idle') loadLong();
+    document.querySelectorAll('.span-ja').forEach((e) => { e.textContent = SPANS[state.span].ja; });
+    document.querySelectorAll('.span-note').forEach((e) => { e.textContent = longSpan ? '3M・6M は実データだけで数えます' + (longState !== 'done' ? '（読み込み中…）' : '') + '。' : ''; });
     renderDiurnal(ls);
     renderSummary(ls);
     renderStatus();
@@ -1165,6 +1187,7 @@
   $('now-station').onchange = (e) => { const s = stationById.get(e.target.value); set({ city: s.city, station: s.id, located: false }); };
   $('locate').onclick = () => locate(true);
   document.querySelectorAll('#range-tabs [data-range]').forEach((b) => { b.onclick = () => set({ range: b.dataset.range }); });
+  document.querySelectorAll('.span-tabs [data-span]').forEach((b) => { b.onclick = () => set({ span: b.dataset.span }); });
   // ⛶: the trend chart over the whole screen. Where the browser allows it (Android Chrome), real full
   // screen turned sideways; elsewhere (iPhone Safari) the card covers the page and a hint asks to turn the phone.
   const rangeCard = $('range-card');
