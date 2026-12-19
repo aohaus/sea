@@ -385,12 +385,15 @@
   const DEFAULT = { city: 'kl', station: 'cheras', mode: 'indices', sources: ['A', 'B', 'C'], kinds: ['index', 'conc'],
     // WAQI is not archived (its terms of use), so without a viewer's token its lines are simulated only:
     // hidden by default, still available from the series chips.
-    hidden: ['waqi_aqi', 'waqi_pm25', 'om_pm10'], metric: 'om_aqi', places: STATIONS.map((s) => s.id), bands: 'auto', located: false, range: '1m' };
+    hidden: ['waqi_aqi', 'waqi_pm25', 'om_pm10'], metric: 'om_aqi', places: STATIONS.map((s) => s.id), bands: 'auto', located: false, range: '1m', span: '2w' };
   let state = { ...DEFAULT };
   try { state = { ...DEFAULT, ...JSON.parse(localStorage.getItem('haze-ui') || '{}') }; } catch (e) { /* storage unavailable */ }
   if (!stationById.has(state.station)) state.station = DEFAULT.station;
   if (!METRICS.some((m) => m.key === state.metric)) state.metric = DEFAULT.metric;
   if (!RANGES[state.range]) state.range = DEFAULT.range;
+  // The diurnal profile and the summary table share one period (2-hour slots back from the latest).
+  const SPANS = { '1w': { slots: 84, ja: '過去7日' }, '2w': { slots: W, ja: '過去14日' }, '1m': { slots: N, ja: '過去30日' } };
+  if (!SPANS[state.span]) state.span = DEFAULT.span;
   const set = (patch) => { state = { ...state, ...patch }; try { localStorage.setItem('haze-ui', JSON.stringify(state)); } catch (e) { /* storage unavailable */ } render(); };
   const $ = (id) => document.getElementById(id);
   const css = (v) => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
@@ -990,7 +993,7 @@
     const datasets = ls.map((l) => ({
       label: legendLabel(l), borderColor: l.color, backgroundColor: l.color, tension: 0.3, pointRadius: 2.5,
       borderDash: l.def.kind === 'conc' ? [6, 3] : [], yAxisID: l.def.kind === 'index' ? 'yIndex' : 'yConc',
-      data: hours.map((h) => { const v = l.data.values.filter((x, i) => i >= N - W && x != null && slotHour(SLOTS[i]) === h); return v.length ? v.reduce((a, b) => a + b, 0) / v.length : null; }),
+      data: hours.map((h) => { const v = l.data.values.filter((x, i) => i >= N - SPANS[state.span].slots && x != null && slotHour(SLOTS[i]) === h); return v.length ? v.reduce((a, b) => a + b, 0) / v.length : null; }),
       meta: l,
     }));
     const scales = { x: { ticks: { color: muted, maxRotation: 0, autoSkip: true, autoSkipPadding: 8 }, grid: { display: false } } };
@@ -1000,7 +1003,7 @@
       responsive: true, maintainAspectRatio: false, animation: { duration: 250 },
       interaction: { mode: 'index', intersect: false },
       plugins: { legend: { position: 'bottom', labels: { color: fg, usePointStyle: true, pointStyle: 'line', boxWidth: 24, font: { size: 11 } } }, tooltip: { callbacks: {
-        title: (items) => (items.length ? hours[items[0].dataIndex] + ':00 の平均（14日間）' : ''),
+        title: (items) => (items.length ? hours[items[0].dataIndex] + ':00 の平均（' + SPANS[state.span].ja + '）' : ''),
         label: (item) => ' ' + item.dataset.meta.label + '：' + fmt(item.parsed.y, item.dataset.meta.def.unit) } } },
       scales,
     };
@@ -1045,7 +1048,7 @@
 
   function renderSummary(ls) {
     const rows = ls.map((l) => {
-      const vals = l.data.values.slice(-W).filter((v) => v != null);
+      const vals = l.data.values.slice(-SPANS[state.span].slots).filter((v) => v != null);
       const b = BANDS[l.def.bands];
       const share = b && vals.length ? vals.filter((v) => v > b.harmful).length / vals.length : null;
       const tr = document.createElement('tr'); tr.className = 'border-b border-line';
@@ -1066,7 +1069,7 @@
           c.append(sub); return c;
         })());
       tr.className = '';
-      // Under the numbers, one bar: the 14-day range, the average and the latest value on the
+      // Under the numbers, one bar: the range over the chosen period, the average and the latest value on the
       // band colours of the series' scale (the same axis as the chart, so index rows line up).
       const bar = document.createElement('tr'); bar.className = 'border-b border-line';
       const cell = document.createElement('td'); cell.colSpan = 5; cell.className = 'pb-2.5 pt-0.5';
@@ -1076,7 +1079,7 @@
     });
     $('summary').querySelector('tbody').replaceChildren(...rows.flat());
     const key = (cls, text) => { const s = document.createElement('span'); s.className = 'inline-flex items-center gap-1.5'; const m = document.createElement('span'); m.className = cls; s.append(m, text); return s; };
-    $('summary-legend').replaceChildren(key('rb-legend-range', '14日間の幅（最小〜最大）'), key('rb-legend-avg', '平均'), key('rb-legend-latest', '最新'), '背景の色は区分');
+    $('summary-legend').replaceChildren(key('rb-legend-range', SPANS[state.span].ja + 'の幅（最小〜最大）'), key('rb-legend-avg', '平均'), key('rb-legend-latest', '最新'), '背景の色は区分');
     $('summary-note').textContent = '基準超えの割合：その系列の基準で「健康に良くない」の下限（US AQI 150、API・PSI 100、PM2.5 1時間値 55 µg/m³）を超えた2時間枠の割合です。PM10 は基準を設けていません。';
   }
 
@@ -1154,6 +1157,8 @@
     renderRange(ls, bandsKey);
     renderTrend(ls, bandsKey, 'trend30', 0);
     renderOutlook();
+    document.querySelectorAll('.span-tabs [data-span]').forEach((b) => b.setAttribute('aria-selected', String(b.dataset.span === state.span)));
+    document.querySelectorAll('.span-ja').forEach((e) => { e.textContent = SPANS[state.span].ja; });
     renderDiurnal(ls);
     renderSummary(ls);
     renderStatus();
@@ -1164,6 +1169,7 @@
   $('now-station').onchange = (e) => { const s = stationById.get(e.target.value); set({ city: s.city, station: s.id, located: false }); };
   $('locate').onclick = () => locate(true);
   document.querySelectorAll('#range-tabs [data-range]').forEach((b) => { b.onclick = () => set({ range: b.dataset.range }); });
+  document.querySelectorAll('.span-tabs [data-span]').forEach((b) => { b.onclick = () => set({ span: b.dataset.span }); });
   // ⛶: the trend chart over the whole screen. Where the browser allows it (Android Chrome), real full
   // screen turned sideways; elsewhere (iPhone Safari) the card covers the page and a hint asks to turn the phone.
   const rangeCard = $('range-card');
