@@ -1,16 +1,56 @@
 {
- "generated_at": "2026-12-21T13:53:44+08:00",
- "checked_at": "2026-12-21T13:53:44+08:00",
+ "generated_at": "2026-12-21T23:46:33+08:00",
+ "checked_at": "2026-12-21T23:46:33+08:00",
  "source": {
   "name": "Campur.ai",
   "url": "https://campur.ai.studio/"
  },
  "status": {
   "searches": 134,
-  "matched": 74,
+  "matched": 66,
   "errors": []
  },
  "items": [
+  {
+   "id": "theedge-e02a90943bf40d",
+   "date": "2026-12-21T22:25+08:00",
+   "source": "The Edge Malaysia",
+   "link": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE9KM1BuaGRXNjFHMzhoSmpYS1FQZFR4WWZUSE00UVFWdTZvTTZxZm14WUtKVDV2T2R0M21oYXg0S09LOFBFck1NUWUyVXdPTXRQ?oc=5",
+   "title_ja": "Pertama Digital, AEON Credit, United Malacca, Bumi Armada, Tuju Setia, Westports, Zetrix AI, Handal Energy, Exsim Hospitality & MAA Group",
+   "title": "Pertama Digital, AEON Credit, United Malacca, Bumi Armada, Tuju Setia, Westports, Zetrix AI, Handal Energy, Exsim Hospitality & MAA Group",
+   "summary_ja": "Pertama Digital, AEON Credit, United Malacca, Bumi Armada, Tuju Setia, Westports, Zetrix AI, Handal Energy, Exsim Hospitality & MAA Group The Edge Malaysia",
+   "lang": "en",
+   "companies": [
+    "AEON Credit"
+   ],
+   "sectors": [
+    "finance"
+   ],
+   "topics": [
+    "ai_digital"
+   ]
+  },
+  {
+   "id": "nst-5a7e03f902d68f",
+   "date": "2026-12-21T20:12+08:00",
+   "source": "New Straits Times",
+   "link": "https://www.nst.com.my/business/corporate/2026/12/1603646/aeon-credit-posts-higher-q3-net-profit-rm9349mil",
+   "title_ja": "イオンクレジット、第3四半期純利益9,349万リンギと増額を計上",
+   "title": "Aeon Credit posts higher Q3 net profit of RM93.49mil",
+   "summary_ja": "クアラルンプール：イオン クレジット サービス (M) Bhd は、2026年 11月 30日に終了した第 3 四半期 (第 3 四半期) の純利益が 9,349 万リンギットと、コレスポの 9,180 万リンギットと比べて増加しました。",
+   "lang": "en",
+   "companies": [
+    "AEON Credit",
+    "AEON"
+   ],
+   "sectors": [
+    "finance",
+    "retail"
+   ],
+   "topics": [
+    "results"
+   ]
+  },
   {
    "id": "malaysiakini-c9ef2e2f9272e6",
    "date": "2026-12-20T19:47+08:00",
@@ -67,9 +107,9 @@
    "date": "2026-12-18T16:31+08:00",
    "source": "Malay Mail",
    "link": "https://news.google.com/rss/articles/CBMi9AFBVV95cUxORnBrbXhLV3NjYVhyZERIT3lxaU92aE1qVmRpWHptUGRhaFlhR2dfYkZNWEN6aG9NSGVXNkZvekRnUWFTeVhDVVFkdjVERXk1dTJtZDhUMzB1eFZNa2RiaE5KVFg0eGhNVzcwZVFzWkk4M0ZqTWVpSG9pcEZlQThGcVhEUndoZjZ5eGZEQ2hSTjU4NjBsNnJ2MURUekNjLU1JQzFUdV9NX21ISGN4SkdhSWhhYW4tdnJLeGhzRmcwMGI2MjVKaVR5VW5KQ0VIeTFuTWZSOFFuNmVkcTdtTVpMN05tZ2ZoMENrOFdVQ1dsNWJybFJD0gH6AUFVX3lxTE9XTWVvNFlpRHJsTlBab21aQk9XNWZib2d1MjNQUlpuWXZsYjlaeFEyVkpSSmR5QkJDOHZZNUNveWJ3cFBuLWIxeVJqX1NMS1NRMzRYeUJQbWJrUEpmalVkSVhMVmxhVVNmV2FGWVNpU2M4WFF3X0REWWttVnVoZUxLbW1nY1VuclpEUmk4VEVtQzNhc1Jnb2VsNUdtbHpQcHhlRG9EaDJ5dFlRZUJGVjlSRU9nZDZWbUczNFJsY19MZVMwcnVYY3BYVG1TdVh1T0pjeUJ2ellocG5MWlBMc2xtUnJJUWNYMC12Rmd5NGQ3ZDdxVVl0ZWtVSnc?oc=5",
-   "title_ja": "ドン・キホーテで約26万円相当を万引き、女2人に実刑判決（シンガポール）",
+   "title_ja": "タラバガニ、ホタテ、メロン：シンガポールでドン・ドン・ドンキ万引き、7,700リンギの女2人が実刑",
    "title": "King crab, scallops and melons: Two women jailed over RM7,700 Don Don Donki shoplifting spree in Singapore",
-   "summary_ja": "シンガポールのドン・キホーテでタラバガニやホタテなど約7,700リンギット（約26万円）相当を万引きした女2人が、禁錮刑を言い渡されました。現地での厳格な法執行事例として注目されています。",
+   "summary_ja": "タラバガニ、ホタテ、メロン：シンガポールでドン・ドン・ドンキ万引き、7,700リンギの女2人に実刑 Malay Mail",
    "lang": "en",
    "companies": [
     "Don Don Donki"
@@ -799,9 +839,9 @@
    "date": "2026-11-20T18:23+08:00",
    "source": "The Edge Malaysia",
    "link": "https://news.google.com/rss/articles/CBMiUEFVX3lxTFA3cTFhN3JNY3pCQTNUYm5lY2x2VGlHc0VTdTB6YmZyODhhOXlPdXMzT1N1aFc3YmJhQ1ZIQ2EzWXpNWjltRDZHejIwYnRpZ0kw?oc=5",
-   "title_ja": "イオン・マレーシア、第3四半期は増収も税負担増で純利益が減少",
+   "title_ja": "マレーシア・イオン、第3四半期は増収も法人税負担増で純利益が減少",
    "title": "Aeon Co’s 3Q net profit drops despite higher revenue as tax bill jumps",
-   "summary_ja": "イオン・マレーシアの第3四半期決算は、売上高は増加したものの、法人税負担の急増が響き純利益が減少しました。コスト管理と税務影響が今後の業績の焦点となります。",
+   "summary_ja": "イオン（マレーシア）の第3四半期決算は、売上高は増加したものの、法人税負担の急増が響き純利益が減少しました。コスト管理と税務影響が今後の業績の焦点です。",
    "lang": "en",
    "companies": [
     "AEON"
@@ -893,9 +933,9 @@
    "date": "2026-11-18T12:25+08:00",
    "source": "The Borneo Post",
    "link": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxQQ21JQ3oyOVptOWRSWUlRVkhLbzFIbXZ4UXlEUDVyUFBpZ1Bkd0pOY1R6VXFLQldITG9ycXF4MDdBNTJ3NS1XVGhOcmRZdWJ6OFluVDd2QkpHRGRzeWUxYmRwZDlNWVM4UDlPYTVzSTdzN1Jwakh5Vy1FUzZwU1loVUk1VXV4cEQtUmIxY2dnYUtWOTlERVk0RWUwbmg3QWlBZUo1ckdaWmNyREMxc0VxckY2TVhQRjhkZ1RGRDNraTdhRFNPV0NzQg?oc=5",
-   "title_ja": "サラワク州首相、ソフトバンクとAIインフラ整備で協議",
+   "title_ja": "アバン・ジョハリがサラワクAIインフラプロジェクト推進のため東京でソフトバンク社長と会談",
    "title": "Abang Johari meets SoftBank chief in Tokyo to advance Sarawak AI infrastructure project - Borneo Post",
-   "summary_ja": "アバン・ジョハリ・サラワク州首相が東京でソフトバンク幹部と会談し、州内のAIインフラ構築に向けた協力を推進します。",
+   "summary_ja": "アバン・ジョハリが東京でソフトバンク社長と会談、サラワクAIインフラプロジェクト推進へ ボルネオポスト",
    "lang": "en",
    "companies": [
     "SoftBank"
@@ -1172,9 +1212,28 @@
    "date": "2026-11-11T21:35+08:00",
    "source": "The Edge Malaysia",
    "link": "https://news.google.com/rss/articles/CBMiaEFVX3lxTFBmQl9RVHRfcV9oMjFPRUp5WlgwNmVwdm1vc1ZsN2dEUi1STENyQTA1VEhxbWlEYnBBMjdIYTlkbGJqeEZNaE1tMWZsVTBWd3d3OW9tNm5Pb1h2cEVSUnhuNHB4cndJaWR0?oc=5",
-   "title_ja": "三井金属、マレーシアに約48.7億リンギット投じ銅箔新工場を建設へ",
+   "title_ja": "E5: 三井金属、新しい銅工場に48億7000万リンギを投資",
    "title": "E5: Mitsui Kinzoku to invest RM4.87 bil in new copper plant",
-   "summary_ja": "三井金属鉱業がマレーシアで銅箔製造の新工場を建設するため、約48.7億リンギット（約1,600億円規模）の巨額投資を行うことが明らかになりました。",
+   "summary_ja": "E5: 三井金属、新銅工場に48億7000万リンギを投資 The Edge Malaysia",
+   "lang": "en",
+   "companies": [
+    "Mitsui Kinzoku"
+   ],
+   "sectors": [
+    "semiconductor"
+   ],
+   "topics": [
+    "investment"
+   ]
+  },
+  {
+   "id": "theedge-8907225370e1fe",
+   "date": "2026-11-11T16:00+08:00",
+   "source": "The Edge Malaysia",
+   "link": "https://news.google.com/rss/articles/CBMiUEFVX3lxTFByUl9yUVVTZ29HZ1N6M0xZOGpiOEpaSHFyX2h4cHktYzRBQXFVX2w0Q3pWenEycGJLRTR6eGNqa1h0NHl3TkIySTMzVmw3NC15?oc=5",
+   "title_ja": "三井金属、マレーシアの新銅箔工場に48億7000万リンギを投資 - 報道",
+   "title": "Mitsui Kinzoku to invest RM4.87 bil in new copper foil plant in Malaysia — report",
+   "summary_ja": "三井金属、マレーシアの銅箔新工場に48億7000万リンギを投資 - レポート The Edge Malaysia",
    "lang": "en",
    "companies": [
     "Mitsui Kinzoku"
@@ -1258,9 +1317,9 @@
    "date": "2026-11-10T16:00+08:00",
    "source": "New Straits Times",
    "link": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxNU1JPZlBNNFBMRmY3QUptWVowUXBrdVBzdUdXS0tGV1NMXzk0d0hMRjkwOGZqTi1BQ3l5S0oxYXVBYWV5Vm5EeWk0Y3Y5cTc1OG8tNmhRaklyOFFkR2tBU3hzZ0o3MndSLVdKWUJPYlBYZldhalA5dW9NbnpHems5SXVreXpoWFNwUDVCbnVTWWgyeWxvTzFjUllEOUN1eFdlSEFfWVBzQjJqWk4wRW5ZdkRxZ2swLXBPZFVz0gHAAUFVX3lxTE5OTlEycjhyV1JYNmpraXVwMzYyLXA5blYySFB6Umh0cDgxcU1GMlR4Q05lY3pTUWoxVWdpSTlfZy1KaWJYc1dRVzJCZlV5VS04TUpvVi1Ub25kQzR2dEZwYzJmR3lRVDEtblJqOFlYN3N4aFBEcmp3bk5rQ0lrUk5hMVVmeHQzbmRzMVluY0lxTkJFMXV3eEtwdHNHTFFXRXgxUm5CNXFDZjFZZWRnVllvV1ZFS2xNTXpHdmgwNWVrUg?oc=5",
-   "title_ja": "三井金属、マレーシアに約48.7億リンギット投じ銅箔新工場を建設へ",
+   "title_ja": "三井金属、マレーシアの銅箔新工場に48億7000万リンギを投資",
    "title": "Mitsui Kinzoku to invest RM4.87bil in new copper foil plant in Malaysia - NST Online",
-   "summary_ja": "三井金属鉱業がマレーシアで銅箔製造の新工場を建設するため、約48.7億リンギット（約1,600億円規模）の巨額投資を行うことが明らかになりました。",
+   "summary_ja": "三井金属、マレーシアの銅箔新工場に48億7000万リンギを投資 NSTオンライン",
    "lang": "en",
    "companies": [
     "Mitsui Kinzoku"
@@ -1355,9 +1414,9 @@
    "date": "2026-11-10T09:49+08:00",
    "source": "BERNAMA",
    "link": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE5RN3locHMwWnJPMm9HcmVxOVcxMFZ1OUxuTVR4YnNkZGdRRTF2QmNQMXpvR0poSTdLRS1pc0FTLU1NZXp3ZVNZV0tubm03ei13XzlBNGZidldESUpGRENxWWtR?oc=5",
-   "title_ja": "ソフトバンクとGrab、マレーシアのAIインフラに18.5億ドル投資",
+   "title_ja": "ソフトバンクとGrab、マレーシアのAIインフラ向け初期シード資本18億5000万ドルを発表",
    "title": "Softbank, Grab Announce US$1.85 Bln Initial Seed Capital For Malaysia's AI Infrastructure",
-   "summary_ja": "ソフトバンクとGrabは、マレーシアのAIインフラ構築に向け、初期シード資金として18.5億ドルを拠出すると発表しました。",
+   "summary_ja": "ソフトバンクとGrab、マレーシアのAIインフラ向け初期シード資本18億5000万ドルを発表 bernama",
    "lang": "en",
    "companies": [
     "SoftBank"
@@ -1366,7 +1425,6 @@
     "tmt"
    ],
    "topics": [
-    "investment",
     "ai_digital"
    ]
   },
@@ -1450,9 +1508,9 @@
    "date": "2026-11-10T05:40+08:00",
    "source": "BERNAMA",
    "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTFAtdEx5eVJvWWFXTUhVM3JIcEVrSTZhZEdSRVRSajl4T2FiNFBTNmtwSlNyTTFXVC1vVUl0RjlibWRvX3FsQ1FTVUtkTXdFbW1UUUFYUUdZU20wUQ?oc=5",
-   "title_ja": "アンワル首相、ソフトバンク主導のAI投資をマレーシアへの信頼と評価",
+   "title_ja": "ソフトバンク主導コンソーシアムの AI 投資はマレーシアにおける世界的な信頼を反映 -- アンワル首相",
    "title": "Softbank-led Consortium’s AI Investment Reflects Global Confidence In Malaysia -- PM Anwar",
-   "summary_ja": "アンワル首相は、ソフトバンク主導のAI投資がマレーシアの成長ポテンシャルに対する国際的な信頼の証であると歓迎しました。",
+   "summary_ja": "ソフトバンク主導コンソーシアムの AI 投資はマレーシアにおける世界的な信頼を反映 -- アンワル・バーナマ首相",
    "lang": "en",
    "companies": [
     "SoftBank"
@@ -1705,9 +1763,9 @@
    "date": "2026-11-04T16:00+08:00",
    "source": "The Edge Malaysia",
    "link": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE16anhROWdPT205WnV2d2I2aVZGZVcwRFg1RmlwVDJOQU5aWkVIYlZNb1JOTWtPenZhZEtXSm1Sb2NTaTU2Y1VEcXlzX1JvQ3Vi?oc=5",
-   "title_ja": "楽天トレード、iSPEEDアプリでの取引を再開。ウェブ版は引き続き停止中",
+   "title_ja": "楽天、iSPEED.myアプリでのブルサ取引を再開、ウェブプラットフォームは停止のまま",
    "title": "Rakuten restores Bursa trading on iSPEED.my app, web platform remains suspended",
-   "summary_ja": "サイバー攻撃の影響で停止していた楽天トレードの取引機能が、スマホアプリ「iSPEED.my」で復旧しました。ウェブ版は依然として利用不可です。",
+   "summary_ja": "楽天、iSPEED.myアプリでブルサ取引を再開、ウェブプラットフォームは停止のまま The Edge Malaysia",
    "lang": "en",
    "companies": [
     "Rakuten"
@@ -1715,18 +1773,16 @@
    "sectors": [
     "tmt"
    ],
-   "topics": [
-    "ai_digital"
-   ]
+   "topics": []
   },
   {
    "id": "nst-8ba1c1b3a1041e",
    "date": "2026-11-04T16:00+08:00",
    "source": "New Straits Times",
    "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxOSUViTTNIZ3EyaHNpQkVmNmxfV0ZtVDRGY2Z0S2tIQkdZeXM0bmJyMkRkb1dyVXAzUDFxLV9mM3phZThnQ1hvLU85N1lCVUFqSGVuMENzMVFDRXhPc19ENXRiRnZXM2FYNmtydXJYdDR3ZmZ3c1hyeGMtZnUwWkFGaTVZVzFnUVpJOTZIZUtnd1VHaE9yMklnMEFIbVpzOEtZLXdUTFVtdFVXTGFSdlVWelpaY9IBuAFBVV95cUxOUHZTZmttZWI5Z1RxWFdLRjhIcEZoZmROc1J5SGhlOUJTOXhYR1N0S0JCVXV1c2phWjVQWThuRTRydXducTdwNVpoQTh5bTVkNHNueVEycjBNUFBXeE5nRV9vMFhNUlFrc0p5eEMzMUVIbG0zQmswTEUtbkJHS2lUWWF5cTR6VHFnc3BpZ0doWTQtb05NTko0dmpQMVBmek9LZVFIaUx1bzRKc1JlYlJSV1hOZGxsaVlB?oc=5",
-   "title_ja": "アンワル首相、ダイソー世界店舗でのマレーシア製品取り扱い拡大を要請",
+   "title_ja": "[更新] アンワル氏は世界中のダイソーの棚にもっとマレーシア製の製品を並べたいと考えている",
    "title": "[UPDATED] Anwar wants more Malaysian-made products on Daiso shelves worldwide - NST Online",
-   "summary_ja": "アンワル首相はダイソーに対し、マレーシア産品のグローバル展開支援を要請。物流拠点の新設を機に、現地企業の輸出機会拡大が期待されます。",
+   "summary_ja": "[更新]アンワル氏は世界中のダイソーの棚にもっとマレーシア製の製品を置きたいと考えている NSTオンライン",
    "lang": "en",
    "companies": [
     "Daiso"
@@ -1734,9 +1790,7 @@
    "sectors": [
     "retail"
    ],
-   "topics": [
-    "supply_chain"
-   ]
+   "topics": []
   },
   {
    "id": "theedge-91cdc0e717dd96",
@@ -1745,7 +1799,7 @@
    "link": "https://news.google.com/rss/articles/CBMiUEFVX3lxTFBQRFN5WW0xNkcxQ1FfdjVpYlBxLUY4UTRTVGxMWFd1bUlBYVJPeDVISUxia2s5MDZYdEtTUWc0TC13emtuamYxNnhLb1dWUlQt?oc=5",
    "title_ja": "パラマウントと三井不動産、マレーシアで13億リンギット規模の住宅開発へ",
    "title": "Paramount partners Mitsui Fudosan to develop RM1.3 bil residential project, targets 60% take-up in first year",
-   "summary_ja": "パラマウント・コーポレーションと三井不動産が合弁で住宅開発に着手。総開発価値13億リンギットを見込み、初年度60%の成約を目指す。",
+   "summary_ja": "パラマウント・コーポレーションと三井不動産が合弁で住宅開発に着手。総開発価値13億リンギットを見込み、初年度60%の販売達成を目標に掲げています。",
    "lang": "en",
    "companies": [
     "Mitsui Fudosan"
@@ -1762,9 +1816,9 @@
    "date": "2026-11-04T13:10+08:00",
    "source": "The Star",
    "link": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxQOE9HYTh3NjV4WEl0cUlZbjc4MzdlcS1PM05WQW1ZMFpOOXVGOXRDTjJGWEx2RDU1QUJmQ1RaZ1RqckRybzBxdXo5Z2lhMWc1R2JISlVyQTQ2T19waDBtVFJUVWVTRnpXWjFqX3ZFTWFJR3ZDaGhyZmlXRVBwSlVQaDRRamF2eU9fQnJLa1dWVzJObjNYV25qemw4LUVLOV9TNzdMd0NqS2JKZjE1MTcwa0xmOXhxSzF5SjdTNk5nejBZUnJMellLd0VkZ1pTWkFHcmhUbmRn?oc=5",
-   "title_ja": "三井不動産とパラマウント、13億リンギットの住宅開発合弁事業を発表",
+   "title_ja": "三井不動産とパラマウント、13億リンギットの大型住宅開発で合弁契約",
    "title": "Paramount, Mitsui Fudosan in JV to develop RM1.3bil GDV residential project",
-   "summary_ja": "両社が提携し、総開発価値（GDV）13億リンギットの住宅プロジェクトを推進。日系デベロッパーの知見を活かした高品質な住宅供給が期待される。",
+   "summary_ja": "両社は総開発価値（GDV）13億リンギットの住宅プロジェクトを共同開発します。日系デベロッパーの知見を活かした高品質な住宅供給が期待されます。",
    "lang": "en",
    "companies": [
     "Mitsui Fudosan"
@@ -1834,9 +1888,9 @@
    "date": "2026-11-02T16:23+08:00",
    "source": "The Edge Malaysia",
    "link": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE9NQWFkRTlHcmNIb29IdXZVYWF1Q3poOUlBSFJpNTVEbWtDUy1WV2xuekhtLS1PUFNFckttVU5aeVlyQm1yalFMc2c3RHpFdmhy?oc=5",
-   "title_ja": "双日、マレーシアからレアアース「イットリウム」を輸入へ",
+   "title_ja": "日本の双日、マレーシアからレアアースイットリウムを輸入へ - 報道",
    "title": "Japan's Sojitz to import rare earth yttrium from Malaysia — report",
-   "summary_ja": "双日がマレーシアからレアアースの一種であるイットリウムを調達する方針を固めました。脱中国依存を目指す日本のサプライチェーン強化の一環として注目されます。",
+   "summary_ja": "日本の双日、マレーシアからレアアースイットリウムを輸入へ - 報道（The Edge Malaysia報道）",
    "lang": "en",
    "companies": [
     "Sojitz"
@@ -1873,9 +1927,9 @@
    "date": "2026-10-30T11:25+08:00",
    "source": "The Edge Malaysia",
    "link": "https://news.google.com/rss/articles/CBMiUEFVX3lxTFBsSVg4TUo0UUZjS1IzOTdxOHJoTU54WVVncHVvaUhEeFVGT0xJMHdMSmx4Q1FxMzIwcmhZTHNNTzFUaUFHRFJaZ1g2NGtWT2xE?oc=5",
-   "title_ja": "楽天トレード、サイバー攻撃により1週間以上取引停止。復旧の目処立たず",
+   "title_ja": "楽天トレードのブルサ取引はサイバー攻撃を受けて1週間以上停止、再開日は未定",
    "title": "Rakuten Trade’s Bursa trading has been down for over a week following cyberattack, with no restart date",
-   "summary_ja": "楽天トレードで発生したサイバー攻撃によるシステム障害が1週間以上継続しています。投資家への影響が拡大しており、完全復旧の時期は未定です。",
+   "summary_ja": "<a href=\"https://news.google.com/rss/articles/CBMiUEFVX3lxTFBsSVg4TUo0UUZjS1IzOTdxOHJoTU54WVVncHVvaUhEeFVGT0xJMHdMSmx4Q1FxMzIwcmhZTHNNTzFUaUFHRFJaZ1g2NGtWT2xE?…",
    "lang": "en",
    "companies": [
     "Rakuten"
@@ -1884,7 +1938,6 @@
     "tmt"
    ],
    "topics": [
-    "investment",
     "ai_digital"
    ]
   },
@@ -2031,9 +2084,9 @@
    "date": "2026-10-26T16:22+08:00",
    "source": "The Edge Malaysia",
    "link": "https://theedgemalaysia.com/edge-tv-detail?id=node%2F823302",
-   "title_ja": "ソフトバンク孫氏、マレーシアに500億ドルの技術投資を計画",
+   "title_ja": "ソフトバンクの孫氏は500億米ドルのM’sia技術支出を計画していると報じられている",
    "title": "SoftBank’s Son reportedly planning US$50b M’sia tech outlay",
-   "summary_ja": "ソフトバンクの孫正義氏が、マレー半島およびクチンでのAI・技術インフラ構築に向け、500億ドル規模の投資を計画していると報じられました。",
+   "summary_ja": "ソフトバンクグループの創設者は、500億米ドルのテクノロジー投資のためにマレー半島とクチンの拠点を選択したと言われている。詳細については、今日の記事の簡単なまとめをご覧ください。",
    "lang": "en",
    "companies": [
     "SoftBank"
@@ -2044,6 +2097,23 @@
    "topics": [
     "investment"
    ]
+  },
+  {
+   "id": "theedge-789a477d3cc66f",
+   "date": "2026-10-26T07:22+08:00",
+   "source": "The Edge Malaysia",
+   "link": "https://news.google.com/rss/articles/CBMiUEFVX3lxTFBQQ19KWkZrTnZTSFpiRzM4bjRwam42OERKNVNjTHU5UmhOa2VZYUJHVm1hV2p6T3dQalJqLUY3dlZ6QXVrQmM3Y2RJU2MyZ24t?oc=5",
+   "title_ja": "ソフトバンクの孫氏、マレーシアに500億ドルのテクノロジー支出を計画、首相が発言",
+   "title": "SoftBank’s Son plans US$50 bil Malaysia tech outlay, PM says",
+   "summary_ja": "<a href=\"https://news.google.com/rss/articles/CBMiUEFVX3lxTFBQQ19KWkZrTnZTSFpiRzM4bjRwam42OERKNVNjTHU5UmhOa2VZYUJHVm1hV2p6T3dQalJqLUY3dlZ6QXVrQmM3Y2RJU2MyZ24t?…",
+   "lang": "en",
+   "companies": [
+    "SoftBank"
+   ],
+   "sectors": [
+    "tmt"
+   ],
+   "topics": []
   },
   {
    "id": "nna-7fe5277a1bcf16",
@@ -2262,9 +2332,9 @@
    "date": "2026-10-19T10:49+08:00",
    "source": "The Edge Malaysia",
    "link": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE5wSml4UnlsUGRGblo5cGFKNklwakhkM0xOUnEyaDgzMDdNczhpMnBHTXY5WVdER0RHdVB3SlAtTW5wa015LW1CQW80VXIwZGEt?oc=5",
-   "title_ja": "MS&AD、マレーシアのLPIキャピタル買収を検討か　ブルームバーグ報道",
+   "title_ja": "日本のMS&AD、マレーシアのLPIキャピタルとの取引を検討すると発表 — ブルームバーグ",
    "title": "Japan’s MS&AD said to consider deal for Malaysia’s LPI Capital — Bloomberg",
-   "summary_ja": "日本のMS&ADインシュアランスグループが、マレーシアの保険大手LPIキャピタルの買収を検討していると報じられました。東南アジアでの事業拡大に向けた動きとして注目されます。",
+   "summary_ja": "日本のMS&AD、マレーシアのLPIキャピタルとの取引を検討すると — Bloomberg The Edge Malaysia",
    "lang": "en",
    "companies": [
     "MS&AD"
@@ -2272,9 +2342,7 @@
    "sectors": [
     "finance"
    ],
-   "topics": [
-    "deal_restructure"
-   ]
+   "topics": []
   },
   {
    "id": "fmt-348c6cf6b631da",
@@ -2706,15 +2774,17 @@
    "date": "2026-09-29T23:46+08:00",
    "source": "The Edge Malaysia",
    "link": "https://news.google.com/rss/articles/CBMiUEFVX3lxTFA4OE9RUThJVkY2SXRFNkVqZmp3SWhOeHZFSjZhQXlESnpYZzVsMWd5TkY4UGNSdmQzUERTM3VtX1VCY2l4dnhKSG5UeVV0WGt0?oc=5",
-   "title_ja": "マレーシア主要企業11社の最新動向：Yinson、Gamuda、SD Guthrieなど",
+   "title_ja": "インソン、ガムダ、SD ガスリー、イオン クレジット、UMS インテグレーション、ケリントン、ヴァントリス、スーパーマックス、アポロ、VS インダストリー、サーン コウ",
    "title": "Yinson, Gamuda, SD Guthrie, AEON Credit, UMS Integration, Kelington, Vantris, Supermax, Apollo, VS Industry, Sern Kou",
-   "summary_ja": "Yinson、Gamuda、SD Guthrie、AEON Creditなど、マレーシア証券取引所に上場する主要11社の最新ニュースや市場動向をまとめてお伝えします。",
+   "summary_ja": "インソン、ガムダ、SD ガスリー、イオン クレジット、UMS インテグレーション、ケリントン、ヴァントリス、スーパーマックス、アポロ、VS インダストリー、サーン コウ ザ エッジ マレーシア",
    "lang": "en",
    "companies": [
-    "AEON Credit"
+    "AEON Credit",
+    "AEON"
    ],
    "sectors": [
-    "finance"
+    "finance",
+    "retail"
    ],
    "topics": []
   },
