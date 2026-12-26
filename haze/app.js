@@ -752,6 +752,9 @@
     const m = Math.max(0, ...ls.filter((l) => l.def.kind === kind).flatMap((l) => l.data.values.filter((v) => v != null)));
     return m > RANGE_AXIS[kind] ? axisMax(ls, kind) : RANGE_AXIS[kind];
   };
+  // The diurnal profile keeps fixed axes too (index 0–160, concentration 0–80 µg/m³; 2:1 so the grid lines
+  // match), so switching the period does not rescale it; an axis grows only if an average goes above it.
+  const DIURNAL_AXIS = { index: 160, conc: 80 };
   const LINE_ALPHA = 'cc'; // about 80% opacity
   // The trend charts: 30, 14 and 7 days (from = the first slot shown).
   const charts = {};
@@ -1010,9 +1013,14 @@
       data: (() => { const pairs = spanValues(l); return hours.map((h) => { const v = pairs.filter(([hh]) => hh === h).map(([, x]) => x); return v.length ? v.reduce((a, b) => a + b, 0) / v.length : null; }); })(),
       meta: l,
     }));
+    const dMax = (kind) => {
+      const m = Math.max(0, ...datasets.filter((d) => d.meta.def.kind === kind).flatMap((d) => d.data.filter((v) => v != null)));
+      const step = kind === 'index' ? 20 : 10;
+      return m > DIURNAL_AXIS[kind] ? Math.ceil(m / step) * step : DIURNAL_AXIS[kind];
+    };
     const scales = { x: { ticks: { color: muted, maxRotation: 0, autoSkip: true, autoSkipPadding: 8 }, grid: { display: false } } };
-    if (hasIndex || !hasConc) scales.yIndex = { position: 'left', beginAtZero: true, ticks: { color: muted }, grid: { color: grid }, title: { display: true, text: '指数', color: muted } };
-    if (hasConc) scales.yConc = { position: hasIndex ? 'right' : 'left', beginAtZero: true, ticks: { color: muted }, grid: { color: hasIndex ? 'transparent' : grid }, title: { display: true, text: 'µg/m³', color: muted } };
+    if (hasIndex || !hasConc) scales.yIndex = { position: 'left', min: 0, max: dMax('index'), ticks: { color: muted }, grid: { color: grid }, title: { display: true, text: '指数', color: muted } };
+    if (hasConc) scales.yConc = { position: hasIndex ? 'right' : 'left', min: 0, max: dMax('conc'), ticks: { color: muted }, grid: { color: hasIndex ? 'transparent' : grid }, title: { display: true, text: 'µg/m³', color: muted } };
     const options = {
       responsive: true, maintainAspectRatio: false, animation: { duration: 250 },
       interaction: { mode: 'index', intersect: false },
@@ -1049,6 +1057,7 @@
         const dot = document.createElement('span'); dot.className = 'rb-latest'; dot.style.left = pct(latest);
         const c = category(l.def.bands, latest);
         dot.style.background = c ? css('--band-' + c.tone) : css('--fg');
+        dot.style.color = dot.style.background; // the pulsing ring (CSS) takes the dot's colour
         track.append(dot);
       }
       track.title = '最小 ' + fmt(lo, l.def.unit) + '・平均 ' + fmt(avg, l.def.unit) + '・最大 ' + fmt(hi, l.def.unit) + (latest != null ? '・最新 ' + fmt(latest, l.def.unit) : '');
