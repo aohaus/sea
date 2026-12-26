@@ -1,17 +1,19 @@
 {
-  "run_at": "2026-12-26T06:43:27+08:00",
+  "run_at": "2026-12-26T10:52:31+08:00",
   "sources": {
     "doe": {
-      "status": "error",
-      "detail": "RuntimeError: HTTPError: 400 Client Error: Bad Request for url: https://eqms.doe.gov.my/api3/publicmapproxy/PUBLIC_DISPLAY/CAQM_MCAQM_Current_Reading/MapServer/0/query?where=1%3D1&outFields=*&f=json"
+      "status": "ok",
+      "readings": 78,
+      "notes": []
     },
     "nea": {
       "status": "ok",
-      "readings": 32,
+      "readings": 36,
       "notes": []
     }
   },
   "time_samples": {
-    "nea": "32 readings; backfilled 0 days"
+    "doe_hourly": "DOE Cheras, W.P. KUALA LUMPUR (CA16W, API): 13 slots, latest 2026-12-26T10 = 55 (hour 2026-12-26T10:00:00+08:00)",
+    "nea": "36 readings; backfilled 0 days"
   }
 }
