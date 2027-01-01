@@ -190,7 +190,7 @@
       "reference_value": 3952600000000.0,
       "reference_text": "約3兆9526億USドル",
       "reference_cited_source": "IMF",
-      "our_value": 4011052043973.76,
+      "our_value": 4014038498993.27,
       "our_sources": [
         "worldbank_wdi"
       ],
@@ -227,7 +227,7 @@
           "gdp_nominal": "worldbank_wdi"
         }
       },
-      "diff_pct": 1.48,
+      "diff_pct": 1.55,
       "status": "match"
     },
     {
@@ -274,7 +274,7 @@
       "reference_value": 5696,
       "reference_text": "約5,696 USドル",
       "reference_cited_source": "IMF（GDP）、世界銀行（人口）を基に日本アセアンセンター作成",
-      "our_value": 5780.0,
+      "our_value": 5784.31,
       "our_sources": [
         "worldbank_wdi"
       ],
@@ -321,7 +321,7 @@
           "population": "worldbank_wdi"
         }
       },
-      "diff_pct": 1.47,
+      "diff_pct": 1.55,
       "status": "match"
     },
     {
@@ -595,7 +595,7 @@
       "reference_value": 11874,
       "reference_text": "約11,874 USドル",
       "reference_cited_source": "IMF（GDP）、世界銀行（人口）を基に日本アセアンセンター作成",
-      "our_value": 11874.43,
+      "our_value": 11880.07,
       "our_sources": [
         "worldbank_wdi"
       ],
@@ -605,7 +605,7 @@
           "gdp_per_capita": "worldbank_wdi"
         }
       },
-      "diff_pct": 0.0,
+      "diff_pct": 0.05,
       "status": "match"
     },
     {
@@ -619,7 +619,7 @@
       "reference_value": 1131,
       "reference_text": "約1,131 USドル",
       "reference_cited_source": "IMF（GDP）、世界銀行（人口）を基に日本アセアンセンター作成",
-      "our_value": 1359.05,
+      "our_value": 1410.17,
       "our_sources": [
         "worldbank_wdi"
       ],
@@ -629,7 +629,7 @@
           "gdp_per_capita": "worldbank_wdi"
         }
       },
-      "diff_pct": 20.16,
+      "diff_pct": 24.68,
       "status": "differs"
     },
     {

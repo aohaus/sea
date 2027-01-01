@@ -12,9 +12,9 @@
         {
           "source_id": "worldbank_wdi",
           "indicator_code": "SP.POP.TOTL",
-          "url": "https://api.worldbank.org/v2/country/BRN;KHM;IDN;LAO;MYS;MMR;PHL;SGP;THA;TLS;VNM;JPN/indicator/SP.POP.TOTL?format=json&per_page=20000&date=2000:2031",
-          "retrieved_at": "2026-11-22T00:08:20+00:00",
-          "source_last_updated": "2026-11-11",
+          "url": "https://api.worldbank.org/v2/country/BRN;KHM;IDN;LAO;MYS;MMR;PHL;SGP;THA;TLS;VNM;JPN/indicator/SP.POP.TOTL?format=json&per_page=20000&date=2000:2032",
+          "retrieved_at": "2027-01-01T07:48:22+00:00",
+          "source_last_updated": "2026-12-16",
           "observations": [
             {
               "year": 2000,
@@ -132,9 +132,9 @@
         {
           "source_id": "worldbank_wdi",
           "indicator_code": "NY.GDP.MKTP.CD",
-          "url": "https://api.worldbank.org/v2/country/BRN;KHM;IDN;LAO;MYS;MMR;PHL;SGP;THA;TLS;VNM;JPN/indicator/NY.GDP.MKTP.CD?format=json&per_page=20000&date=2000:2031",
-          "retrieved_at": "2026-11-22T00:08:20+00:00",
-          "source_last_updated": "2026-11-11",
+          "url": "https://api.worldbank.org/v2/country/BRN;KHM;IDN;LAO;MYS;MMR;PHL;SGP;THA;TLS;VNM;JPN/indicator/NY.GDP.MKTP.CD?format=json&per_page=20000&date=2000:2032",
+          "retrieved_at": "2027-01-01T07:48:22+00:00",
+          "source_last_updated": "2026-12-16",
           "observations": [
             {
               "year": 2000,
@@ -252,9 +252,9 @@
         {
           "source_id": "worldbank_wdi",
           "indicator_code": "NY.GDP.PCAP.CD",
-          "url": "https://api.worldbank.org/v2/country/BRN;KHM;IDN;LAO;MYS;MMR;PHL;SGP;THA;TLS;VNM;JPN/indicator/NY.GDP.PCAP.CD?format=json&per_page=20000&date=2000:2031",
-          "retrieved_at": "2026-11-22T00:08:20+00:00",
-          "source_last_updated": "2026-11-11",
+          "url": "https://api.worldbank.org/v2/country/BRN;KHM;IDN;LAO;MYS;MMR;PHL;SGP;THA;TLS;VNM;JPN/indicator/NY.GDP.PCAP.CD?format=json&per_page=20000&date=2000:2032",
+          "retrieved_at": "2027-01-01T07:48:22+00:00",
+          "source_last_updated": "2026-12-16",
           "observations": [
             {
               "year": 2000,
@@ -372,9 +372,9 @@
         {
           "source_id": "worldbank_wdi",
           "indicator_code": "NY.GDP.MKTP.KD.ZG",
-          "url": "https://api.worldbank.org/v2/country/BRN;KHM;IDN;LAO;MYS;MMR;PHL;SGP;THA;TLS;VNM;JPN/indicator/NY.GDP.MKTP.KD.ZG?format=json&per_page=20000&date=2000:2031",
-          "retrieved_at": "2026-11-22T00:08:20+00:00",
-          "source_last_updated": "2026-11-11",
+          "url": "https://api.worldbank.org/v2/country/BRN;KHM;IDN;LAO;MYS;MMR;PHL;SGP;THA;TLS;VNM;JPN/indicator/NY.GDP.MKTP.KD.ZG?format=json&per_page=20000&date=2000:2032",
+          "retrieved_at": "2027-01-01T07:48:22+00:00",
+          "source_last_updated": "2026-12-16",
           "observations": [
             {
               "year": 2000,
@@ -492,9 +492,9 @@
         {
           "source_id": "worldbank_wdi",
           "indicator_code": "FP.CPI.TOTL.ZG",
-          "url": "https://api.worldbank.org/v2/country/BRN;KHM;IDN;LAO;MYS;MMR;PHL;SGP;THA;TLS;VNM;JPN/indicator/FP.CPI.TOTL.ZG?format=json&per_page=20000&date=2000:2031",
-          "retrieved_at": "2026-11-22T00:08:20+00:00",
-          "source_last_updated": "2026-11-11",
+          "url": "https://api.worldbank.org/v2/country/BRN;KHM;IDN;LAO;MYS;MMR;PHL;SGP;THA;TLS;VNM;JPN/indicator/FP.CPI.TOTL.ZG?format=json&per_page=20000&date=2000:2032",
+          "retrieved_at": "2027-01-01T07:48:22+00:00",
+          "source_last_updated": "2026-12-16",
           "observations": [
             {
               "year": 2000,
@@ -612,9 +612,9 @@
         {
           "source_id": "worldbank_wdi",
           "indicator_code": "SL.UEM.TOTL.ZS",
-          "url": "https://api.worldbank.org/v2/country/BRN;KHM;IDN;LAO;MYS;MMR;PHL;SGP;THA;TLS;VNM;JPN/indicator/SL.UEM.TOTL.ZS?format=json&per_page=20000&date=2000:2031",
-          "retrieved_at": "2026-11-22T00:08:20+00:00",
-          "source_last_updated": "2026-11-11",
+          "url": "https://api.worldbank.org/v2/country/BRN;KHM;IDN;LAO;MYS;MMR;PHL;SGP;THA;TLS;VNM;JPN/indicator/SL.UEM.TOTL.ZS?format=json&per_page=20000&date=2000:2032",
+          "retrieved_at": "2027-01-01T07:48:22+00:00",
+          "source_last_updated": "2026-12-16",
           "observations": [
             {
               "year": 2000,
@@ -732,9 +732,9 @@
         {
           "source_id": "worldbank_wdi",
           "indicator_code": "BX.KLT.DINV.CD.WD",
-          "url": "https://api.worldbank.org/v2/country/BRN;KHM;IDN;LAO;MYS;MMR;PHL;SGP;THA;TLS;VNM;JPN/indicator/BX.KLT.DINV.CD.WD?format=json&per_page=20000&date=2000:2031",
-          "retrieved_at": "2026-11-22T00:08:20+00:00",
-          "source_last_updated": "2026-11-11",
+          "url": "https://api.worldbank.org/v2/country/BRN;KHM;IDN;LAO;MYS;MMR;PHL;SGP;THA;TLS;VNM;JPN/indicator/BX.KLT.DINV.CD.WD?format=json&per_page=20000&date=2000:2032",
+          "retrieved_at": "2027-01-01T07:48:22+00:00",
+          "source_last_updated": "2026-12-16",
           "observations": [
             {
               "year": 2000,
@@ -852,9 +852,9 @@
         {
           "source_id": "worldbank_wdi",
           "indicator_code": "PA.NUS.FCRF",
-          "url": "https://api.worldbank.org/v2/country/BRN;KHM;IDN;LAO;MYS;MMR;PHL;SGP;THA;TLS;VNM;JPN/indicator/PA.NUS.FCRF?format=json&per_page=20000&date=2000:2031",
-          "retrieved_at": "2026-11-22T00:08:20+00:00",
-          "source_last_updated": "2026-11-11",
+          "url": "https://api.worldbank.org/v2/country/BRN;KHM;IDN;LAO;MYS;MMR;PHL;SGP;THA;TLS;VNM;JPN/indicator/PA.NUS.FCRF?format=json&per_page=20000&date=2000:2032",
+          "retrieved_at": "2027-01-01T07:48:22+00:00",
+          "source_last_updated": "2026-12-16",
           "observations": [
             {
               "year": 2000,
@@ -972,9 +972,9 @@
         {
           "source_id": "worldbank_wdi",
           "indicator_code": "NY.GDP.PCAP.PP.CD",
-          "url": "https://api.worldbank.org/v2/country/BRN;KHM;IDN;LAO;MYS;MMR;PHL;SGP;THA;TLS;VNM;JPN/indicator/NY.GDP.PCAP.PP.CD?format=json&per_page=20000&date=2000:2031",
-          "retrieved_at": "2026-11-22T00:08:20+00:00",
-          "source_last_updated": "2026-11-11",
+          "url": "https://api.worldbank.org/v2/country/BRN;KHM;IDN;LAO;MYS;MMR;PHL;SGP;THA;TLS;VNM;JPN/indicator/NY.GDP.PCAP.PP.CD?format=json&per_page=20000&date=2000:2032",
+          "retrieved_at": "2027-01-01T07:48:22+00:00",
+          "source_last_updated": "2026-12-16",
           "observations": [
             {
               "year": 2000,
@@ -1066,19 +1066,19 @@
             },
             {
               "year": 2022,
-              "value": 49245.964174373
+              "value": 49245.9641743732
             },
             {
               "year": 2023,
-              "value": 52726.2389417641
+              "value": 52726.238941764
             },
             {
               "year": 2024,
-              "value": 54156.2687689605
+              "value": 54156.2687689603
             },
             {
               "year": 2025,
-              "value": 55421.8797530311
+              "value": 55421.8797530313
             }
           ]
         }
@@ -1092,9 +1092,9 @@
         {
           "source_id": "worldbank_wdi",
           "indicator_code": "NY.GDP.PCAP.KD",
-          "url": "https://api.worldbank.org/v2/country/BRN;KHM;IDN;LAO;MYS;MMR;PHL;SGP;THA;TLS;VNM;JPN/indicator/NY.GDP.PCAP.KD?format=json&per_page=20000&date=1960:2031",
-          "retrieved_at": "2026-11-22T00:08:20+00:00",
-          "source_last_updated": "2026-11-11",
+          "url": "https://api.worldbank.org/v2/country/BRN;KHM;IDN;LAO;MYS;MMR;PHL;SGP;THA;TLS;VNM;JPN/indicator/NY.GDP.PCAP.KD?format=json&per_page=20000&date=1960:2032",
+          "retrieved_at": "2027-01-01T07:48:22+00:00",
+          "source_last_updated": "2026-12-16",
           "observations": [
             {
               "year": 1960,
@@ -1372,9 +1372,9 @@
         {
           "source_id": "worldbank_wdi",
           "indicator_code": "SP.POP.65UP.TO.ZS",
-          "url": "https://api.worldbank.org/v2/country/BRN;KHM;IDN;LAO;MYS;MMR;PHL;SGP;THA;TLS;VNM;JPN/indicator/SP.POP.65UP.TO.ZS?format=json&per_page=20000&date=1960:2031",
-          "retrieved_at": "2026-11-22T00:08:20+00:00",
-          "source_last_updated": "2026-11-11",
+          "url": "https://api.worldbank.org/v2/country/BRN;KHM;IDN;LAO;MYS;MMR;PHL;SGP;THA;TLS;VNM;JPN/indicator/SP.POP.65UP.TO.ZS?format=json&per_page=20000&date=1960:2032",
+          "retrieved_at": "2027-01-01T07:48:22+00:00",
+          "source_last_updated": "2026-12-16",
           "observations": [
             {
               "year": 1960,
@@ -1652,9 +1652,9 @@
         {
           "source_id": "worldbank_wdi",
           "indicator_code": "SP.DYN.LE00.IN",
-          "url": "https://api.worldbank.org/v2/country/BRN;KHM;IDN;LAO;MYS;MMR;PHL;SGP;THA;TLS;VNM;JPN/indicator/SP.DYN.LE00.IN?format=json&per_page=20000&date=1960:2031",
-          "retrieved_at": "2026-11-22T00:08:20+00:00",
-          "source_last_updated": "2026-11-11",
+          "url": "https://api.worldbank.org/v2/country/BRN;KHM;IDN;LAO;MYS;MMR;PHL;SGP;THA;TLS;VNM;JPN/indicator/SP.DYN.LE00.IN?format=json&per_page=20000&date=1960:2032",
+          "retrieved_at": "2027-01-01T07:48:22+00:00",
+          "source_last_updated": "2026-12-16",
           "observations": [
             {
               "year": 1960,
@@ -1928,9 +1928,9 @@
         {
           "source_id": "worldbank_wdi",
           "indicator_code": "SP.DYN.TFRT.IN",
-          "url": "https://api.worldbank.org/v2/country/BRN;KHM;IDN;LAO;MYS;MMR;PHL;SGP;THA;TLS;VNM;JPN/indicator/SP.DYN.TFRT.IN?format=json&per_page=20000&date=1960:2031",
-          "retrieved_at": "2026-11-22T00:08:20+00:00",
-          "source_last_updated": "2026-11-11",
+          "url": "https://api.worldbank.org/v2/country/BRN;KHM;IDN;LAO;MYS;MMR;PHL;SGP;THA;TLS;VNM;JPN/indicator/SP.DYN.TFRT.IN?format=json&per_page=20000&date=1960:2032",
+          "retrieved_at": "2027-01-01T07:48:22+00:00",
+          "source_last_updated": "2026-12-16",
           "observations": [
             {
               "year": 1960,
@@ -2204,9 +2204,9 @@
         {
           "source_id": "worldbank_wdi",
           "indicator_code": "SP.URB.TOTL.IN.ZS",
-          "url": "https://api.worldbank.org/v2/country/BRN;KHM;IDN;LAO;MYS;MMR;PHL;SGP;THA;TLS;VNM;JPN/indicator/SP.URB.TOTL.IN.ZS?format=json&per_page=20000&date=1960:2031",
-          "retrieved_at": "2026-11-22T00:08:20+00:00",
-          "source_last_updated": "2026-11-11",
+          "url": "https://api.worldbank.org/v2/country/BRN;KHM;IDN;LAO;MYS;MMR;PHL;SGP;THA;TLS;VNM;JPN/indicator/SP.URB.TOTL.IN.ZS?format=json&per_page=20000&date=1960:2032",
+          "retrieved_at": "2027-01-01T07:48:22+00:00",
+          "source_last_updated": "2026-12-16",
           "observations": [
             {
               "year": 1960,

@@ -1,6 +1,6 @@
 {
   "source_id": "worldbank_wdi",
-  "retrieved_at": "2026-11-22T00:08:20+00:00",
+  "retrieved_at": "2027-01-01T07:48:22+00:00",
   "series": {
     "SP.POP.TOTL": [
       {
@@ -111,319 +111,319 @@
     "NY.GDP.MKTP.CD": [
       {
         "year": 2000,
-        "value": 83669788376.9213
+        "value": 83669783729.0475
       },
       {
         "year": 2001,
-        "value": 78921234457.5487
+        "value": 78921235630.2679
       },
       {
         "year": 2002,
-        "value": 84307345887.543
+        "value": 84307350303.9044
       },
       {
         "year": 2003,
-        "value": 87039092974.2272
+        "value": 87039094071.9457
       },
       {
         "year": 2004,
-        "value": 95001999685.3314
+        "value": 95001996523.2996
       },
       {
         "year": 2005,
-        "value": 107419977318.166
+        "value": 107419971850.301
       },
       {
         "year": 2006,
-        "value": 127652926368.069
+        "value": 127652924167.902
       },
       {
         "year": 2007,
-        "value": 155980408673.403
+        "value": 155980411104.691
       },
       {
         "year": 2008,
-        "value": 181624626327.361
+        "value": 181624634887.195
       },
       {
         "year": 2009,
-        "value": 175974755881.372
+        "value": 175974746311.259
       },
       {
         "year": 2010,
-        "value": 208368893151.144
+        "value": 208368898513.631
       },
       {
         "year": 2011,
-        "value": 234216730291.32
+        "value": 234216722746.265
       },
       {
         "year": 2012,
-        "value": 261920540962.63
+        "value": 261920544974.111
       },
       {
         "year": 2013,
-        "value": 283902828588.718
+        "value": 283902828958.598
       },
       {
         "year": 2014,
-        "value": 297483555338.044
+        "value": 297483549668.507
       },
       {
         "year": 2015,
-        "value": 306445871242.322
+        "value": 306445861401.178
       },
       {
         "year": 2016,
-        "value": 318627003016.731
+        "value": 318626993116.213
       },
       {
         "year": 2017,
-        "value": 328480736802.76
+        "value": 328480735152.088
       },
       {
         "year": 2018,
-        "value": 346841896587.313
+        "value": 346841891684.293
       },
       {
         "year": 2019,
-        "value": 376823402239.136
+        "value": 376823398924.194
       },
       {
         "year": 2020,
-        "value": 361751145451.597
+        "value": 361751154116.742
       },
       {
         "year": 2021,
-        "value": 394087359848.11
+        "value": 394087349976.95
       },
       {
         "year": 2022,
-        "value": 404353369604.631
+        "value": 404353363405.774
       },
       {
         "year": 2023,
-        "value": 437055627245.138
+        "value": 437055623742.739
       },
       {
         "year": 2024,
-        "value": 461671157904.74
+        "value": 461671157364.146
       },
       {
         "year": 2025,
-        "value": 487086123720.417
+        "value": 487086127339.286
       }
     ],
     "NY.GDP.PCAP.CD": [
       {
         "year": 2000,
-        "value": 1050.79273107952
+        "value": 1050.79267270777
       },
       {
         "year": 2001,
-        "value": 969.530611744453
+        "value": 969.530626151059
       },
       {
         "year": 2002,
-        "value": 1014.90879320106
+        "value": 1014.90884636611
       },
       {
         "year": 2003,
-        "value": 1027.2301192843
+        "value": 1027.2301322395
       },
       {
         "year": 2004,
-        "value": 1099.63013023758
+        "value": 1099.63009363766
       },
       {
         "year": 2005,
-        "value": 1220.46018559867
+        "value": 1220.46012347512
       },
       {
         "year": 2006,
-        "value": 1426.14649179546
+        "value": 1426.14646721505
       },
       {
         "year": 2007,
-        "value": 1712.65543282793
+        "value": 1712.65545952332
       },
       {
         "year": 2008,
-        "value": 1959.29233534978
+        "value": 1959.29242768978
       },
       {
         "year": 2009,
-        "value": 1864.45043406471
+        "value": 1864.45033266948
       },
       {
         "year": 2010,
-        "value": 2162.91375885614
+        "value": 2162.91381451991
       },
       {
         "year": 2011,
-        "value": 2383.91892522087
+        "value": 2383.91884842533
       },
       {
         "year": 2012,
-        "value": 2614.61644401308
+        "value": 2614.61648405761
       },
       {
         "year": 2013,
-        "value": 2781.27957677397
+        "value": 2781.27958039754
       },
       {
         "year": 2014,
-        "value": 2866.83803761407
+        "value": 2866.83798297695
       },
       {
         "year": 2015,
-        "value": 2909.85818010301
+        "value": 2909.85808665638
       },
       {
         "year": 2016,
-        "value": 2985.19564024046
+        "value": 2985.19554748315
       },
       {
         "year": 2017,
-        "value": 3038.12124959289
+        "value": 3038.12123432581
       },
       {
         "year": 2018,
-        "value": 3168.51036609727
+        "value": 3168.51032130664
       },
       {
         "year": 2019,
-        "value": 3400.78949767074
+        "value": 3400.78946775376
       },
       {
         "year": 2020,
-        "value": 3227.57910235199
+        "value": 3227.57917966327
       },
       {
         "year": 2021,
-        "value": 3484.38593882819
+        "value": 3484.38585155076
       },
       {
         "year": 2022,
-        "value": 3548.06930572116
+        "value": 3548.0692513282
       },
       {
         "year": 2023,
-        "value": 3804.08274131718
+        "value": 3804.0827108327
       },
       {
         "year": 2024,
-        "value": 3985.29464669706
+        "value": 3985.29464203047
       },
       {
         "year": 2025,
-        "value": 4170.72347271451
+        "value": 4170.72350370143
       }
     ],
     "NY.GDP.MKTP.KD.ZG": [
       {
         "year": 2000,
-        "value": 4.38250500083399
+        "value": 4.38250141302234
       },
       {
         "year": 2001,
-        "value": 3.04923134463486
+        "value": 3.04923867452938
       },
       {
         "year": 2002,
-        "value": 3.71625500158383
+        "value": 3.71625075850358
       },
       {
         "year": 2003,
-        "value": 5.08691113513073
+        "value": 5.08690586820546
       },
       {
         "year": 2004,
-        "value": 6.56922851180626
+        "value": 6.5692355165781
       },
       {
         "year": 2005,
-        "value": 4.94250511877678
+        "value": 4.94250860953575
       },
       {
         "year": 2006,
-        "value": 5.31641682136939
+        "value": 5.31640895453495
       },
       {
         "year": 2007,
-        "value": 6.51929155018938
+        "value": 6.51929204428532
       },
       {
         "year": 2008,
-        "value": 4.34448730509183
+        "value": 4.34449473389806
       },
       {
         "year": 2009,
-        "value": 1.44832306275669
+        "value": 1.44831824504195
       },
       {
         "year": 2010,
-        "value": 7.33449996034538
+        "value": 7.33450016905586
       },
       {
         "year": 2011,
-        "value": 3.85823282795663
+        "value": 3.85822928235606
       },
       {
         "year": 2012,
-        "value": 6.89695171050985
+        "value": 6.89695368890848
       },
       {
         "year": 2013,
-        "value": 6.75053130142255
+        "value": 6.75053594154728
       },
       {
         "year": 2014,
-        "value": 6.34798748260867
+        "value": 6.34798641140419
       },
       {
         "year": 2015,
-        "value": 6.34830971672761
+        "value": 6.34830459915466
       },
       {
         "year": 2016,
-        "value": 7.14945675000752
+        "value": 7.14946066972466
       },
       {
         "year": 2017,
-        "value": 6.9309883258402
+        "value": 6.93098709081849
       },
       {
         "year": 2018,
-        "value": 6.34148557153473
+        "value": 6.34148460134266
       },
       {
         "year": 2019,
-        "value": 6.11852566221303
+        "value": 6.11852928986778
       },
       {
         "year": 2020,
-        "value": -9.51829474045297
+        "value": -9.51829799598623
       },
       {
         "year": 2021,
-        "value": 5.71473313185116
+        "value": 5.71473356216042
       },
       {
         "year": 2022,
-        "value": 7.58098212785563
+        "value": 7.58098506997055
       },
       {
         "year": 2023,
-        "value": 5.51894967856043
+        "value": 5.51895016471047
       },
       {
         "year": 2024,
-        "value": 5.71474526128652
+        "value": 5.71474171369888
       },
       {
         "year": 2025,
-        "value": 4.40240158710621
+        "value": 4.40240386819445
       }
     ],
     "FP.CPI.TOTL.ZG": [
@@ -853,373 +853,373 @@
     "NY.GDP.PCAP.PP.CD": [
       {
         "year": 2000,
-        "value": 3365.55833526093
+        "value": 3365.55822500572
       },
       {
         "year": 2001,
-        "value": 3468.89888325765
+        "value": 3468.89901635988
       },
       {
         "year": 2002,
-        "value": 3580.38245467153
+        "value": 3580.38244557626
       },
       {
         "year": 2003,
-        "value": 3761.49624592314
+        "value": 3761.4960478427
       },
       {
         "year": 2004,
-        "value": 4037.17193795436
+        "value": 4037.17199071926
       },
       {
         "year": 2005,
-        "value": 4289.05223688469
+        "value": 4289.05243561064
       },
       {
         "year": 2006,
-        "value": 4578.70630900797
+        "value": 4578.70617913829
       },
       {
         "year": 2007,
-        "value": 4923.19718551963
+        "value": 4923.19706871542
       },
       {
         "year": 2008,
-        "value": 5144.3357817008
+        "value": 5144.33602590099
       },
       {
         "year": 2009,
-        "value": 5157.27825093616
+        "value": 5157.27825083494
       },
       {
         "year": 2010,
-        "value": 5489.23543439664
+        "value": 5489.23544496265
       },
       {
         "year": 2011,
-        "value": 5705.43591174904
+        "value": 5705.4357279542
       },
       {
         "year": 2012,
-        "value": 6094.26837338658
+        "value": 6094.2684667242
       },
       {
         "year": 2013,
-        "value": 6372.83382112545
+        "value": 6372.83382942824
       },
       {
         "year": 2014,
-        "value": 6688.73961232553
+        "value": 6688.73948484937
       },
       {
         "year": 2015,
-        "value": 6894.26702217935
+        "value": 6894.26680077818
       },
       {
         "year": 2016,
-        "value": 7382.66758431792
+        "value": 7382.66735492043
       },
       {
         "year": 2017,
-        "value": 7773.79853599024
+        "value": 7773.79849692558
       },
       {
         "year": 2018,
-        "value": 8357.74357934219
+        "value": 8357.74346119563
       },
       {
         "year": 2019,
-        "value": 8924.10116402887
+        "value": 8924.10108552298
       },
       {
         "year": 2020,
-        "value": 8238.36802037457
+        "value": 8238.36821771089
       },
       {
         "year": 2021,
-        "value": 8857.78995115514
+        "value": 8857.78972928388
       },
       {
         "year": 2022,
-        "value": 10129.7407504053
+        "value": 10129.7407737013
       },
       {
         "year": 2023,
-        "value": 10994.8840414773
+        "value": 10994.8841174188
       },
       {
         "year": 2024,
-        "value": 11813.805926453
+        "value": 11813.8056116018
       },
       {
         "year": 2025,
-        "value": 12576.9867435109
+        "value": 12576.9866831146
       }
     ],
     "NY.GDP.PCAP.KD": [
       {
         "year": 1960,
-        "value": 1123.78209980486
+        "value": 1123.78209747983
       },
       {
         "year": 1961,
-        "value": 1150.62906586528
+        "value": 1150.62906348471
       },
       {
         "year": 1962,
-        "value": 1168.60880125748
+        "value": 1168.60879883971
       },
       {
         "year": 1963,
-        "value": 1211.82149959902
+        "value": 1211.82149709184
       },
       {
         "year": 1964,
-        "value": 1214.70925760191
+        "value": 1214.70925508876
       },
       {
         "year": 1965,
-        "value": 1241.10921652117
+        "value": 1241.1092139534
       },
       {
         "year": 1966,
-        "value": 1257.98440669165
+        "value": 1257.98440408897
       },
       {
         "year": 1967,
-        "value": 1285.2931010298
+        "value": 1285.29309837062
       },
       {
         "year": 1968,
-        "value": 1311.52148738311
+        "value": 1311.52148466966
       },
       {
         "year": 1969,
-        "value": 1334.73174869948
+        "value": 1334.73174593801
       },
       {
         "year": 1970,
-        "value": 1348.64912771152
+        "value": 1348.64912492126
       },
       {
         "year": 1971,
-        "value": 1388.24899930969
+        "value": 1388.2489964375
       },
       {
         "year": 1972,
-        "value": 1430.58532244744
+        "value": 1430.58531948766
       },
       {
         "year": 1973,
-        "value": 1522.01742049488
+        "value": 1522.01741734593
       },
       {
         "year": 1974,
-        "value": 1540.04224351715
+        "value": 1540.04224033091
       },
       {
         "year": 1975,
-        "value": 1587.49928255808
+        "value": 1587.49927927365
       },
       {
         "year": 1976,
-        "value": 1683.65998853926
+        "value": 1683.65998505588
       },
       {
         "year": 1977,
-        "value": 1730.59409726768
+        "value": 1730.5940936872
       },
       {
         "year": 1978,
-        "value": 1772.22820167607
+        "value": 1772.22819800945
       },
       {
         "year": 1979,
-        "value": 1822.1450227022
+        "value": 1822.14501893231
       },
       {
         "year": 1980,
-        "value": 1867.56862352125
+        "value": 1867.56861965738
       },
       {
         "year": 1981,
-        "value": 1881.81520256172
+        "value": 1881.81519866838
       },
       {
         "year": 1982,
-        "value": 1898.13930580212
+        "value": 1898.139301875
       },
       {
         "year": 1983,
-        "value": 1878.60173410166
+        "value": 1878.60173021496
       },
       {
         "year": 1984,
-        "value": 1696.57673822151
+        "value": 1696.57673471141
       },
       {
         "year": 1985,
-        "value": 1537.66555840437
+        "value": 1537.66555522304
       },
       {
         "year": 1986,
-        "value": 1551.40892775445
+        "value": 1551.40892454469
       },
       {
         "year": 1987,
-        "value": 1576.97337027736
+        "value": 1576.97336701471
       },
       {
         "year": 1988,
-        "value": 1638.03682404026
+        "value": 1638.03682065128
       },
       {
         "year": 1989,
-        "value": 1696.00236347127
+        "value": 1696.00235996236
       },
       {
         "year": 1990,
-        "value": 1704.07568899121
+        "value": 1704.07568546559
       },
       {
         "year": 1991,
-        "value": 1656.38349704781
+        "value": 1656.38349362087
       },
       {
         "year": 1992,
-        "value": 1624.34939806129
+        "value": 1624.34939470063
       },
       {
         "year": 1993,
-        "value": 1620.35505833942
+        "value": 1620.35505498702
       },
       {
         "year": 1994,
-        "value": 1654.74613902838
+        "value": 1654.74613560483
       },
       {
         "year": 1995,
-        "value": 1693.80873081644
+        "value": 1693.80872731207
       },
       {
         "year": 1996,
-        "value": 1752.23800104559
+        "value": 1752.23799742033
       },
       {
         "year": 1997,
-        "value": 1800.25913137613
+        "value": 1800.25912765152
       },
       {
         "year": 1998,
-        "value": 1746.52590513282
+        "value": 1746.52590151938
       },
       {
         "year": 1999,
-        "value": 1759.42105225652
+        "value": 1759.4210486164
       },
       {
         "year": 2000,
-        "value": 1793.34761146436
+        "value": 1793.34754611352
       },
       {
         "year": 2001,
-        "value": 1807.70892524758
+        "value": 1807.70898795578
       },
       {
         "year": 2002,
-        "value": 1837.25429286854
+        "value": 1837.25428143871
       },
       {
         "year": 2003,
-        "value": 1892.82161995051
+        "value": 1892.82151330732
       },
       {
         "year": 2004,
-        "value": 1978.34489133113
+        "value": 1978.34490990566
       },
       {
         "year": 2005,
-        "value": 2037.8776605946
+        "value": 2037.8777475151
       },
       {
         "year": 2006,
-        "value": 2110.42044781284
+        "value": 2110.4203801851
       },
       {
         "year": 2007,
-        "value": 2209.34651083329
+        "value": 2209.34645028368
       },
       {
         "year": 2008,
-        "value": 2264.9462907288
+        "value": 2264.94638990828
       },
       {
         "year": 2009,
-        "value": 2256.72554835463
+        "value": 2256.7255400037
       },
       {
         "year": 2010,
-        "value": 2373.14312064664
+        "value": 2373.14311647945
       },
       {
         "year": 2011,
-        "value": 2416.75212064542
+        "value": 2416.75203389652
       },
       {
         "year": 2012,
-        "value": 2533.74141964959
+        "value": 2533.74137559467
       },
       {
         "year": 2013,
-        "value": 2654.41506933978
+        "value": 2654.41513856612
       },
       {
         "year": 2014,
-        "value": 2776.92005909479
+        "value": 2776.92010354511
       },
       {
         "year": 2015,
-        "value": 2909.85818010301
+        "value": 2909.85808665638
       },
       {
         "year": 2016,
-        "value": 3076.3374186759
+        "value": 3076.33743242086
       },
       {
         "year": 2017,
-        "value": 3247.4503878362
+        "value": 3247.45036483859
       },
       {
         "year": 2018,
-        "value": 3410.93647976109
+        "value": 3410.9364244865
       },
       {
         "year": 2019,
-        "value": 3575.88170922922
+        "value": 3575.88177352294
       },
       {
         "year": 2020,
-        "value": 3198.66690008413
+        "value": 3198.66684250751
       },
       {
         "year": 2021,
-        "value": 3350.97587587776
+        "value": 3350.97582919962
       },
       {
         "year": 2022,
-        "value": 3577.70136573244
+        "value": 3577.70141373872
       },
       {
         "year": 2023,
-        "value": 3744.69763802686
+        "value": 3744.69770552661
       },
       {
         "year": 2024,
-        "value": 3926.14900894495
+        "value": 3926.14894796127
       },
       {
         "year": 2025,
-        "value": 4065.88615171728
+        "value": 4065.88617739866
       }
     ],
     "SP.POP.65UP.TO.ZS": [
@@ -2280,35 +2280,35 @@
     ]
   },
   "urls": {
-    "SP.POP.TOTL": "https://api.worldbank.org/v2/country/BRN;KHM;IDN;LAO;MYS;MMR;PHL;SGP;THA;TLS;VNM;JPN/indicator/SP.POP.TOTL?format=json&per_page=20000&date=2000:2031",
-    "NY.GDP.MKTP.CD": "https://api.worldbank.org/v2/country/BRN;KHM;IDN;LAO;MYS;MMR;PHL;SGP;THA;TLS;VNM;JPN/indicator/NY.GDP.MKTP.CD?format=json&per_page=20000&date=2000:2031",
-    "NY.GDP.PCAP.CD": "https://api.worldbank.org/v2/country/BRN;KHM;IDN;LAO;MYS;MMR;PHL;SGP;THA;TLS;VNM;JPN/indicator/NY.GDP.PCAP.CD?format=json&per_page=20000&date=2000:2031",
-    "NY.GDP.MKTP.KD.ZG": "https://api.worldbank.org/v2/country/BRN;KHM;IDN;LAO;MYS;MMR;PHL;SGP;THA;TLS;VNM;JPN/indicator/NY.GDP.MKTP.KD.ZG?format=json&per_page=20000&date=2000:2031",
-    "FP.CPI.TOTL.ZG": "https://api.worldbank.org/v2/country/BRN;KHM;IDN;LAO;MYS;MMR;PHL;SGP;THA;TLS;VNM;JPN/indicator/FP.CPI.TOTL.ZG?format=json&per_page=20000&date=2000:2031",
-    "SL.UEM.TOTL.ZS": "https://api.worldbank.org/v2/country/BRN;KHM;IDN;LAO;MYS;MMR;PHL;SGP;THA;TLS;VNM;JPN/indicator/SL.UEM.TOTL.ZS?format=json&per_page=20000&date=2000:2031",
-    "BX.KLT.DINV.CD.WD": "https://api.worldbank.org/v2/country/BRN;KHM;IDN;LAO;MYS;MMR;PHL;SGP;THA;TLS;VNM;JPN/indicator/BX.KLT.DINV.CD.WD?format=json&per_page=20000&date=2000:2031",
-    "PA.NUS.FCRF": "https://api.worldbank.org/v2/country/BRN;KHM;IDN;LAO;MYS;MMR;PHL;SGP;THA;TLS;VNM;JPN/indicator/PA.NUS.FCRF?format=json&per_page=20000&date=2000:2031",
-    "NY.GDP.PCAP.PP.CD": "https://api.worldbank.org/v2/country/BRN;KHM;IDN;LAO;MYS;MMR;PHL;SGP;THA;TLS;VNM;JPN/indicator/NY.GDP.PCAP.PP.CD?format=json&per_page=20000&date=2000:2031",
-    "NY.GDP.PCAP.KD": "https://api.worldbank.org/v2/country/BRN;KHM;IDN;LAO;MYS;MMR;PHL;SGP;THA;TLS;VNM;JPN/indicator/NY.GDP.PCAP.KD?format=json&per_page=20000&date=1960:2031",
-    "SP.POP.65UP.TO.ZS": "https://api.worldbank.org/v2/country/BRN;KHM;IDN;LAO;MYS;MMR;PHL;SGP;THA;TLS;VNM;JPN/indicator/SP.POP.65UP.TO.ZS?format=json&per_page=20000&date=1960:2031",
-    "SP.DYN.LE00.IN": "https://api.worldbank.org/v2/country/BRN;KHM;IDN;LAO;MYS;MMR;PHL;SGP;THA;TLS;VNM;JPN/indicator/SP.DYN.LE00.IN?format=json&per_page=20000&date=1960:2031",
-    "SP.DYN.TFRT.IN": "https://api.worldbank.org/v2/country/BRN;KHM;IDN;LAO;MYS;MMR;PHL;SGP;THA;TLS;VNM;JPN/indicator/SP.DYN.TFRT.IN?format=json&per_page=20000&date=1960:2031",
-    "SP.URB.TOTL.IN.ZS": "https://api.worldbank.org/v2/country/BRN;KHM;IDN;LAO;MYS;MMR;PHL;SGP;THA;TLS;VNM;JPN/indicator/SP.URB.TOTL.IN.ZS?format=json&per_page=20000&date=1960:2031"
+    "SP.POP.TOTL": "https://api.worldbank.org/v2/country/BRN;KHM;IDN;LAO;MYS;MMR;PHL;SGP;THA;TLS;VNM;JPN/indicator/SP.POP.TOTL?format=json&per_page=20000&date=2000:2032",
+    "NY.GDP.MKTP.CD": "https://api.worldbank.org/v2/country/BRN;KHM;IDN;LAO;MYS;MMR;PHL;SGP;THA;TLS;VNM;JPN/indicator/NY.GDP.MKTP.CD?format=json&per_page=20000&date=2000:2032",
+    "NY.GDP.PCAP.CD": "https://api.worldbank.org/v2/country/BRN;KHM;IDN;LAO;MYS;MMR;PHL;SGP;THA;TLS;VNM;JPN/indicator/NY.GDP.PCAP.CD?format=json&per_page=20000&date=2000:2032",
+    "NY.GDP.MKTP.KD.ZG": "https://api.worldbank.org/v2/country/BRN;KHM;IDN;LAO;MYS;MMR;PHL;SGP;THA;TLS;VNM;JPN/indicator/NY.GDP.MKTP.KD.ZG?format=json&per_page=20000&date=2000:2032",
+    "FP.CPI.TOTL.ZG": "https://api.worldbank.org/v2/country/BRN;KHM;IDN;LAO;MYS;MMR;PHL;SGP;THA;TLS;VNM;JPN/indicator/FP.CPI.TOTL.ZG?format=json&per_page=20000&date=2000:2032",
+    "SL.UEM.TOTL.ZS": "https://api.worldbank.org/v2/country/BRN;KHM;IDN;LAO;MYS;MMR;PHL;SGP;THA;TLS;VNM;JPN/indicator/SL.UEM.TOTL.ZS?format=json&per_page=20000&date=2000:2032",
+    "BX.KLT.DINV.CD.WD": "https://api.worldbank.org/v2/country/BRN;KHM;IDN;LAO;MYS;MMR;PHL;SGP;THA;TLS;VNM;JPN/indicator/BX.KLT.DINV.CD.WD?format=json&per_page=20000&date=2000:2032",
+    "PA.NUS.FCRF": "https://api.worldbank.org/v2/country/BRN;KHM;IDN;LAO;MYS;MMR;PHL;SGP;THA;TLS;VNM;JPN/indicator/PA.NUS.FCRF?format=json&per_page=20000&date=2000:2032",
+    "NY.GDP.PCAP.PP.CD": "https://api.worldbank.org/v2/country/BRN;KHM;IDN;LAO;MYS;MMR;PHL;SGP;THA;TLS;VNM;JPN/indicator/NY.GDP.PCAP.PP.CD?format=json&per_page=20000&date=2000:2032",
+    "NY.GDP.PCAP.KD": "https://api.worldbank.org/v2/country/BRN;KHM;IDN;LAO;MYS;MMR;PHL;SGP;THA;TLS;VNM;JPN/indicator/NY.GDP.PCAP.KD?format=json&per_page=20000&date=1960:2032",
+    "SP.POP.65UP.TO.ZS": "https://api.worldbank.org/v2/country/BRN;KHM;IDN;LAO;MYS;MMR;PHL;SGP;THA;TLS;VNM;JPN/indicator/SP.POP.65UP.TO.ZS?format=json&per_page=20000&date=1960:2032",
+    "SP.DYN.LE00.IN": "https://api.worldbank.org/v2/country/BRN;KHM;IDN;LAO;MYS;MMR;PHL;SGP;THA;TLS;VNM;JPN/indicator/SP.DYN.LE00.IN?format=json&per_page=20000&date=1960:2032",
+    "SP.DYN.TFRT.IN": "https://api.worldbank.org/v2/country/BRN;KHM;IDN;LAO;MYS;MMR;PHL;SGP;THA;TLS;VNM;JPN/indicator/SP.DYN.TFRT.IN?format=json&per_page=20000&date=1960:2032",
+    "SP.URB.TOTL.IN.ZS": "https://api.worldbank.org/v2/country/BRN;KHM;IDN;LAO;MYS;MMR;PHL;SGP;THA;TLS;VNM;JPN/indicator/SP.URB.TOTL.IN.ZS?format=json&per_page=20000&date=1960:2032"
   },
   "source_last_updated": {
-    "SP.POP.TOTL": "2026-11-11",
-    "NY.GDP.MKTP.CD": "2026-11-11",
-    "NY.GDP.PCAP.CD": "2026-11-11",
-    "NY.GDP.MKTP.KD.ZG": "2026-11-11",
-    "FP.CPI.TOTL.ZG": "2026-11-11",
-    "SL.UEM.TOTL.ZS": "2026-11-11",
-    "BX.KLT.DINV.CD.WD": "2026-11-11",
-    "PA.NUS.FCRF": "2026-11-11",
-    "NY.GDP.PCAP.PP.CD": "2026-11-11",
-    "NY.GDP.PCAP.KD": "2026-11-11",
-    "SP.POP.65UP.TO.ZS": "2026-11-11",
-    "SP.DYN.LE00.IN": "2026-11-11",
-    "SP.DYN.TFRT.IN": "2026-11-11",
-    "SP.URB.TOTL.IN.ZS": "2026-11-11"
+    "SP.POP.TOTL": "2026-12-16",
+    "NY.GDP.MKTP.CD": "2026-12-16",
+    "NY.GDP.PCAP.CD": "2026-12-16",
+    "NY.GDP.MKTP.KD.ZG": "2026-12-16",
+    "FP.CPI.TOTL.ZG": "2026-12-16",
+    "SL.UEM.TOTL.ZS": "2026-12-16",
+    "BX.KLT.DINV.CD.WD": "2026-12-16",
+    "PA.NUS.FCRF": "2026-12-16",
+    "NY.GDP.PCAP.PP.CD": "2026-12-16",
+    "NY.GDP.PCAP.KD": "2026-12-16",
+    "SP.POP.65UP.TO.ZS": "2026-12-16",
+    "SP.DYN.LE00.IN": "2026-12-16",
+    "SP.DYN.TFRT.IN": "2026-12-16",
+    "SP.URB.TOTL.IN.ZS": "2026-12-16"
   }
 }

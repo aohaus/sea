@@ -1,6 +1,6 @@
 {
   "source_id": "worldbank_wdi",
-  "retrieved_at": "2026-11-22T00:08:20+00:00",
+  "retrieved_at": "2027-01-01T07:48:22+00:00",
   "series": {
     "SP.POP.TOTL": [
       {
@@ -211,7 +211,7 @@
       },
       {
         "year": 2025,
-        "value": 18302970218.5902
+        "value": 18302970218.2848
       }
     ],
     "NY.GDP.PCAP.CD": [
@@ -317,7 +317,7 @@
       },
       {
         "year": 2025,
-        "value": 2324.76353098791
+        "value": 2324.76353094911
       }
     ],
     "NY.GDP.MKTP.KD.ZG": [
@@ -423,7 +423,7 @@
       },
       {
         "year": 2025,
-        "value": 4.53760564766725
+        "value": 4.82892256504223
       }
     ],
     "FP.CPI.TOTL.ZG": [
@@ -869,11 +869,11 @@
       },
       {
         "year": 2004,
-        "value": 2315.43379529201
+        "value": 2315.433795292
       },
       {
         "year": 2005,
-        "value": 2519.46135097947
+        "value": 2519.46135097945
       },
       {
         "year": 2006,
@@ -881,7 +881,7 @@
       },
       {
         "year": 2007,
-        "value": 3021.44173101362
+        "value": 3021.4417310136
       },
       {
         "year": 2008,
@@ -905,7 +905,7 @@
       },
       {
         "year": 2013,
-        "value": 5221.59855783339
+        "value": 5221.59855783341
       },
       {
         "year": 2014,
@@ -929,7 +929,7 @@
       },
       {
         "year": 2019,
-        "value": 7743.21906534261
+        "value": 7743.21906534256
       },
       {
         "year": 2020,
@@ -937,7 +937,7 @@
       },
       {
         "year": 2021,
-        "value": 8080.43553249923
+        "value": 8080.43553249928
       },
       {
         "year": 2022,
@@ -953,7 +953,7 @@
       },
       {
         "year": 2025,
-        "value": 10382.9990718948
+        "value": 10411.9335712454
       }
     ],
     "NY.GDP.PCAP.KD": [
@@ -1123,7 +1123,7 @@
       },
       {
         "year": 2025,
-        "value": 2807.25374437797
+        "value": 2815.07677133592
       }
     ],
     "SP.POP.65UP.TO.ZS": [
@@ -2184,35 +2184,35 @@
     ]
   },
   "urls": {
-    "SP.POP.TOTL": "https://api.worldbank.org/v2/country/BRN;KHM;IDN;LAO;MYS;MMR;PHL;SGP;THA;TLS;VNM;JPN/indicator/SP.POP.TOTL?format=json&per_page=20000&date=2000:2031",
-    "NY.GDP.MKTP.CD": "https://api.worldbank.org/v2/country/BRN;KHM;IDN;LAO;MYS;MMR;PHL;SGP;THA;TLS;VNM;JPN/indicator/NY.GDP.MKTP.CD?format=json&per_page=20000&date=2000:2031",
-    "NY.GDP.PCAP.CD": "https://api.worldbank.org/v2/country/BRN;KHM;IDN;LAO;MYS;MMR;PHL;SGP;THA;TLS;VNM;JPN/indicator/NY.GDP.PCAP.CD?format=json&per_page=20000&date=2000:2031",
-    "NY.GDP.MKTP.KD.ZG": "https://api.worldbank.org/v2/country/BRN;KHM;IDN;LAO;MYS;MMR;PHL;SGP;THA;TLS;VNM;JPN/indicator/NY.GDP.MKTP.KD.ZG?format=json&per_page=20000&date=2000:2031",
-    "FP.CPI.TOTL.ZG": "https://api.worldbank.org/v2/country/BRN;KHM;IDN;LAO;MYS;MMR;PHL;SGP;THA;TLS;VNM;JPN/indicator/FP.CPI.TOTL.ZG?format=json&per_page=20000&date=2000:2031",
-    "SL.UEM.TOTL.ZS": "https://api.worldbank.org/v2/country/BRN;KHM;IDN;LAO;MYS;MMR;PHL;SGP;THA;TLS;VNM;JPN/indicator/SL.UEM.TOTL.ZS?format=json&per_page=20000&date=2000:2031",
-    "BX.KLT.DINV.CD.WD": "https://api.worldbank.org/v2/country/BRN;KHM;IDN;LAO;MYS;MMR;PHL;SGP;THA;TLS;VNM;JPN/indicator/BX.KLT.DINV.CD.WD?format=json&per_page=20000&date=2000:2031",
-    "PA.NUS.FCRF": "https://api.worldbank.org/v2/country/BRN;KHM;IDN;LAO;MYS;MMR;PHL;SGP;THA;TLS;VNM;JPN/indicator/PA.NUS.FCRF?format=json&per_page=20000&date=2000:2031",
-    "NY.GDP.PCAP.PP.CD": "https://api.worldbank.org/v2/country/BRN;KHM;IDN;LAO;MYS;MMR;PHL;SGP;THA;TLS;VNM;JPN/indicator/NY.GDP.PCAP.PP.CD?format=json&per_page=20000&date=2000:2031",
-    "NY.GDP.PCAP.KD": "https://api.worldbank.org/v2/country/BRN;KHM;IDN;LAO;MYS;MMR;PHL;SGP;THA;TLS;VNM;JPN/indicator/NY.GDP.PCAP.KD?format=json&per_page=20000&date=1960:2031",
-    "SP.POP.65UP.TO.ZS": "https://api.worldbank.org/v2/country/BRN;KHM;IDN;LAO;MYS;MMR;PHL;SGP;THA;TLS;VNM;JPN/indicator/SP.POP.65UP.TO.ZS?format=json&per_page=20000&date=1960:2031",
-    "SP.DYN.LE00.IN": "https://api.worldbank.org/v2/country/BRN;KHM;IDN;LAO;MYS;MMR;PHL;SGP;THA;TLS;VNM;JPN/indicator/SP.DYN.LE00.IN?format=json&per_page=20000&date=1960:2031",
-    "SP.DYN.TFRT.IN": "https://api.worldbank.org/v2/country/BRN;KHM;IDN;LAO;MYS;MMR;PHL;SGP;THA;TLS;VNM;JPN/indicator/SP.DYN.TFRT.IN?format=json&per_page=20000&date=1960:2031",
-    "SP.URB.TOTL.IN.ZS": "https://api.worldbank.org/v2/country/BRN;KHM;IDN;LAO;MYS;MMR;PHL;SGP;THA;TLS;VNM;JPN/indicator/SP.URB.TOTL.IN.ZS?format=json&per_page=20000&date=1960:2031"
+    "SP.POP.TOTL": "https://api.worldbank.org/v2/country/BRN;KHM;IDN;LAO;MYS;MMR;PHL;SGP;THA;TLS;VNM;JPN/indicator/SP.POP.TOTL?format=json&per_page=20000&date=2000:2032",
+    "NY.GDP.MKTP.CD": "https://api.worldbank.org/v2/country/BRN;KHM;IDN;LAO;MYS;MMR;PHL;SGP;THA;TLS;VNM;JPN/indicator/NY.GDP.MKTP.CD?format=json&per_page=20000&date=2000:2032",
+    "NY.GDP.PCAP.CD": "https://api.worldbank.org/v2/country/BRN;KHM;IDN;LAO;MYS;MMR;PHL;SGP;THA;TLS;VNM;JPN/indicator/NY.GDP.PCAP.CD?format=json&per_page=20000&date=2000:2032",
+    "NY.GDP.MKTP.KD.ZG": "https://api.worldbank.org/v2/country/BRN;KHM;IDN;LAO;MYS;MMR;PHL;SGP;THA;TLS;VNM;JPN/indicator/NY.GDP.MKTP.KD.ZG?format=json&per_page=20000&date=2000:2032",
+    "FP.CPI.TOTL.ZG": "https://api.worldbank.org/v2/country/BRN;KHM;IDN;LAO;MYS;MMR;PHL;SGP;THA;TLS;VNM;JPN/indicator/FP.CPI.TOTL.ZG?format=json&per_page=20000&date=2000:2032",
+    "SL.UEM.TOTL.ZS": "https://api.worldbank.org/v2/country/BRN;KHM;IDN;LAO;MYS;MMR;PHL;SGP;THA;TLS;VNM;JPN/indicator/SL.UEM.TOTL.ZS?format=json&per_page=20000&date=2000:2032",
+    "BX.KLT.DINV.CD.WD": "https://api.worldbank.org/v2/country/BRN;KHM;IDN;LAO;MYS;MMR;PHL;SGP;THA;TLS;VNM;JPN/indicator/BX.KLT.DINV.CD.WD?format=json&per_page=20000&date=2000:2032",
+    "PA.NUS.FCRF": "https://api.worldbank.org/v2/country/BRN;KHM;IDN;LAO;MYS;MMR;PHL;SGP;THA;TLS;VNM;JPN/indicator/PA.NUS.FCRF?format=json&per_page=20000&date=2000:2032",
+    "NY.GDP.PCAP.PP.CD": "https://api.worldbank.org/v2/country/BRN;KHM;IDN;LAO;MYS;MMR;PHL;SGP;THA;TLS;VNM;JPN/indicator/NY.GDP.PCAP.PP.CD?format=json&per_page=20000&date=2000:2032",
+    "NY.GDP.PCAP.KD": "https://api.worldbank.org/v2/country/BRN;KHM;IDN;LAO;MYS;MMR;PHL;SGP;THA;TLS;VNM;JPN/indicator/NY.GDP.PCAP.KD?format=json&per_page=20000&date=1960:2032",
+    "SP.POP.65UP.TO.ZS": "https://api.worldbank.org/v2/country/BRN;KHM;IDN;LAO;MYS;MMR;PHL;SGP;THA;TLS;VNM;JPN/indicator/SP.POP.65UP.TO.ZS?format=json&per_page=20000&date=1960:2032",
+    "SP.DYN.LE00.IN": "https://api.worldbank.org/v2/country/BRN;KHM;IDN;LAO;MYS;MMR;PHL;SGP;THA;TLS;VNM;JPN/indicator/SP.DYN.LE00.IN?format=json&per_page=20000&date=1960:2032",
+    "SP.DYN.TFRT.IN": "https://api.worldbank.org/v2/country/BRN;KHM;IDN;LAO;MYS;MMR;PHL;SGP;THA;TLS;VNM;JPN/indicator/SP.DYN.TFRT.IN?format=json&per_page=20000&date=1960:2032",
+    "SP.URB.TOTL.IN.ZS": "https://api.worldbank.org/v2/country/BRN;KHM;IDN;LAO;MYS;MMR;PHL;SGP;THA;TLS;VNM;JPN/indicator/SP.URB.TOTL.IN.ZS?format=json&per_page=20000&date=1960:2032"
   },
   "source_last_updated": {
-    "SP.POP.TOTL": "2026-11-11",
-    "NY.GDP.MKTP.CD": "2026-11-11",
-    "NY.GDP.PCAP.CD": "2026-11-11",
-    "NY.GDP.MKTP.KD.ZG": "2026-11-11",
-    "FP.CPI.TOTL.ZG": "2026-11-11",
-    "SL.UEM.TOTL.ZS": "2026-11-11",
-    "BX.KLT.DINV.CD.WD": "2026-11-11",
-    "PA.NUS.FCRF": "2026-11-11",
-    "NY.GDP.PCAP.PP.CD": "2026-11-11",
-    "NY.GDP.PCAP.KD": "2026-11-11",
-    "SP.POP.65UP.TO.ZS": "2026-11-11",
-    "SP.DYN.LE00.IN": "2026-11-11",
-    "SP.DYN.TFRT.IN": "2026-11-11",
-    "SP.URB.TOTL.IN.ZS": "2026-11-11"
+    "SP.POP.TOTL": "2026-12-16",
+    "NY.GDP.MKTP.CD": "2026-12-16",
+    "NY.GDP.PCAP.CD": "2026-12-16",
+    "NY.GDP.MKTP.KD.ZG": "2026-12-16",
+    "FP.CPI.TOTL.ZG": "2026-12-16",
+    "SL.UEM.TOTL.ZS": "2026-12-16",
+    "BX.KLT.DINV.CD.WD": "2026-12-16",
+    "PA.NUS.FCRF": "2026-12-16",
+    "NY.GDP.PCAP.PP.CD": "2026-12-16",
+    "NY.GDP.PCAP.KD": "2026-12-16",
+    "SP.POP.65UP.TO.ZS": "2026-12-16",
+    "SP.DYN.LE00.IN": "2026-12-16",
+    "SP.DYN.TFRT.IN": "2026-12-16",
+    "SP.URB.TOTL.IN.ZS": "2026-12-16"
   }
 }
